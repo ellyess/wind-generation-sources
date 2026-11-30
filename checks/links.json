@@ -1,10 +1,10 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-11-30",
  "summary": {
   "broken": 3,
   "recheck": 0,
-  "unchecked": 52,
-  "ok": 590
+  "unchecked": 51,
+  "ok": 591
  },
  "entries": {
   "apec-egeda-power-generation": {
@@ -248,10 +248,17 @@
    "total": 6
   },
   "ca-statcan-monthly-generation-by-type": {
-   "ok": 4,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510001501",
+     "state": "unchecked",
+     "code": 403
+    }
+   ],
    "total": 4
   },
   "ch-bfe-wind-energy-plants": {
@@ -781,29 +788,10 @@
    "total": 7
   },
   "ke-epra-energy-statistics-report": {
-   "ok": 0,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "access",
-     "url": "https://www.epra.go.ke/statistics-0",
-     "state": "unchecked",
-     "code": 403
-    },
-    {
-     "role": "licence",
-     "url": "https://www.epra.go.ke/sites/default/files/2026-09/Energy%20%26%20Petroleum%20Statistics%20Report%202026.pdf",
-     "state": "unchecked",
-     "code": 403
-    },
-    {
-     "role": "trap evidence",
-     "url": "https://www.epra.go.ke/sites/default/files/2025-02/Energy%20Statistics%20Report%202020.pdf",
-     "state": "unchecked",
-     "code": 403
-    }
-   ],
+   "unchecked": [],
    "total": 3
   },
   "ke-kplc-annual-report-energy-purchased": {
@@ -898,17 +886,10 @@
    "total": 6
   },
   "lt-vda-gross-renewable-generation": {
-   "ok": 2,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "trap evidence",
-     "url": "https://osp-rs.stat.gov.lt/rest_xml/data/S1R094_M8020313/06V.GWh",
-     "state": "unchecked",
-     "code": 500
-    }
-   ],
+   "unchecked": [],
    "total": 3
   },
   "lu-statec-monthly-electricity-supply": {
@@ -939,17 +920,47 @@
    "total": 3
   },
   "lv-csb-monthly-electricity-production": {
-   "ok": 3,
+   "ok": 1,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "docs",
+     "url": "https://stat.gov.lv/en/api-un-kodu-vardnicas/api-v2",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    },
+    {
+     "role": "licence",
+     "url": "https://stat.gov.lv/en/about-osp",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    }
+   ],
    "total": 3
   },
   "lv-csb-renewable-electricity-by-municipality": {
-   "ok": 3,
+   "ok": 1,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "docs",
+     "url": "https://stat.gov.lv/en/api-un-kodu-vardnicas/api-v2",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    },
+    {
+     "role": "licence",
+     "url": "https://stat.gov.lv/en/about-osp",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    }
+   ],
    "total": 3
   },
   "ma-mtedd-chiffres-cles-energie": {
@@ -1086,25 +1097,10 @@
    "total": 6
   },
   "ro-ins-tempo-electricity-by-plant-type": {
-   "ok": 0,
+   "ok": 2,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "access",
-     "url": "http://statistici.insse.ro:8077/tempo-online/",
-     "state": "unchecked",
-     "code": null,
-     "error": "ConnectionResetError"
-    },
-    {
-     "role": "docs",
-     "url": "http://statistici.insse.ro:8077/tempo-ins/matrix/IND118A",
-     "state": "unchecked",
-     "code": null,
-     "error": "ConnectionResetError"
-    }
-   ],
+   "unchecked": [],
    "total": 2
   },
   "ro-transelectrica-sen-production": {
@@ -1229,7 +1225,7 @@
    "total": 5
   },
   "tw-taipower-unit-generation": {
-   "ok": 3,
+   "ok": 2,
    "broken": [],
    "recheck": [],
    "unchecked": [
@@ -1244,6 +1240,13 @@
      "url": "https://data.gov.tw/dataset/37331",
      "state": "unchecked",
      "code": 500
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json",
+     "state": "unchecked",
+     "code": null,
+     "error": "_ssl.c:1063: The handshake operation timed out"
     }
    ],
    "total": 5
@@ -1425,17 +1428,10 @@
    "total": 3
   },
   "world-irena-irenastat": {
-   "ok": 5,
+   "ok": 6,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "trap evidence",
-     "url": "https://www.epra.go.ke/sites/default/files/2025-03/Bi-Annual%20Energy%20%26%20Petroleum%20Statistics%20Report%202024_2025.pdf",
-     "state": "unchecked",
-     "code": 403
-    }
-   ],
+   "unchecked": [],
    "total": 6
   },
   "world-unsd-energy-statistics": {
