@@ -148,13 +148,13 @@
   .main { container-type: inline-size; overflow-y: auto; padding: 24px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
   .main > :global(*) { width: 100%; max-width: 1480px; justify-self: center; }
   header { display: grid; gap: 4px; }
-  h1 { font-size: 22px; letter-spacing: -0.02em; }
-  .pick { font-size: 13px; color: var(--ink-2); }
+  h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .pick { font-size: 0.875rem; color: var(--ink-2); }
   .pick button, .empty button { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; }
   .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
   thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--line-strong); text-align: left; padding: 0; }
-  thead button { display: flex; gap: 4px; width: 100%; padding: 10px 12px; border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: left; white-space: nowrap; }
+  thead button { display: flex; gap: 4px; width: 100%; padding: 10px 12px; border: 0; background: none; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); text-align: left; white-space: nowrap; }
   thead button:hover { color: var(--ink); }
   .arr { color: var(--accent); }
   tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; }
@@ -167,40 +167,40 @@
   .pick-box input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .pick-box input:disabled { cursor: not-allowed; opacity: 0.4; }
   .cmpbar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
-    background: var(--surface-2, var(--surface)); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 13.5px; color: var(--ink-2); }
+    background: var(--surface-2, var(--surface)); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 0.875rem; color: var(--ink-2); }
   .cmpbar p { margin-right: auto; }
   .cmpbar b { color: var(--ink); font-weight: 600; }
   .cmpbar .go { height: 32px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 600; }
   .cmpbar .go:disabled { background: var(--surface-3); color: var(--ink-3); cursor: not-allowed; }
   .cmpbar .clr { height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-weight: 500; }
   .cmpbar .clr:hover { background: var(--accent-wash); }
-  .hint { margin-top: -6px; font-size: 12.5px; color: var(--ink-3); }
+  .hint { margin-top: -6px; font-size: 0.8125rem; color: var(--ink-3); }
   .open { display: block; padding: 3px 0; margin: -3px 0; text-align: left; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; color: var(--ink); text-decoration: none; }
   .open:hover { color: var(--accent-ink); }
-  .pub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+  .pub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
   .area { color: var(--ink-2); min-width: 8rem; }
   .lv { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
   .step { white-space: nowrap; }
   .cov { white-space: nowrap; min-width: 9rem; }
   .mini { position: relative; display: block; height: 4px; margin: 6px 0 4px; background: var(--surface-3); border-radius: 2px; }
   .mini i { position: absolute; top: 0; bottom: 0; background: var(--c); border-radius: 2px; }
-  .cov .num { font-size: 12.5px; color: var(--ink-2); }
+  .cov .num { font-size: 0.8125rem; color: var(--ink-2); }
   .traps { text-align: right; font-weight: 600; color: var(--ink); }
   .traps.zero { color: var(--ink-3); font-weight: 400; }
   th.traps button { justify-content: flex-end; }
   .m-verdict, .m-meta { display: none; }
-  .m-meta { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
+  .m-meta { margin-top: 3px; font-size: 0.8125rem; color: var(--ink-2); }
   .m-meta .lv { gap: 5px; }
-  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; height: 18px; border-radius: 9px; background: var(--surface-3); font-size: 11px; font-weight: 500; }
+  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; height: 18px; border-radius: 9px; background: var(--surface-3); font-size: 0.75rem; font-weight: 500; }
   .tag.live { background: var(--accent-wash); color: var(--accent-ink); }
   .tag.rev { gap: 3px; background: none; border: 1px solid var(--line-strong); color: var(--ink-2); }
-  .empty { padding: 20px; font-size: 13.5px; color: var(--ink-2); }
+  .empty { padding: 20px; font-size: 0.875rem; color: var(--ink-2); }
   .drawer { --detail-bg: var(--surface); --toc-top: -24px; position: relative; overflow-y: auto; padding: 24px 24px 48px; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-2); }
   .drawer :global(.detail > header) { padding-right: 40px; }
   .drawer:focus { outline: none; }
-  .missing { font-size: 18px; padding-right: 40px; overflow-wrap: anywhere; }
+  .missing { font-size: 1.125rem; padding-right: 40px; overflow-wrap: anywhere; }
   .missing code { font-family: var(--mono); font-size: 0.85em; }
-  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 0.9375rem; }
   .close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-sm); background: var(--surface-3); }
   /* Columns drop by the table's own width, so an open drawer narrows the table too. */
   /* Hidden columns move into a line under the name: Area and Step first, the rest below 760px. */
@@ -213,7 +213,7 @@
     .cov, th.cov, .level, th.level, .reuse, th.reuse { display: none; }
     .mm-lv, .mm-cov { display: inline; }
     .m-verdict { display: block; }
-    .m-verdict { margin-top: 4px; font-size: 12.5px; }
+    .m-verdict { margin-top: 4px; font-size: 0.8125rem; }
     .name { min-width: 0; }
   }
   @media (max-width: 819px) {

@@ -52,11 +52,11 @@
   /* --toc-top: the source page's sticky index sits flush with the panel's top edge, over its padding. */
   .panel { --toc-top: -20px; overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 40px; background: var(--surface-2); border-right: 1px solid var(--line); }
   .back { justify-self: start; width: fit-content; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin: -6px 0 12px -6px; padding: 4px 8px 4px 4px; border: 0;
-    background: none; border-radius: var(--radius-sm); color: var(--accent-ink); font-weight: 500; font-size: 13px; }
+    background: none; border-radius: var(--radius-sm); color: var(--accent-ink); font-weight: 500; font-size: 0.875rem; }
   .back:hover { background: var(--accent-wash); }
   .panel :global(h1:focus) { outline: none; }
-  .missing { font-size: 20px; color: var(--ink); overflow-wrap: anywhere; }
+  .missing { font-size: 1.25rem; color: var(--ink); overflow-wrap: anywhere; }
   .missing code { font-family: var(--mono); font-size: 0.85em; }
-  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 0.9375rem; }
   @media (max-width: 819px) { .panel { --toc-top: 0; padding: 16px 16px 40px; border-right: 0; border-top: 1px solid var(--line); } }
 </style>

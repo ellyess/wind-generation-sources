@@ -172,28 +172,28 @@
   .hit { fill: transparent; cursor: pointer; }
   .checks { overflow-y: auto; height: 100%; padding: 28px 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; max-width: 1180px; margin: 0 auto; width: 100%; }
   header { display: grid; gap: 8px; }
-  h1 { font-size: 24px; letter-spacing: -0.02em; }
-  h2 { font-size: 15px; }
+  h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1rem; }
   .lead { color: var(--ink-2); max-width: 64ch; }
-  .hand { color: var(--ink-2); max-width: 64ch; font-size: 14px; }
-  .stale { max-width: 64ch; padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3); font-size: 13.5px; color: var(--ink-2); }
+  .hand { color: var(--ink-2); max-width: 64ch; font-size: 0.9375rem; }
+  .stale { max-width: 64ch; padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3); font-size: 0.875rem; color: var(--ink-2); }
   .stale strong { color: var(--ink); }
-  .loading { color: var(--ink-3); font-size: 13.5px; }
+  .loading { color: var(--ink-3); font-size: 0.875rem; }
   .astable .tblwrap { margin-top: 8px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-  .astable table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .astable table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
   .astable th, .astable td { padding: 5px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
   .astable thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 600; }
   .astable .r { text-align: right; white-space: nowrap; }
-  header :global(details.method) { max-width: 64ch; font-size: 12.5px; }
+  header :global(details.method) { max-width: 64ch; font-size: 0.8125rem; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
   .stats div { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .stats dt { font-size: 12.5px; color: var(--ink-2); }
+  .stats dt { font-size: 0.8125rem; color: var(--ink-2); }
   .stats dd { margin: 2px 0 0; }
-  .stats dd.num { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
-  .stats small { font-size: 14px; font-weight: 400; color: var(--ink-3); }
-  .sub { font-size: 12.5px; color: var(--ink-3); }
+  .stats dd.num { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+  .stats small { font-size: 0.9375rem; font-weight: 400; color: var(--ink-3); }
+  .sub { font-size: 0.8125rem; color: var(--ink-3); }
   .plot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8125rem; color: var(--ink-2); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
 
   .svgwrap { position: relative; min-width: 0; }
@@ -203,9 +203,9 @@
   .grid { stroke: var(--line); }
   .one { stroke: var(--ink-3); }
   .row { stroke: var(--line); stroke-dasharray: 1 3; }
-  .ax { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .ax { fill: var(--ink-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .ax.cap { font-weight: 500; }
-  .cn { fill: var(--ink); font-size: 12.5px; cursor: pointer; }
+  .cn { fill: var(--ink); font-size: 0.8125rem; cursor: pointer; }
   .cn:hover { fill: var(--accent-ink); text-decoration: underline; }
   g.mk { cursor: pointer; }
   g.mk > :not(text) { stroke: var(--surface); stroke-width: 1.5; }
@@ -214,17 +214,17 @@
   .t-bad { fill: var(--bad-dot); }
   .t-none { fill: var(--none-dot); }
   .mk .ring, svg.mk .ring { fill: none; stroke: var(--none-dot) !important; stroke-width: 1.6 !important; }
-  .edge { fill: var(--ink-2); font-size: 10.5px; stroke: none !important; font-variant-numeric: tabular-nums; }
+  .edge { fill: var(--ink-2); font-size: 0.75rem; stroke: none !important; font-variant-numeric: tabular-nums; }
   .tip { position: absolute; z-index: 3; transform: translate(12px, 12px); pointer-events: none; display: grid; gap: 1px; padding: 8px 10px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 12.5px; color: var(--ink-2); max-width: min(300px, calc(100% - 8px)); }
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 0.8125rem; color: var(--ink-2); max-width: min(300px, calc(100% - 8px)); }
   .tip .b { color: var(--ink); font-weight: 600; }
   .lnk { min-height: 24px; border: 0; background: none; padding: 2px 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
-  .issues ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
+  .issues ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.875rem; }
   .issues button { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; font-weight: 500; }
   @media (max-width: 819px) {
     .checks { padding: 18px 16px 48px; }
     .plot { padding: 14px 12px; }
-    .cn { font-size: 12px; }
+    .cn { font-size: 0.8125rem; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .stats div { padding: 12px; }
   }

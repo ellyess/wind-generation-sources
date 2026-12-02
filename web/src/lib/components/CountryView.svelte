@@ -116,26 +116,28 @@
 
 <style>
   .country { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .crumbs { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+  .crumbs { display: flex; gap: 6px; align-items: center; font-size: 0.8125rem; color: var(--ink-3); }
   .crumbs a { text-decoration: none; }
   .crumbs button { border: 0; background: none; padding: 0; color: var(--accent-ink); }
   .crumbs a:hover, .crumbs button:hover { text-decoration: underline; }
-  h1 { font-size: 26px; letter-spacing: -0.02em; }
-  .sum { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+  .sum { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.55; }
   .sum strong { color: var(--ink); font-weight: 600; }
-  .sum .sub { font-size: 13px; }
-  .upd { margin-top: -8px; display: flex; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .sum .sub { font-size: 0.875rem; }
+  .upd { margin-top: -8px; display: flex; flex-wrap: wrap; font-size: 0.8125rem; color: var(--ink-3); }
   .upd > :not(:last-child)::after { content: "·"; margin: 0 7px; }
+  /* On a phone each fact takes its own line; separators would dangle at line ends. */
+  @media (max-width: 480px) { .upd { flex-direction: column; } .upd > :not(:last-child)::after { content: none; } }
   .block { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  h2 { font-size: 15px; margin-top: 10px; display: flex; gap: 8px; align-items: baseline; }
-  .more { height: 34px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-weight: 500; font-size: 13px; color: var(--ink-2); }
+  h2 { font-size: 1rem; margin-top: 10px; display: flex; gap: 8px; align-items: baseline; }
+  .more { height: 34px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-weight: 500; font-size: 0.875rem; color: var(--ink-2); }
   .more:hover { color: var(--ink); border-color: var(--ink-3); }
-  .sub { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .sub { font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); }
   .cards { display: grid; gap: 8px; }
   .sh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 10px; }
   .sh h2 { margin-top: 0; }
-  .cmp { min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-size: 13px; font-weight: 500; }
+  .cmp { min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-size: 0.875rem; font-weight: 500; }
   .cmp:hover { background: var(--accent-wash); }
-  .empty { font-size: 13px; color: var(--ink-2); }
+  .empty { font-size: 0.875rem; color: var(--ink-2); }
   .empty button { border: 0; background: none; color: var(--accent-ink); text-decoration: underline; padding: 0; }
 </style>

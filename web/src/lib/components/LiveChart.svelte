@@ -117,15 +117,16 @@
 
 <style>
   .lag { font-weight: 400; color: var(--ink-3); }
-  .live { margin: 0; display: grid; gap: 6px; }
-  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--ink-2); }
+  /* minmax(0, 1fr) lets the plot shrink below its first measured width on a 320px phone. */
+  .live { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.875rem; color: var(--ink-2); }
   .t { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
   .t :global(.ic) { color: var(--accent); }
   .read b { color: var(--ink); font-weight: 600; }
-  .plot { min-height: 40px; }
+  .plot { min-height: 40px; min-width: 0; overflow: hidden; }
   svg { display: block; touch-action: pan-y; }
   .grid { stroke: var(--line); stroke-width: 1; }
-  .ax { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .ax { fill: var(--ink-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .line { fill: none; stroke: var(--l2); stroke-width: 2; stroke-linejoin: round; }
   .area { fill: var(--l2); opacity: 0.12; }
   .bar { fill: var(--l2); }
@@ -135,7 +136,7 @@
   .skeleton { border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-3), var(--surface-2), var(--surface-3));
     background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
   @keyframes shimmer { to { background-position: -200% 0; } }
-  .state { padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 13px; color: var(--ink-2); }
-  .src { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+  .state { padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--ink-2); }
+  .src { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.45; }
   .cred { display: block; margin-top: 2px; font-style: italic; }
 </style>

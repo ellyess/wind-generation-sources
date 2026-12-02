@@ -95,20 +95,20 @@
 
 <style>
   .annual { margin: 0; display: grid; gap: 6px; }
-  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--ink-2); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.875rem; color: var(--ink-2); }
   .t { font-weight: 600; color: var(--ink); }
   b { color: var(--ink); font-weight: 600; }
   .tabs { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-sm); background: var(--surface-3); justify-self: start; }
-  .tabs button { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 500; color: var(--ink-2);
+  .tabs button { border: 0; background: none; font: inherit; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2);
     padding: 3px 10px; border-radius: calc(var(--radius-sm) - 2px); cursor: pointer; }
   .tabs button:hover { color: var(--ink); }
   .tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
   svg { display: block; }
   .grid { stroke: var(--line); }
-  .ax { fill: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .ax { fill: var(--ink-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .bar { fill: var(--l3); }
   .bar.dim { opacity: 0.45; }
   .hit { fill: transparent; }
   .skeleton { border-radius: var(--radius-sm); background: var(--surface-3); }
-  .src { font-size: 12px; color: var(--ink-3); }
+  .src { font-size: 0.8125rem; color: var(--ink-3); }
 </style>

@@ -116,20 +116,20 @@
 <style>
   .compare { overflow-y: auto; height: 100%; padding: 24px 28px 56px; }
   .inner { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .back { justify-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
+  .back { justify-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: 0.875rem; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
   .back :global(.ic) { transform: rotate(180deg); }
   .back:hover { text-decoration: underline; }
   header { display: grid; gap: 4px; }
-  h1 { font-size: 22px; letter-spacing: -0.02em; }
-  .lead { font-size: 14px; color: var(--ink-2); }
-  .note { padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3); font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
-  .note code { font-family: var(--mono); font-size: 12px; }
-  .empty { font-size: 14px; color: var(--ink-2); max-width: 62ch; }
-  .only { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; color: var(--ink-2); }
+  h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .lead { font-size: 0.9375rem; color: var(--ink-2); }
+  .note { padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3); font-size: 0.875rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .note code { font-family: var(--mono); font-size: 0.8125rem; }
+  .empty { font-size: 0.9375rem; color: var(--ink-2); max-width: 62ch; }
+  .only { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-size: 0.875rem; color: var(--ink-2); }
   .only input { width: 16px; height: 16px; accent-color: var(--accent); }
   .wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   .wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; table-layout: fixed;
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; table-layout: fixed;
     min-width: calc(9rem + var(--n) * 12rem); }
   th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
   tbody tr:last-child > * { border-bottom: 0; }
@@ -137,16 +137,16 @@
   thead th { font-weight: 400; }
   /* The row labels stay in view while the columns scroll sideways on a phone. */
   tbody th, .corner { position: sticky; left: 0; z-index: 1; width: 9rem; background: var(--surface); border-right: 1px solid var(--line); }
-  tbody th { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+  tbody th { font-size: 0.8125rem; font-weight: 500; color: var(--ink-3); }
   .nm { display: block; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
   .nm:hover { color: var(--accent-ink); }
   .rm { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; min-height: 24px; padding: 0 6px 0 4px; border: 0; border-radius: var(--radius-sm);
-    background: none; font-size: 12px; color: var(--ink-3); }
+    background: none; font-size: 0.8125rem; color: var(--ink-3); }
   .rm:hover { background: var(--surface-3); color: var(--ink); }
   .lv { display: inline-flex; align-items: center; gap: 6px; }
   tr.same td { color: var(--ink-3); }
   td a { color: var(--accent-ink); font-weight: 600; }
-  .sub { font-size: 12.5px; color: var(--ink-3); }
+  .sub { font-size: 0.8125rem; color: var(--ink-3); }
   @media (max-width: 819px) {
     .compare { padding: 16px; }
     tbody th, .corner { width: 7rem; }

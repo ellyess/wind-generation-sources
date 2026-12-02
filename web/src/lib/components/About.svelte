@@ -115,14 +115,14 @@
 <style>
   .about { overflow-y: auto; height: 100%; padding: 36px 28px 64px; }
   /* About 70 characters a line: long enough to read in sentences, short enough to find the next line. */
-  article { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
-  h1 { font-size: 28px; letter-spacing: -0.02em; color: var(--ink); }
-  h2 { font-size: 17px; color: var(--ink); margin-top: 18px; }
-  .lead { font-size: 17.5px; color: var(--ink); line-height: 1.5; }
+  article { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+  h1 { font-size: 1.75rem; letter-spacing: -0.02em; color: var(--ink); }
+  h2 { font-size: 1.125rem; color: var(--ink); margin-top: 18px; }
+  .lead { font-size: 1.125rem; color: var(--ink); line-height: 1.5; }
   dl { margin: 0; display: grid; gap: 4px; }
   dt { font-weight: 600; color: var(--ink); margin-top: 8px; }
   dd { margin: 0; }
-  .cite { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 13.5px; }
+  .cite { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.875rem; }
   .cite p { flex: 1; }
   .lnk { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
   .faq { display: grid; border-top: 1px solid var(--line); }
@@ -130,12 +130,12 @@
   .faq summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--ink); }
   .faq summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   .faq details p { padding: 0 0 12px; }
-  .credits { font-size: 13px; color: var(--ink-3); }
+  .credits { font-size: 0.875rem; color: var(--ink-3); }
   h2:focus { outline: none; }
   .news { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-  .news li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .news time { color: var(--ink-3); font-size: 13px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  .news li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .news time { color: var(--ink-3); font-size: 0.875rem; padding-top: 1px; font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) { .news li { grid-template-columns: 1fr; gap: 2px; } }
-  .maint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+  .maint { margin-top: 12px; font-size: 0.875rem; color: var(--ink-3); }
   @media (max-width: 819px) { .about { padding: 24px 16px 48px; } }
 </style>
