@@ -54,7 +54,8 @@
 
   <Filters />
 
-  {#if searching || store.activeFilters > 1}
+  <!-- A continent alone keeps the country list; any other filter or a search lists the matching sources. -->
+  {#if searching || store.activeFilters - (store.region ? 1 : 0) > 0}
     {#if places.length}
       <ul class="places" aria-label="Countries matching the search">
         {#each places as c (c)}
