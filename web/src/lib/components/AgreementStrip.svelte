@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store } from "../store.svelte";
-  import { BAND_TEXT, BAND_TONE, stepText, twh } from "../text";
+  import { BAND_TEXT, BAND_TONE, shortName, stepText, twh } from "../text";
   import Ext from "./Ext.svelte";
 
   // Each source's annual wind total as a ratio of the reference, on one shared axis.
@@ -25,7 +25,7 @@
         {@const s = store.byId.get(v.source)}
         {@const tone = isRef ? "ref" : BAND_TONE[v.band ?? "small"]}
         <li>
-          {#if s}<a class="nm" {...store.link({ source: v.source })} title="{s.publisher}, {stepText(s).toLowerCase()} data"><span class="pn">{s.publisher}</span><small>{isRef ? `Reference, ${stepText(s).toLowerCase()}` : stepText(s)}</small></a>
+          {#if s}<a class="nm" {...store.link({ source: v.source })} title="{s.publisher}, {stepText(s).toLowerCase()} data"><span class="pn">{shortName(s.publisher)}</span><small>{isRef ? `Reference, ${stepText(s).toLowerCase()}` : stepText(s)}</small></a>
           {:else}<a class="nm" href={v.url} target="_blank" rel="noopener"><span class="pn">{v.publisher ?? v.source}</span><small>{isRef ? "Reference, annual figure" : "Annual figure"}</small></a>{/if}
           <span class="val num">{twh(v.twh)}&nbsp;<small>TWh</small></span>
           <span class="scale" role="img" aria-label={isRef ? "Reference" : `${v.ratio?.toFixed(2)} times the reference, ${BAND_TEXT[v.band ?? "small"].toLowerCase()}`}>
@@ -52,7 +52,7 @@
   li, .axis { display: grid; grid-template-columns: minmax(0, 8rem) 4.2rem 1fr 2.6rem; align-items: center; gap: 10px; }
   .nm { color: inherit; text-decoration: none; text-align: left; border: 0; background: none; padding: 2px 4px; margin-left: -4px; border-radius: var(--radius-sm);
     font-size: 12.5px; font-weight: 500; display: grid; min-width: 0; line-height: 1.25; }
-  .nm .pn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nm .pn { overflow-wrap: anywhere; }
   .nm:hover { background: var(--surface-3); }
   .nm small { font-size: 11px; font-weight: 400; color: var(--ink-3); }
   .val { font-size: 12.5px; text-align: right; }

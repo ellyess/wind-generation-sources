@@ -56,11 +56,11 @@
   ol { gap: 6px; }
   li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm yrs" "track track"; align-items: end; gap: 2px 10px; }
   .axis { display: block; }
-  .nm { color: inherit; text-decoration: none; grid-area: nm; display: flex; gap: 8px; align-items: baseline; text-align: left; border: 0; background: none; padding: 2px 4px; margin-left: -4px; border-radius: var(--radius-sm); min-width: 0; }
+  .nm { color: inherit; text-decoration: none; grid-area: nm; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; text-align: left; border: 0; background: none; padding: 2px 4px; margin-left: -4px; border-radius: var(--radius-sm); min-width: 0; }
   .track { grid-area: track; }
   .yrs { grid-area: yrs; }
   .nm:hover { background: var(--surface-3); }
-  .pub { font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .pub { font-size: 12.5px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
   .meta { flex: none; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
   .track { position: relative; height: 10px; }
   .tick { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--line); }

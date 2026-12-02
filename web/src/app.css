@@ -55,6 +55,8 @@
   --top: 56px;
   --panel-w: 440px;
 }
+/* Phones: the top bar takes two rows (name and downloads, then the views). */
+@media (max-width: 640px) { :root { --top: 88px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

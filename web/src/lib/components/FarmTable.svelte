@@ -162,7 +162,7 @@
   tbody th, td { padding: 6px 10px; vertical-align: top; text-align: left; font-weight: 400; }
   td.mw { text-align: right; color: var(--ink); }
   td.how { color: var(--ink-2); font-size: 12.5px; }
-  .nm { display: block; max-width: 100%; border: 0; background: none; padding: 0; text-align: left; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+  .nm { display: block; max-width: 100%; min-height: 24px; border: 0; background: none; padding: 3px 0; text-align: left; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
   .nm:hover { color: var(--accent-ink); }
   .src { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .unk { color: var(--ink-3); }

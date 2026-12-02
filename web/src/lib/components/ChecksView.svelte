@@ -81,7 +81,7 @@
         <span><svg class="mk t-bad" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 1 3 6l7 5z" /></svg>Off the scale</span>
       </div>
       <div class="svgwrap" bind:clientWidth={w}>
-        <svg width={w} height={H + TOP + 28} role="img" aria-label="Cross-check of annual wind totals for {rows.length} countries" onpointerleave={() => (hover = null)}>
+        <svg width={w} height={H + TOP + 28} role="img" aria-label="Cross-check of annual wind totals for {rows.length} countries. The same figures are in the table below." onpointerleave={() => (hover = null)}>
           <g transform="translate(0,{TOP})">
           <rect class="b30" x={x(0.7)} y="0" width={x(1.3) - x(0.7)} height={H} />
           <rect class="b15" x={x(0.85)} y="0" width={x(1.15) - x(0.85)} height={H} />
@@ -98,18 +98,20 @@
               <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
               <rect class="hit" x="0" y="0" width={LABEL} height={ROW} aria-hidden="true"
                 onclick={() => store.go({ view: "map", country: r.iso, source: "" })} />
-              <text class="cn" x={LABEL - 10} y={ROW / 2} dy="0.32em" text-anchor="end" role="button" tabindex="0"
-                onclick={() => store.go({ view: "map", country: r.iso, source: "" })}
-                onkeydown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); store.go({ view: "map", country: r.iso, source: "" }); } }}><title>{store.placeName(r.iso)}</title>{short(store.placeName(r.iso))}</text>
+              <!-- Pointer shortcut only: keyboard and screen-reader users get the same links in the table below. -->
+              <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+              <text class="cn" x={LABEL - 10} y={ROW / 2} dy="0.32em" text-anchor="end"
+                onclick={() => store.go({ view: "map", country: r.iso, source: "" })}><title>{store.placeName(r.iso)}</title>{short(store.placeName(r.iso))}</text>
               {#each r.vals as v (v.source)}
                 {@const s = store.byId.get(v.source)}
                 {@const tone = BAND_TONE[v.band ?? "small"]}
                 {@const off = v.ratio! < LO ? -1 : v.ratio! > HI ? 1 : 0}
                 {@const cx = x(v.ratio!)}
                 {@const cy = ROW / 2}
-                <g class="mk t-{tone}" role="button" tabindex="-1"
+                <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+                <g class="mk t-{tone}"
                   onpointerenter={(e) => (hover = { x: Math.max(0, Math.min(e.offsetX, w - Math.min(300, w) - 16)), y: e.offsetY, lines: [`${store.placeName(r.iso)}: ${s ? `${s.publisher} · ${stepText(s)}` : v.publisher ?? v.source}`, `${twh(v.twh)} TWh against ${r.ref}'s ${twh(r.refTwh)} TWh`, `${v.ratio!.toFixed(2)} times the reference, ${BAND_TEXT[v.band ?? "small"].toLowerCase()}`, ...(off ? [`Off the scale: drawn at the ${off < 0 ? "left" : "right"} edge`] : [])] })}
-                  onclick={() => (s ? store.go({ view: "sources", source: v.source }) : v.url && window.open(v.url, "_blank", "noopener"))} onkeydown={() => {}}>
+                  onclick={() => (s ? store.go({ view: "sources", source: v.source }) : v.url && window.open(v.url, "_blank", "noopener"))} >
                   {#if off}
                     <path d={off < 0 ? `M${cx + 5},${cy - 6}L${cx - 3},${cy}L${cx + 5},${cy + 6}Z` : `M${cx - 5},${cy - 6}L${cx + 3},${cy}L${cx - 5},${cy + 6}Z`} />
                     <text class="edge" x={cx + (off < 0 ? 9 : -9)} y={cy} dy="0.32em" text-anchor={off < 0 ? "start" : "end"}>{off < 0 ? `<${LO}` : `>${HI}`}</text>
@@ -207,7 +209,7 @@
   .tip { position: absolute; z-index: 3; transform: translate(12px, 12px); pointer-events: none; display: grid; gap: 1px; padding: 8px 10px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 12.5px; color: var(--ink-2); max-width: min(300px, calc(100% - 8px)); }
   .tip .b { color: var(--ink); font-weight: 600; }
-  .lnk { border: 0; background: none; padding: 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
+  .lnk { min-height: 24px; border: 0; background: none; padding: 2px 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
   .issues ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
   .issues button { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; font-weight: 500; }
   @media (max-width: 819px) {

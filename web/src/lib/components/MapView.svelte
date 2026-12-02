@@ -452,7 +452,7 @@
   </div>
 
   <button type="button" class="proj" onclick={toggleGlobe} title={globe ? "Show a flat map" : "Show a globe"}>
-    <Icon name={globe ? "flat" : "globe"} />{globe ? "Flat" : "Globe"}
+    <Icon name={globe ? "flat" : "globe"} /><span class="pl">{globe ? "Flat" : "Globe"}</span>
   </button>
 </div>
 
@@ -473,6 +473,8 @@
     position: absolute; left: 12px; bottom: 28px; z-index: 2; padding: 10px 6px 6px;
     background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line);
     border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: 12.5px; min-width: 220px;
+    /* Never taller than the map, so an open key cannot spill over the panel. */
+    max-height: calc(100% - 40px); overflow-y: auto; overscroll-behavior: contain;
   }
   .lg-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 26px; padding: 0 8px;
     border: 0; background: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 12.5px; color: var(--ink); }
@@ -516,8 +518,11 @@
   .map-wrap :global(.maplibregl-ctrl-attrib-button) { background-color: var(--surface); filter: invert(1) brightness(0.85); }
   .map-wrap :global(.maplibregl-cooperative-gesture-screen) { background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--ink); }
   @media (max-width: 819px) {
-    .legend { left: 8px; top: 8px; bottom: auto; min-width: 0; padding: 2px; font-size: 12px; }
-    .proj { top: 76px; }
+    .legend { left: 8px; top: 8px; bottom: auto; min-width: 0; padding: 2px; font-size: 12px; max-height: calc(100% - 16px); }
+    /* The globe switch shrinks to an icon under the zoom buttons, leaving the key room to open. */
+    .proj { top: 76px; width: 29px; padding: 0; justify-content: center; }
+    .proj .pl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .legend { max-width: calc(100% - 64px); }
     .lg-toggle { height: 28px; }
     .legend.open { padding: 2px 2px 6px; }
   }

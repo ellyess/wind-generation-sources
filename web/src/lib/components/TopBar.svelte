@@ -35,15 +35,16 @@
   .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-2); font-size: 13px; font-weight: 500; text-decoration: none; }
   .btn:hover { background: var(--surface-3); color: var(--ink); }
   @media (max-width: 900px) { .act .btn span { display: none; } .act a.btn:nth-child(3) { display: none; } }
+  /* Phones: name and downloads on the first row, the four views on the second. */
   @media (max-width: 640px) {
-    .bar { gap: 8px; padding: 0 8px 0 12px; }
-    .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    nav a { padding: 0 9px; font-size: 13.5px; }
-    .act a.btn { display: none; }
-  }
-  @media (max-width: 360px) {
-    .bar { gap: 4px; padding: 0 4px 0 10px; }
-    nav a { padding: 0 7px; font-size: 13px; }
-    nav a.on::after { left: 6px; right: 6px; }
+    .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 48px 40px;
+      grid-template-areas: "brand act" "nav nav"; gap: 0 8px; padding: 0 6px 0 12px; }
+    .brand { grid-area: brand; min-width: 0; font-size: 14.5px; }
+    .brand span { overflow: hidden; text-overflow: ellipsis; }
+    .act { grid-area: act; margin: 0; }
+    .act a.btn { display: inline-flex; width: 40px; height: 40px; padding: 0; justify-content: center; }
+    .act a.btn:nth-child(3) { display: none; }
+    nav { grid-area: nav; margin: 0 -6px 0 -12px; padding: 0 4px; border-top: 1px solid var(--line); }
+    nav a { flex: 1; justify-content: center; padding: 0 6px; font-size: 13.5px; }
   }
 </style>
