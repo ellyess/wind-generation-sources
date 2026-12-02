@@ -21,7 +21,7 @@
   import { shortName, stepText } from "../text";
 
   /** `rows` are indices into store.farms.farms, which are also the map's feature ids. */
-  let { rows, showSource = false }: { rows: number[]; showSource?: boolean } = $props();
+  let { rows, showSource = false, level = "h3" }: { rows: number[]; showSource?: boolean; level?: "h2" | "h3" } = $props();
 
   const PAGE = 200;
   type Key = "name" | "mw";
@@ -98,7 +98,7 @@
 
 {#if rows.length}
   <section class="farms" aria-label="Located farms and turbines">
-    <h3>Farms and turbines with published output <span class="sub num">{grouped.length.toLocaleString("en-GB")} {grouped.length === 1 ? "row" : "rows"}{turbineCount ? ` · ${turbineCount.toLocaleString("en-GB")} turbines` : ""}{sized && bySource.length === 1 ? ` · ${gw(total)}` : ""}{sized && sized < rows.length ? ` · capacity for ${sized.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} points` : ""}</span></h3>
+    <svelte:element this={level} class="hd">Farms and turbines with published output <span class="sub num">{grouped.length.toLocaleString("en-GB")} {grouped.length === 1 ? "row" : "rows"}{turbineCount ? ` · ${turbineCount.toLocaleString("en-GB")} turbines` : ""}{sized && bySource.length === 1 ? ` · ${gw(total)}` : ""}{sized && sized < rows.length ? ` · capacity for ${sized.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} points` : ""}</span></svelte:element>
     {#if bySource.length > 1}
       <p class="cap num">Capacity by source, not summed, since sources list the same farms: {bySource.slice(0, 3).map(([e, mw]) => `${shortName(label.get(e) ?? e)} ${gw(mw)}`).join(" · ")}{bySource.length > 3 ? ` · ${bySource.length - 3} more` : ""}</p>
     {/if}
@@ -142,7 +142,7 @@
 
 <style>
   .farms { display: grid; gap: 8px; }
-  h3 { font-size: 15px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .hd { font-size: 15px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
   .step { color: var(--ink-3); }
   .cap { margin: -4px 0 0; font-size: 12.5px; color: var(--ink-3); }
   .sub { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }

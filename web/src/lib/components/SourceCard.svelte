@@ -6,12 +6,13 @@
   import LevelDot from "./LevelDot.svelte";
   import Verdict from "./Verdict.svelte";
 
-  let { s }: { s: Indexed } = $props();
+  let { s, pick = false }: { s: Indexed; pick?: boolean } = $props();
   let traps = $derived((s.traps ?? []).length);
   let area = $derived(s.countries.length <= 3 ? s.countries.map(store.placeName).join(", ") : plural(s.countries.length, "country", "countries"));
 </script>
 
-<a class="card" {...store.link({ source: s.id })}>
+<a class="card" class:pick {...store.link({ source: s.id })}>
+  {#if pick}<span class="best">Best starting point</span>{/if}
   <span class="name">{s.name}</span>
   <span class="pub">{s.publisher}{store.country ? "" : ` · ${area}`}</span>
   <span class="top">
@@ -35,6 +36,8 @@
     transition: border-color 120ms ease, box-shadow 120ms ease;
   }
   .card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-1); }
+  .card.pick { border-color: var(--accent-wash); }
+  .best { justify-self: start; margin-bottom: 2px; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); }
   .top { margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink-2); }
   .name { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink);
     display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

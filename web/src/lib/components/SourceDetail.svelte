@@ -41,15 +41,29 @@
   let unrevConv = $derived(s.conventions?.reviewed === false);
   let exceptText = $derived(s.reviewed === false ? "" : [unrevTraps ? plural(unrevTraps, "trap") : "",
     unrevConv ? "the time-stamp notes" : ""].filter(Boolean).join(" and "));
+  // Section headings sit one level below the page title, whichever level that is.
+  let sec = $derived(heading === "h1" ? "h2" : "h3");
+  // "Can I reuse this?" answered in words first; the terms and the credit line follow.
+  const REUSE_ANSWER: Record<string, string> = {
+    allowed: "Yes. You may publish a copy of the data.",
+    "allowed-with-attribution": "Yes, if you credit the publisher.",
+    "non-commercial-only": "Only for non-commercial use.",
+    "link-only": "No copies. Link to the publisher instead.",
+    "permission-required": "Only with the publisher's permission.",
+    prohibited: "No. The terms do not allow copies.",
+  };
+  let reuseAnswer = $derived(REUSE_ANSWER[s.licence.redistribution]
+    ?? (s.licence.verified ? "Unclear. The terms were read but do not settle it." : "Unclear. The terms have not been read yet."));
   const spanText = (c: { start: number; end?: number }) =>
     c.end === c.start ? String(c.start) : `${c.start} to ${c.end ?? "now"}`;
   // In-page index: the source page runs long, so each section is one tap away.
   let toc = $derived([
+    ["sd-licence", "Reuse"],
     ["sd-traps", "Known traps"],
     ...(hasLive(s.id) ? [["sd-live", "Live chart"]] : []),
     ...(s.conventions ? [["sd-reading", "Time stamps"]] : []),
     ...(s.snippet ? [["sd-python", "Python"]] : []),
-    ["sd-access", "Access"], ["sd-licence", "Licence"], ["sd-data", "Fields"], ["sd-checks", "Checks"],
+    ["sd-access", "Access"], ["sd-data", "Fields"], ["sd-checks", "Checks"],
   ] as [string, string][]);
   let root: HTMLElement;
   function jump(id: string) {
@@ -92,25 +106,34 @@
     <p class="note"><strong>Not yet checked by hand.</strong> Compiled automatically from the publisher's pages. Confirm the details there before relying on them.</p>
   {/if}
 
-  <dl class="facts">
-    <div><dt>Finest level</dt><dd class="lvl"><LevelDot tier={s._tier} size={10} />{TEXT.level[s.level]}</dd></div>
-    <div><dt>Time step</dt><dd>{TEXT.step[s.resolution]}</dd></div>
-    <div><dt>Re-hosting</dt><dd><Verdict value={s.licence.redistribution} /></dd></div>
-    <div><dt>Data covers</dt><dd class="num">{spanText(s.coverage)}</dd></div>
-    <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
-    <div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
-  </dl>
-
   <div class="use">
     <div class="actions">
       <a class="primary" href={s.access.url} target="_blank" rel="noopener">Open at the publisher<Icon name="out" size={14} /></a>
       <CopyButton text={s.access.url} what="access URL" label="Copy URL" />
       <CopyButton text={entryLink} what="link to this entry" label="Copy link" />
     </div>
-    <p class="terms">Licence: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}<span class="sub">{" · "}{s.licence.verified ? `read on the publisher's page${s.licence.read ? ` on ${s.licence.read}` : ""}` : "not yet read"}</span></p>
+  </div>
+
+  <dl class="facts" aria-label="At a glance">
+    <div><dt>Finest level</dt><dd class="lvl"><LevelDot tier={s._tier} size={10} />{TEXT.level[s.level]}</dd></div>
+    <div><dt>Time step</dt><dd>{TEXT.step[s.resolution]}</dd></div>
+    <div><dt>Data covers</dt><dd class="num">{spanText(s.coverage)}</dd></div>
+    <div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
+    <div><dt>Measure</dt><dd>{TEXT.measure[s.measure]}</dd></div>
+    <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
+    <div><dt>Known traps</dt><dd>{#if traps.length}<button type="button" class="lnk" onclick={() => jump("sd-traps")}>{traps.length}</button>{#if unrevTraps && s.reviewed !== false}<span class="sub">, {unrevTraps} not yet checked by hand</span>{/if}{:else}None recorded{/if}</dd></div>
+    <div><dt>Entry last checked</dt><dd class="num">{s.last_checked}</dd></div>
+  </dl>
+
+  <section id="sd-licence" class="reuse">
+    <svelte:element this={sec}>Can I reuse this?</svelte:element>
+    <p class="answer"><Verdict value={s.licence.redistribution} /><span>{reuseAnswer}</span></p>
+    <p class="terms">Terms: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}{#if s.licence.spdx}<span class="sub">{" · "}{s.licence.spdx}</span>{/if}<span class="sub">{" · "}{s.licence.verified ? `read on the publisher's page${s.licence.read ? ` on ${s.licence.read}` : ""}` : "not yet read"}</span></p>
     {#if s.licence.attribution && creditIsRule(s.licence.attribution)}<p class="credit"><span class="sub">How to credit:</span> {creditText(s.licence.attribution)}</p>
     {:else if s.licence.attribution}<p class="credit"><span class="sub">Credit:</span> <q>{creditText(s.licence.attribution)}</q><CopyButton text={creditText(s.licence.attribution)} what="credit line" /></p>{/if}
-  </div>
+    {#if s.licence.note}<details class="lnote"><summary>What the terms say</summary><p>{s.licence.note}</p></details>{/if}
+    <p class="disclaim">A reading of the publisher's terms, not legal advice.</p>
+  </section>
 
   <nav class="toc" aria-label="On this page">
     {#each toc as [id, label] (id)}<button type="button" onclick={() => jump(id)}>{label}</button>{/each}
@@ -118,7 +141,7 @@
 
   <section id="sd-traps">
     <div class="sec-head">
-      <h3>Known traps <span class="count num">{traps.length}</span></h3>
+      <svelte:element this={sec}>Known traps <span class="count num">{traps.length}</span></svelte:element>
       {#if traps.length > 1}<button type="button" class="lnk-btn" onclick={() => (allOpen = !allOpen)}>{allOpen ? "Collapse all" : "Expand all"}</button>{/if}
     </div>
     {#if traps.length}
@@ -147,7 +170,7 @@
   {#if s.conventions}
     {@const c = s.conventions}
     <section id="sd-reading">
-      <h3>Time stamps and units</h3>
+      <svelte:element this={sec}>Time stamps and units</svelte:element>
       {#if c.reviewed === false && s.reviewed !== false}<p class="sub">Not yet checked by hand.</p>{/if}
       <dl class="kv">
         <div><dt>Time zone</dt><dd class:unk={c.timezone === "unknown" && !c.observed}>
@@ -161,10 +184,10 @@
     </section>
   {/if}
 
-  {#if s.snippet}<div id="sd-python" class="anchor"><Snippet id={s.id} /></div>{/if}
+  {#if s.snippet}<div id="sd-python" class="anchor"><Snippet id={s.id} level={sec} /></div>{/if}
 
   <section id="sd-access">
-    <h3>Access</h3>
+    <svelte:element this={sec}>Access</svelte:element>
     <dl class="kv">
       <div><dt>Where</dt><dd><Ext href={s.access.url} /></dd></div>
       {#if s.access.docs}<div><dt>Documentation</dt><dd><Ext href={s.access.docs} /></dd></div>{/if}
@@ -175,17 +198,8 @@
     </dl>
   </section>
 
-  <section id="sd-licence">
-    <h3>Licence</h3>
-    <dl class="kv">
-      <div><dt>Terms</dt><dd>{#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}{#if s.licence.spdx}<span class="sub">{" · "}{s.licence.spdx}</span>{/if}</dd></div>
-      <div><dt>Read at source</dt><dd>{s.licence.verified ? (s.licence.read ?? "Yes, date not recorded") : "Not yet"}</dd></div>
-      {#if s.licence.note}<div><dt>Note</dt><dd>{s.licence.note}</dd></div>{/if}
-    </dl>
-  </section>
-
   <section id="sd-data">
-    <h3>Fields and coverage</h3>
+    <svelte:element this={sec}>Fields and coverage</svelte:element>
     <dl class="kv">
       <div><dt>Measure</dt><dd>{TEXT.measure[s.measure]}</dd></div>
       <div><dt>Level</dt><dd>{TEXT.levelLong[s.level]}</dd></div>
@@ -200,10 +214,10 @@
   </section>
 
   <!-- Rows fly the map to a farm, so the table shows only beside the map. -->
-  {#if store.view === "map" && farmRows.length}<FarmTable rows={farmRows} />{/if}
+  {#if store.view === "map" && farmRows.length}<FarmTable rows={farmRows} level={sec} />{/if}
 
   <section id="sd-checks">
-    <h3>Checks</h3>
+    <svelte:element this={sec}>Checks</svelte:element>
     <dl class="kv">
       <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : exceptText ? `Yes, except ${exceptText}` : "Yes"}</dd></div>
       <div><dt>Links</dt><dd>
@@ -237,7 +251,7 @@
   </section>
 
   {#if s.notes}
-    <section><h3>Notes</h3><p class="prose">{#each linkify(s.notes) as part, j (j)}{#if part.url}<Ext href={part.url} />{:else}{part.text}{/if}{/each}</p></section>
+    <section><svelte:element this={sec}>Notes</svelte:element><p class="prose">{#each linkify(s.notes) as part, j (j)}{#if part.url}<Ext href={part.url} />{:else}{part.text}{/if}{/each}</p></section>
   {/if}
 
   <footer>
@@ -267,7 +281,7 @@
   .note { margin-top: -8px; padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3);
     font-size: 12.5px; color: var(--ink-2); }
   .note strong { color: var(--ink); font-weight: 600; }
-  .use { display: grid; gap: 8px; margin-top: -6px; }
+  .use { display: grid; gap: 8px; }
   .terms { font-size: 13px; color: var(--ink-2); }
   .credit { font-size: 13px; color: var(--ink-2); }
   .credit q { color: var(--ink); margin-right: 6px; }
@@ -281,7 +295,16 @@
   .lnk-btn { border: 0; background: none; padding: 2px 6px; border-radius: var(--radius-sm); color: var(--accent-ink); font-size: 12.5px; font-weight: 500; }
   .lnk-btn:hover { background: var(--accent-wash); }
   section { display: grid; gap: 8px; }
-  h3 { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  section > :is(h2, h3), .sec-head > :is(h2, h3) { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .reuse { padding: 12px 14px; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .answer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--ink); }
+  .answer :global(.verdict) { font-weight: 600; }
+  .disclaim { font-size: 12px; color: var(--ink-3); }
+  .lnote { font-size: 13px; color: var(--ink-2); }
+  .lnote summary { display: inline-flex; padding: 0; font-weight: 500; color: var(--accent-ink); }
+  .lnote summary:hover { background: none; text-decoration: underline; }
+  .lnote p { margin-top: 4px; max-width: 68ch; }
+  .facts .lnk { font-weight: 600; }
   .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
     background: var(--surface-3); font-size: 12px; }
   .traps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }

@@ -65,7 +65,10 @@
   const FEW = 5;
   let showAll = $state(false);
   $effect(() => { void code; showAll = false; });
-  let listed = $derived(showAll ? shown : shown.slice(0, FEW));
+  // The recommended source leads the list, so the summary and the first card agree.
+  let ordered = $derived(best && shown.some((s) => s.id === best.id)
+    ? [shown.find((s) => s.id === best.id)!, ...shown.filter((s) => s.id !== best.id)] : shown);
+  let listed = $derived(showAll ? ordered : ordered.slice(0, FEW));
 </script>
 
 <div class="country">
@@ -89,7 +92,7 @@
 
   <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
   <div class="cards">
-    {#each listed as s (s.id)}<SourceCard {s} />{/each}
+    {#each listed as s (s.id)}<SourceCard {s} pick={s.id === best?.id && all.length > 1} />{/each}
     {#if shown.length > FEW}<button type="button" class="more" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>{showAll ? "Show fewer" : `Show all ${shown.length} sources`}</button>{/if}
     {#if !shown.length}<p class="empty">No source for {store.placeName(code)} matches these filters. <button type="button" onclick={() => store.clearFilters()}>{store.q ? "Clear search and filters" : "Clear filters"}</button></p>{/if}
   </div>
@@ -104,7 +107,7 @@
   <div class="block"><CoverageChart list={all} /></div>
   {#if agreed}<div class="block"><AgreementStrip {code} /></div>{/if}
 
-  <FarmTable rows={farmRows} showSource={farmSources > 1} />
+  <FarmTable rows={farmRows} showSource={farmSources > 1} level="h2" />
 </div>
 
 <style>
