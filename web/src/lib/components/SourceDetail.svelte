@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { REPO, store, type Indexed } from "../store.svelte";
-  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, coverageText, creditIsRule, creditText, plural, twh, zoneText } from "../text";
+  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, creditIsRule, creditText, plural, twh, zoneText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Ext from "./Ext.svelte";
   import FarmTable from "./FarmTable.svelte";
@@ -36,6 +36,13 @@
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   const yesNo = (v?: boolean) => (v == null ? "" : v ? "Yes" : "No");
   let allOpen = $state(false);
+  // A checked entry can still carry traps or time-stamp notes an automated pass added later.
+  let unrevTraps = $derived(traps.filter((t) => t.reviewed === false).length);
+  let unrevConv = $derived(s.conventions?.reviewed === false);
+  let exceptText = $derived(s.reviewed === false ? "" : [unrevTraps ? plural(unrevTraps, "trap") : "",
+    unrevConv ? "the time-stamp notes" : ""].filter(Boolean).join(" and "));
+  const spanText = (c: { start: number; end?: number }) =>
+    c.end === c.start ? String(c.start) : `${c.start} to ${c.end ?? "now"}`;
   // In-page index: the source page runs long, so each section is one tap away.
   let toc = $derived([
     ["sd-traps", "Known traps"],
@@ -78,6 +85,9 @@
       {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={12} />Checked by hand</span>{/if}</p>
   </header>
 
+  {#if exceptText}
+    <p class="note"><strong>Checked by hand, except {exceptText}.</strong> An automated research pass added those later; confirm them at the publisher before relying on them.</p>
+  {/if}
   {#if s.reviewed === false}
     <p class="note"><strong>Not yet checked by hand.</strong> Compiled automatically from the publisher's pages. Confirm the details there before relying on them.</p>
   {/if}
@@ -86,7 +96,7 @@
     <div><dt>Finest level</dt><dd class="lvl"><LevelDot tier={s._tier} size={10} />{TEXT.level[s.level]}</dd></div>
     <div><dt>Time step</dt><dd>{TEXT.step[s.resolution]}</dd></div>
     <div><dt>Re-hosting</dt><dd><Verdict value={s.licence.redistribution} /></dd></div>
-    <div><dt>Coverage</dt><dd class="num">{coverageText(s.coverage)}</dd></div>
+    <div><dt>Data covers</dt><dd class="num">{spanText(s.coverage)}</dd></div>
     <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
     <div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
   </dl>
@@ -97,7 +107,7 @@
       <CopyButton text={s.access.url} what="access URL" label="Copy URL" />
       <CopyButton text={entryLink} what="link to this entry" label="Copy link" />
     </div>
-    <p class="terms">Licence: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}<span class="sub">{" · "}{s.licence.verified ? "read on the publisher's page" : "not yet read"}</span></p>
+    <p class="terms">Licence: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}<span class="sub">{" · "}{s.licence.verified ? `read on the publisher's page${s.licence.read ? ` on ${s.licence.read}` : ""}` : "not yet read"}</span></p>
     {#if s.licence.attribution && creditIsRule(s.licence.attribution)}<p class="credit"><span class="sub">How to credit:</span> {creditText(s.licence.attribution)}</p>
     {:else if s.licence.attribution}<p class="credit"><span class="sub">Credit:</span> <q>{creditText(s.licence.attribution)}</q><CopyButton text={creditText(s.licence.attribution)} what="credit line" /></p>{/if}
   </div>
@@ -116,7 +126,7 @@
         {#each traps as t, i (i)}
           <li>
             <details open={allOpen}>
-              <summary><span class="tn num" aria-hidden="true">{i + 1}</span><span class="ts">{t.summary}</span><Icon name="chev" size={14} /></summary>
+              <summary><span class="tn num" aria-hidden="true">{i + 1}</span><span class="ts">{t.summary}{#if t.reviewed === false && s.reviewed !== false}{" "}<span class="tag pend">Not yet checked by hand</span>{/if}</span><Icon name="chev" size={14} /></summary>
               <div class="tb">
                 {#if t.detail}<p class="td">{#each linkify(t.detail) as part, j (j)}{#if part.url}<Ext href={part.url} />{:else}{part.text}{/if}{/each}</p>{/if}
                 <p class="te">Evidence: <Ext href={t.evidence} />{#if t.found}<span class="sub">{" · "}found {t.found}</span>{/if}</p>
@@ -138,8 +148,11 @@
     {@const c = s.conventions}
     <section id="sd-reading">
       <h3>Time stamps and units</h3>
+      {#if c.reviewed === false && s.reviewed !== false}<p class="sub">Not yet checked by hand.</p>{/if}
       <dl class="kv">
-        <div><dt>Time zone</dt><dd class:unk={c.timezone === "unknown"}>{zoneText(c.timezone)}</dd></div>
+        <div><dt>Time zone</dt><dd class:unk={c.timezone === "unknown" && !c.observed}>
+          {#if c.timezone === "unknown" && c.observed}Not stated by the publisher. The data follow {zoneText(c.observed.timezone)}{" "}(<Ext href={c.observed.evidence} label="evidence" />).
+          {:else}{zoneText(c.timezone)}{/if}</dd></div>
         <div><dt>Time stamp</dt><dd class:unk={c.timestamp === "unknown"}>{cap(STAMP[c.timestamp] ?? c.timestamp)}</dd></div>
         <div><dt>Values</dt><dd class:unk={c.value === "unknown" && c.unit === "unknown"}>{c.unit === "unknown" && c.value === "unknown" ? "Unit and type of value (mean, total or instantaneous) not stated" : `${c.unit === "unknown" ? "Unit not stated" : c.unit}, ${VALUE[c.value] ?? c.value}`}</dd></div>
         <div><dt>Stated in</dt><dd><Ext href={c.evidence} /></dd></div>
@@ -166,6 +179,7 @@
     <h3>Licence</h3>
     <dl class="kv">
       <div><dt>Terms</dt><dd>{#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}{#if s.licence.spdx}<span class="sub">{" · "}{s.licence.spdx}</span>{/if}</dd></div>
+      <div><dt>Read at source</dt><dd>{s.licence.verified ? (s.licence.read ?? "Yes, date not recorded") : "Not yet"}</dd></div>
       {#if s.licence.note}<div><dt>Note</dt><dd>{s.licence.note}</dd></div>{/if}
     </dl>
   </section>
@@ -191,10 +205,10 @@
   <section id="sd-checks">
     <h3>Checks</h3>
     <dl class="kv">
-      <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : "Yes"}</dd></div>
+      <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : exceptText ? `Yes, except ${exceptText}` : "Yes"}</dd></div>
       <div><dt>Links</dt><dd>
         {#if links}
-          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, checked {store.checks.links?.checked}</span>
+          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, tested {store.checks.links?.checked}</span>
           {#each links.broken as b (b.url)}<span class="bad">Broken: <Ext href={b.url} /> ({b.role})</span>{/each}
           {#each links.recheck as b (b.url)}<span class="bad">Now loads, so the trap may be fixed: <Ext href={b.url} /></span>{/each}
           {#if links.unchecked.length}<span class="sub block">Not tested: the site refused automated requests or timed out</span>{/if}
@@ -227,7 +241,7 @@
   {/if}
 
   <footer>
-    <p class="sub">Last checked {s.last_checked}{s.checked_by ? ` · ${s.checked_by}` : ""}</p>
+    <p class="sub">Entry last checked {s.last_checked}{s.checked_by ? ` · ${s.checked_by}` : ""}</p>
     <a href="{REPO}/edit/main/sources/{s.id}.yaml" target="_blank" rel="noopener">Correct this entry on GitHub</a>
   </footer>
 </article>
@@ -298,6 +312,7 @@
   .lnk { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
   .tag { display: inline-flex; align-items: center; padding: 0 6px; height: 18px; border-radius: 9px; background: var(--surface-3); font-size: 11px; font-weight: 500; }
   .tag.rev { gap: 3px; background: none; border: 1px solid var(--line-strong); color: var(--ink-2); }
+  .tag.pend { height: 17px; margin-left: 2px; vertical-align: 1px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   footer { display: grid; gap: 4px; padding-top: 4px; font-size: 12.5px; }
   @media (max-width: 420px) { .kv div { grid-template-columns: 1fr; gap: 2px; } }
   /* On a phone the index wraps rather than hiding sections off to the side. */

@@ -31,6 +31,7 @@ conventions:
     (Vinddata, Parkproduktion, Historiske vinddata), not the maanedsdata_2002_2017.xlsx workbook;
     the traps were updated to match on 2026-11-07. Read 2026-11-06 by an automated research pass;
     not yet reviewed.
+  reviewed: false
 access:
   method: bulk-download
   url: https://ens.dk/en/analyses-and-statistics/overview-energy-sector
@@ -44,6 +45,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: Credit the Danish Energy Agency (Energistyrelsen) as the source.
   verified: true
+  read: 2026-11-06
   note: >-
     The policy forbids altering or distorting the content, so re-hosting the files unchanged is
     fine, but cleaned or derived copies are open to question. The catalogue's map converts the
@@ -67,6 +69,7 @@ traps:
       (x above 700,000), so the map points are unaffected. Found by an automated research pass on 2026-11-07; not yet reviewed by a
       person.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/runbooks/dk.md
+    reviewed: false
   - summary: >-
       The files on the page have changed: monthly output now covers only the last three years,
       and the older monthly workbook is no longer linked, though it still downloads.
@@ -89,6 +92,7 @@ traps:
       turbines. Found by an automated research pass on 2026-11-07; not yet reviewed by a person.
     evidence: https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren
     found: 2026-11-07
+    reviewed: false
   - summary: >-
       Before 2023, a wind park's output was split equally across its turbines, so per-turbine
       values inside parks are not measurements of those turbines.
@@ -105,6 +109,7 @@ traps:
       automated research pass on 2026-11-07; not yet reviewed by a person.
     evidence: https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren
     found: 2026-11-07
+    reviewed: false
   - summary: Production is published only for company-owned turbines, so many rows have none.
     detail: >-
       The page's data-structure note says "Produktionsdata fremgår kun på vindkraftanlæg ejet af
@@ -115,6 +120,7 @@ traps:
       reviewed by a person.
     evidence: https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren
     found: 2026-11-07
+    reviewed: false
   - summary: The register's download link changes with every refresh.
     detail: >-
       Each refresh gets a new media id, so a pinned link returns an old snapshot. Record the
@@ -139,6 +145,7 @@ traps:
       2026-11-07; not yet reviewed by a person.
     evidence: https://ens.dk/media/8748/download
     found: 2026-11-07
+    reviewed: false
   - summary: >-
       Some turbines appear on two rows, and one turbine's output is split across them, so keying
       on the turbine number without combining rows loses or double-counts output.
@@ -154,6 +161,7 @@ traps:
       on 2026-11-07; not yet reviewed by a person.
     evidence: https://ens.dk/media/8748/download
     found: 2026-11-07
+    reviewed: false
 tools:
   - name: PyVWF (fetch/dk.py, process/dk.py)
     url: https://github.com/ellyess/PyVWF

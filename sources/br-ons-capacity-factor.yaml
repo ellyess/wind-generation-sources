@@ -28,6 +28,7 @@ conventions:
     only: the 2018 file has no 2018-11-04 00:00, the hour skipped when Brazilian daylight saving began
     that night, which suggests local Brasília time with daylight saving before 2019. Read 2026-11-06
     by an automated research pass; not yet reviewed.
+  reviewed: false
 access:
   method: bulk-download
   url: https://dados.ons.org.br/dataset/fator-capacidade-2
@@ -42,6 +43,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: Credit ONS and say what changes were made.
   verified: true
+  read: 2026-11-06
   note: No version is given, so no exact SPDX identifier. Data are provided as is and may be discontinued.
 traps:
   - summary: Curtailment is severe and sits inside the capacity factor unless removed with the separate constrained-off dataset.
@@ -69,6 +71,7 @@ traps:
       2026-11-07; not yet reviewed by a person.
     evidence: https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/fator_capacidade_2_di/FATOR_CAPACIDADE_2018.csv
     found: 2026-11-07
+    reviewed: false
 notes: >-
   Hourly capacity factor per wind complex with its time-varying installed capacity and
   coordinates in the same file: about 152 complexes and 26 GW in mid-2023. Pair with ONS

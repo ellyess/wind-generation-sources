@@ -25,6 +25,7 @@ conventions:
     thousand tonnes of oil equivalent (KTOE) and terajoules (TJ), so filter on unit=GWH. Values
     are annual, labelled by year. Read 2026-11-06 by an automated research pass; not yet
     reviewed.
+  reviewed: false
 access:
   method: api
   url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
@@ -38,6 +39,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: "Source: Eurostat, dataset DOI, access date"
   verified: true
+  read: 2026-11-06
   note: Data for countries outside the EU, EFTA and candidate countries, and data Eurostat did not produce, are for non-commercial use only.
 traps:
   - summary: Eurostat codes Greece as EL and the United Kingdom as UK, not the ISO codes GR and GB.
@@ -60,6 +62,7 @@ traps:
       404 on 2026-11-10. From PyVWF's check of 2026-11-09; added 2026-11-10 from PyVWF's
       records, not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/build_it_capacity_from_eurostat.py#L11-L18
+    reviewed: false
 notes: >-
   The audit reference. Compare each year's energy from a higher-resolution source against
   Eurostat's gross wind production to catch series that measure only part of a fleet. Wind is

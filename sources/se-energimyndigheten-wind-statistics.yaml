@@ -27,6 +27,7 @@ conventions:
     first production figure is 0.10 GWh for 1984 (1982 and 1983 are "."), and EN0105_5's onshore
     and offshore production is "." for 2003 and starts in 2004 (55.91 GWh offshore, 803.55 GWh
     onshore).
+  reviewed: false
 access:
   method: api
   url: https://pxexternal.energimyndigheten.se/
@@ -39,6 +40,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: "Källa: Energimyndigheten (Source: Swedish Energy Agency)"
   verified: true
+  read: 2026-11-06
   note: If the data are processed, do not name the agency as the source; say the figures are processed from its data. API use needs no permission.
 traps:
   - summary: Annual totals only; use them as the denominator and the audit, not as a time series.
@@ -61,6 +63,7 @@ traps:
       reviewed by a person.
     evidence: https://pxexternal.energimyndigheten.se/api/v1/en/Energimyndighetens_statistikdatabas/Officiell_energistatistik/Vindkraftsstatistik/EN0105_5.px
     found: 2026-11-07
+    reviewed: false
   - summary: The API server does not send its intermediate certificate, so Python requests with certifi fail TLS verification.
     detail: >-
       On 2026-11-07 "openssl s_client -showcerts" against pxexternal.energimyndigheten.se:443
@@ -73,6 +76,7 @@ traps:
       not yet reviewed by a person.
     evidence: https://pxexternal.energimyndigheten.se/api/v1/en/Energimyndighetens_statistikdatabas/Officiell_energistatistik/Vindkraftsstatistik/EN0105_5.px
     found: 2026-11-07
+    reviewed: false
   - summary: A decommissioned turbine stays in the statistics until its third year, so installed capacity and turbine counts run high, and past production can be revised upward.
     detail: >-
       Energimyndigheten's quality declaration for the 2020 wind statistics (section 2.2.3)
@@ -84,6 +88,7 @@ traps:
       overstatement. Added 2026-11-10 from PyVWF's records and the publisher's quality
       declaration; not yet reviewed by a person.
     evidence: https://www.energimyndigheten.se/globalassets/statistik/officiell-statistik/statistikprodukter/vindkraftsstatistik/kvalitetsdeklaration-vindkraftstatistik-2020.pdf
+    reviewed: false
 notes: >-
   Official annual wind production and year-end installed capacity, onshore and offshore. ENTSO-E's
   Swedish generation came to 0.976-1.007 of this table's production each year in 2015-21.

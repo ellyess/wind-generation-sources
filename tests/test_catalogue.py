@@ -141,3 +141,51 @@ def test_correction_dated_after_last_checked_is_warned():
     text = MINIMAL.replace("last_checked: 2026-11-01\n", note + "last_checked: 2026-11-01\n")
     found = check_entry(Path("no-example-source.yaml"), parse_entry(text), VALIDATOR, TODAY)
     assert [p.fatal for p in found] == [False] and "2026-11-03" in found[0].message
+
+
+TRAP = "traps:\n  - summary: Something goes wrong here.\n    detail: Found by a pass; not yet reviewed by a person.\n    evidence: https://example.org/x\n"
+
+
+def test_unreviewed_trap_in_a_reviewed_entry_must_say_so():
+    assert any("trap 1" in m for m in check(MINIMAL + TRAP))
+    assert check(MINIMAL + TRAP + "    reviewed: false\n") == []
+
+
+def test_unreviewed_conventions_in_a_reviewed_entry_must_say_so():
+    text = MINIMAL.replace("  evidence: https://example.org/docs\n",
+                           "  evidence: https://example.org/docs\n  note: Read by a pass; not yet reviewed.\n")
+    assert any("conventions" in m for m in check(text))
+    fixed = text.replace("not yet reviewed.\n", "not yet reviewed.\n  reviewed: false\n")
+    assert check(fixed) == []
+
+
+def test_part_review_flag_in_an_unreviewed_entry_is_only_a_warning():
+    text = MINIMAL + TRAP + "    reviewed: false\nreviewed: false\n"
+    found = check_entry(Path("no-example-source.yaml"), parse_entry(text), VALIDATOR, TODAY)
+    assert found and all(not p.fatal for p in found)
+
+
+def test_observed_time_zone_only_when_the_publisher_states_none():
+    observed = "  observed:\n    timezone: Europe/Oslo\n    evidence: https://example.org/data\n"
+    text = MINIMAL.replace("  evidence: https://example.org/docs\n",
+                           "  evidence: https://example.org/docs\n" + observed)
+    assert any("observed" in m for m in check(text))
+    assert check(text.replace("  timezone: UTC\n", "  timezone: unknown\n")) == []
+
+
+def test_licence_read_date_needs_a_verified_licence_read_before_last_checked():
+    read = "  verified: false\n  read: 2026-10-30\n"
+    assert any("not verified" in m for m in check(MINIMAL.replace("  verified: false\n", read)))
+    ok = MINIMAL.replace("  verified: false\n", "  url: https://example.org/terms\n  verified: true\n  read: 2026-10-30\n")
+    assert check(ok) == []
+    assert any("after last_checked" in m for m in check(ok.replace("read: 2026-10-30", "read: 2026-11-02")))
+
+
+def test_coordinates_cannot_be_none_when_units_are_placed_from_the_publisher(tmp_path):
+    from wgs.catalogue import coordinate_problems
+    (tmp_path / "no-example-source.csv").write_text(
+        "entry,unit_id,location_source\nno-example-source,A,publisher\n", encoding="utf-8")
+    entry = parse_entry(MINIMAL)
+    assert coordinate_problems([entry], tmp_path)
+    entry["coordinates"] = "separate-dataset"
+    assert coordinate_problems([entry], tmp_path) == []

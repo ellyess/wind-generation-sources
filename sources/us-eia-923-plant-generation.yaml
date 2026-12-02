@@ -25,6 +25,7 @@ conventions:
     "A" the monthly values are EIA imputations; "AM" records, which all annual wind respondents
     carry from 2023, hold reported months (see traps; corrected 2026-11-07). Read 2026-11-06 by
     an automated research pass; not yet reviewed.
+  reviewed: false
 access:
   method: bulk-download
   url: https://www.eia.gov/electricity/data/eia923/
@@ -38,6 +39,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: "Source: U.S. Energy Information Administration (with the publication date, for example \"(Oct 2008)\")"
   verified: true
+  read: 2026-11-06
   note: >-
     Photos, contributed private documents and the EIA logo are excluded. Corrected 2026-11-08: the
     attribution said "with the date of access"; EIA's page asks for "an acknowledgment, which
@@ -70,6 +72,7 @@ traps:
       -109.0 MWh in February 2021. Keep them rather than clipping to zero. Detail added
       2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/sources/eia_us.py#L65-L68
+    reviewed: false
   - summary: Coordinates and nameplate are in a separate form (EIA-860), and a few plants use a placeholder code that joins to nothing.
     detail: >-
       Join on plant code to EIA-860. In 2021 one plant (code 99999 and similar placeholders) did
@@ -85,6 +88,7 @@ traps:
       January" carry a line break inside the cell. Collapse whitespace in the headers before
       selecting columns. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/datasets/eia_us.py#L123-L128
+    reviewed: false
   - summary: A plant can appear on two wind rows in one year, each holding "." for the months it does not cover; sum the rows and read "." as missing, not zero.
     detail: >-
       In the 2020 file Willmar (plant 2022) has one wind row flagged as a combined heat and power
@@ -93,6 +97,7 @@ traps:
       (395.504 MWh). Wind rows with "." in at least one monthly net generation cell number 49,
       108, 64 and 39 in the 2019 to 2022 final files. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/datasets/eia_us.py#L101-L105
+    reviewed: false
 tools:
   - name: PUDL (Public Utility Data Liberation)
     url: https://github.com/catalyst-cooperative/pudl

@@ -18,8 +18,9 @@ SNIPPETS = ROOT / "snippets"
 CSV_FIELDS = [
     "id", "name", "publisher", "countries", "level", "technology", "measure", "resolution",
     "coverage_start", "coverage_end", "capacity", "coordinates", "curtailment", "timezone",
-    "timestamp", "unit", "value", "access_method",
-    "url", "key_required", "licence", "spdx", "redistribution", "licence_verified", "traps",
+    "timezone_observed", "timestamp", "unit", "value", "access_method",
+    "url", "key_required", "licence", "spdx", "redistribution", "licence_verified",
+    "licence_read", "traps",
     "status", "reviewed", "last_checked",
 ]
 
@@ -42,6 +43,7 @@ def _row(entry: dict) -> dict:
         "capacity": entry["capacity"],
         "coordinates": entry["coordinates"],
         "curtailment": entry.get("curtailment", "unknown"),
+        "timezone_observed": conv.get("observed", {}).get("timezone", ""),
         "access_method": acc["method"],
         "url": acc["url"],
         "key_required": acc["key_required"],
@@ -49,6 +51,7 @@ def _row(entry: dict) -> dict:
         "spdx": lic.get("spdx", ""),
         "redistribution": lic["redistribution"],
         "licence_verified": lic["verified"],
+        "licence_read": lic.get("read", ""),
         "traps": len(entry.get("traps", [])),
         "status": entry["status"],
         "reviewed": entry.get("reviewed", True),

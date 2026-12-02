@@ -29,6 +29,7 @@ conventions:
     time zone (NEM time)", with no daylight saving. The value is power, not energy. Read
     2026-11-06 by an automated research pass; measure corrected 2026-11-07 (see notes); not yet
     reviewed.
+  reviewed: false
 access:
   method: bulk-download
   url: https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/
@@ -42,6 +43,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: Accurate and appropriate attribution of the AEMO material, and AEMO as its author.
   verified: true
+  read: 2026-11-06
   note: Excludes confidential documents and reports commissioned by others.
 traps:
   - summary: Archives are cut on market-time month boundaries (Australian Eastern Standard Time, UTC+10, all year), not UTC months.
@@ -67,6 +69,7 @@ traps:
       automated research pass on 2026-11-07; not yet reviewed by a person.
     evidence: "https://nemweb.com.au/Reports/CURRENT/MMSDataModelReport/Electricity/ElectricityDataModelReport_files/Elec20.htm"
     found: 2026-11-07
+    reviewed: false
   - summary: A dispatch unit (DUID) is not always one wind farm; some farms are split across several units, and some units cover more than one farm.
     detail: >-
       Snowtown II is split across SNOWNTH1 and SNOWSTH1, Goyder South across GSWF1A and GSWF1B1,
@@ -77,12 +80,14 @@ traps:
       before joining units to locations or adding them up. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/configs/curation/aemo_au_aliases.csv?plain=1#L8-L33
     found: 2026-07-16
+    reviewed: false
   - summary: The Generation Information workbook gives capacity on one row per group of identical turbines, so a unit's capacity is the sum of its rows, not its first row.
     detail: >-
       "Agg Nameplate Capacity (MW AC)" is per row, and a unit with two turbine types has two
       rows: Boco Rock is listed as 9 turbines of 1.60 MW and 58 of 1.70 MW. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/datasets/aemo_au.py#L104-L106
     found: 2026-07-16
+    reviewed: false
   - summary: Registered capacity over time is in the DUDETAIL table, not DUDETAILSUMMARY, and each monthly archive repeats the whole history.
     detail: >-
       DUDETAILSUMMARY holds effective-dated region and dispatch type but no capacity; the
@@ -92,6 +97,7 @@ traps:
       workbook's nameplate is today's and would make early months look too low. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/fetch/aemo_au.sh#L5-L9
     found: 2026-07-16
+    reviewed: false
 tools:
   - name: NEMOSIS
     url: https://github.com/UNSW-CEEM/NEMOSIS

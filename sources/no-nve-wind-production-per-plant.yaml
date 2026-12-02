@@ -33,6 +33,7 @@ conventions:
     fixed UTC+1 base. The data suggest, but NVE does not state, MWh per hour: each plant's
     highest value sits just under its registered capacity (Roan 251.0 against 255.6 MW, Kvitfjell
     191.3 against 197.4 MW in NVE's register).
+  reviewed: false
 access:
   method: bulk-download
   url: https://www.nve.no/media/13399/vindprod2002-2021_kraftverk_utcplus1.xlsx
@@ -45,6 +46,7 @@ licence:
   url: "https://api.nve.no/doc/"
   redistribution: unclear
   verified: true
+  read: 2026-11-06
   note: "NVE's API documentation gives NLOD, 'compatible with CC BY 3.0', and asks for a link to the service. No terms were found for the per-plant production file itself."
 traps:
   - summary: The file ends at 22:00 UTC on 31 December 2021, so the year's last hour is missing.
@@ -65,6 +67,7 @@ traps:
       2021, and does not use it as observations. For metered output use this file. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/build_no_obs_from_nve.py#L15-L16
     found: 2026-10-25
+    reviewed: false
   - summary: NVE's turbine register dates turbines when they are formally commissioned, often months after they start producing, so a new farm's output can exceed the capacity it is given.
     detail: >-
       This file has no capacity; the usual denominator is NVE's register
@@ -77,6 +80,7 @@ traps:
       Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/build_no_obs_from_nve.py#L18-L24
     found: 2026-10-25
+    reviewed: false
 notes: >-
   Hourly output per wind farm, metered at the grid connection. Capacity, turbines and
   commissioning dates come from NVE's wind power plant register API
