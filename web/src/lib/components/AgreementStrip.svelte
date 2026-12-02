@@ -17,7 +17,7 @@
   <figure class="agree">
     <figcaption>
       <span class="t">Annual totals compared</span>
-      <span class="n">{agr.year}, against {c.reference.publisher ?? c.reference.name}'s {twh(ref.twh)} TWh{national ? " (national figure)" : ""}. Bands: 15% and 30%.</span>
+      <span class="n">Each source's {agr.year} total divided by {c.reference.publisher ?? c.reference.name}'s {twh(ref.twh)} TWh{national ? " (national figure)" : ""}. Shading marks ±15% and ±30%.</span>
     </figcaption>
     <ol>
       {#each c.values as v (v.source)}
@@ -25,20 +25,20 @@
         {@const s = store.byId.get(v.source)}
         {@const tone = isRef ? "ref" : BAND_TONE[v.band ?? "small"]}
         <li>
-          {#if s}<a class="nm" {...store.link({ source: v.source })} title="{s.publisher}, {stepText(s).toLowerCase()} data"><span class="pn">{s.publisher}</span><small>{stepText(s)}</small></a>
-          {:else}<a class="nm" href={v.url} target="_blank" rel="noopener"><span class="pn">{v.publisher ?? v.source}</span><small>Annual figure</small></a>{/if}
+          {#if s}<a class="nm" {...store.link({ source: v.source })} title="{s.publisher}, {stepText(s).toLowerCase()} data"><span class="pn">{s.publisher}</span><small>{isRef ? `Reference, ${stepText(s).toLowerCase()}` : stepText(s)}</small></a>
+          {:else}<a class="nm" href={v.url} target="_blank" rel="noopener"><span class="pn">{v.publisher ?? v.source}</span><small>{isRef ? "Reference, annual figure" : "Annual figure"}</small></a>{/if}
           <span class="val num">{twh(v.twh)}&nbsp;<small>TWh</small></span>
-          <span class="scale" role="img" aria-label={isRef ? "Reference" : `Ratio ${v.ratio?.toFixed(2)}, ${BAND_TEXT[v.band ?? "small"]}`}>
+          <span class="scale" role="img" aria-label={isRef ? "Reference" : `${v.ratio?.toFixed(2)} times the reference, ${BAND_TEXT[v.band ?? "small"].toLowerCase()}`}>
             <i class="b30"></i><i class="b15"></i><i class="one"></i>
             <b class="mk t-{tone}" class:clamped={v.ratio != null && (v.ratio < LO || v.ratio > HI)} style:left={pos(isRef ? 1 : v.ratio ?? 1)}></b>
           </span>
-          <span class="ratio num">{isRef ? "Ref." : v.ratio?.toFixed(2) ?? "–"}</span>
+          <span class="ratio num">{isRef ? "1.00" : v.ratio?.toFixed(2) ?? "–"}</span>
         </li>
       {/each}
     </ol>
     <div class="axis" aria-hidden="true"><span></span><span></span>
       <span class="ticks">{#each [0.7, 1, 1.3] as m (m)}<span style:left={pos(m)}>{m === 1 ? "1" : m}</span>{/each}</span><span></span></div>
-    <p class="cave">Catches series that miss part of the fleet. A match may only mean shared upstream data.</p>
+    <p class="cave">A low ratio usually means a series misses part of the fleet. A close match can simply mean two sources copy the same upstream data.</p>
     {#if national}<details class="method"><summary>Why this reference</summary>{c.reference.why}{#if c.reference.url} <Ext href={c.reference.url} label="Evidence" />{/if}</details>{/if}
   </figure>
 {/if}

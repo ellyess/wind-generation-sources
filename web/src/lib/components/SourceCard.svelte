@@ -19,12 +19,12 @@
     <span class="lvl">{TEXT.level[s.level]} · {TEXT.step[s.resolution]} · <span class="num">{coverageText(s.coverage)}</span></span>
     {#if hasLive(s.id)}<span class="tag live"><Icon name="live" size={12} />Live chart</span>{/if}
     {#if s.status !== "active"}<span class="tag">{TEXT.status[s.status]}</span>{/if}
-    {#if s.reviewed !== false}<span class="tag rev" title="A person has checked this entry against the publisher's pages"><Icon name="check" size={11} />Reviewed</span>{/if}
+    {#if s.reviewed !== false}<span class="tag rev" title="A person has checked this entry against the publisher's pages"><Icon name="check" size={11} />Checked by hand</span>{/if}
   </span>
   <span class="foot">
-    <Verdict value={s.licence.redistribution} />
+    <Verdict value={s.licence.redistribution} prefix="Re-hosting" />
     {#if traps}<span class="traps"><Icon name="trap" size={13} />{plural(traps, "trap")}</span>{/if}
-    {#if s.access.key_required}<span class="key">Key needed</span>{/if}
+    {#if s.access.key_required}<span class="key">Access key needed</span>{/if}
   </span>
 </a>
 

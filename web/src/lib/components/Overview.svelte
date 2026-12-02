@@ -39,16 +39,16 @@
 
 <div class="overview">
   <header>
-    <h1>Observed wind generation, country by country</h1>
-    <p class="lead">Where to find <strong>metered or reported</strong> wind output, whether you may re-host it, and its traps.</p>
+    <h1>Where to find observed wind generation data</h1>
+    <p class="lead">Sources of <strong>metered or reported</strong> wind power output, from single turbines to national totals. Each entry says whether you may publish a copy (re-host it) and lists its known traps: the pitfalls that skew results, with evidence.</p>
     <p class="stats">
       <span><b class="num">{store.sources.length}</b> sources</span>
       <span><b class="num">{store.catalogued.size}</b> countries</span>
-      <span><b class="num">{fine}</b> with farm or turbine data</span>
-      <span><b class="num">{traps}</b> traps</span>
-      <span title="The rest stay Unclear until read"><b class="num">{read}</b> licences read</span>
-      <span title="The rest are leads from an automated research pass"><b class="num">{reviewed}</b> reviewed</span>
-      <a class="lnk" {...store.link({ view: "checks", country: "", source: "" })}>How it is checked</a>
+      <span><b class="num">{fine}</b> with per-farm or per-turbine data</span>
+      <span><b class="num">{traps}</b> known traps</span>
+      <span><b class="num">{read}</b> of {store.sources.length} licences read at source</span>
+      <span><b class="num">{reviewed}</b> checked by hand</span>
+      <a class="lnk" {...store.link({ view: "checks", country: "", source: "" })}>How entries are checked</a>
     </p>
   </header>
 
@@ -65,7 +65,7 @@
       </ul>
     {/if}
     <div class="cards">
-      {#if !results.length && !places.length}<p class="empty">Nothing matches{searching ? ` "${store.q.trim()}"` : " these filters"}. <button type="button" class="lnk" onclick={() => store.clearFilters()}>Clear filters</button></p>{/if}
+      {#if !results.length && !places.length}<p class="empty">No source matches{searching ? ` "${store.q.trim()}"` : " these filters"}. <button type="button" class="lnk" onclick={() => store.clearFilters()}>{searching ? "Clear search and filters" : "Clear filters"}</button></p>{/if}
       {#each results.slice(0, 60) as s (s.id)}<SourceCard {s} />{/each}
       {#if store.filtered.length > 60}<a class="more" {...store.link({ view: "sources" })}>Show all {store.filtered.length} in the table</a>{/if}
     </div>
@@ -84,7 +84,7 @@
         </ul>
       </section>
     {/each}
-    {#if !groups.length}<p class="empty">No country matches these filters.</p>{/if}
+    {#if !groups.length}<p class="empty">No country has a source under these filters.</p>{/if}
   {/if}
 </div>
 

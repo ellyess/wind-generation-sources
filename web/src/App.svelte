@@ -46,7 +46,7 @@
     <p class="loading">Loading the catalogue.</p>
   {:else if store.view === "map"}
     <div class="mapview" data-depth={store.source || store.country ? "detail" : "top"}><Panel />
-      {#await mapView!}<div class="map-wrap"></div>{:then m}<m.default />{:catch}<p class="loading">The map could not load; the lists still work.</p>{/await}
+      {#await mapView!}<div class="map-wrap"></div>{:then m}<m.default />{:catch}<p class="loading">The map could not load. The country list and the Sources table still work.</p>{/await}
     </div>
   {:else if store.view === "sources"}
     <SourcesView />

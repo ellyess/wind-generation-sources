@@ -23,7 +23,7 @@
 </script>
 
 <figure class="cov">
-  <figcaption><span class="t">Years covered</span><span class="n">Colour shows level, as on the map</span></figcaption>
+  <figcaption><span class="t">Years covered</span><span class="n">Colour shows each source's level, as in the map key</span></figcaption>
   <ol>
     {#each list as s (s.id)}
       {@const end = s.coverage.end ? s.coverage.end + 1 : now + 1}

@@ -421,12 +421,12 @@
     </div>
   {/if}
 
-  {#if failed}<p class="map-state">{failed} The lists and tables still work.</p>
+  {#if failed}<p class="map-state">{failed} The country list and the Sources table still work.</p>
   {:else if !ready}<p class="map-loading" aria-live="polite">Loading the map</p>{/if}
 
   <div class="legend" class:open={keyOpen} role="group" aria-label="Map key">
     <button type="button" class="lg-toggle" aria-expanded={keyOpen} aria-controls="map-key" onclick={toggleKey}>
-      <span>{keyOpen ? "Countries by finest level" : "Key"}</span><Icon name="chev" size={14} />
+      <span>{keyOpen ? "Finest data level by country" : "Map key"}</span><Icon name="chev" size={14} />
     </button>
     <ul id="map-key">
       {#each [1, 2, 3, 4] as t (t)}
@@ -436,8 +436,8 @@
           </button>
         </li>
       {/each}
-      {#if counts[0]}<li class="muted"><LevelDot tier={0} size={12} /><span>None under these filters</span><b class="num">{counts[0]}</b></li>{/if}
-      {#if store.farms?.farms.length}<li class="lg-sub">Points</li><li class="muted"><i class="farm" aria-hidden="true"></i><span>Farm or turbine with its own output</span><b class="num">{(store.farms.farms.length - approxCount).toLocaleString("en-GB")}</b></li>{/if}
+      {#if counts[0]}<li class="muted"><LevelDot tier={0} size={12} /><span>No source under these filters</span><b class="num">{counts[0]}</b></li>{/if}
+      {#if store.farms?.farms.length}<li class="lg-sub">Points</li><li class="muted"><i class="farm" aria-hidden="true"></i><span>Farm or turbine with published output</span><b class="num">{(store.farms.farms.length - approxCount).toLocaleString("en-GB")}</b></li>{/if}
       {#if sizedCount}<li class="muted"><i class="sizes" aria-hidden="true"><i></i><i></i></i><span>Larger circle, more capacity</span><b></b></li>{/if}
       {#if approxCount}<li class="muted"><i class="farm approx" aria-hidden="true"></i><span>Approximate: at its postcode centre</span><b class="num">{approxCount.toLocaleString("en-GB")}</b></li>{/if}
     </ul>

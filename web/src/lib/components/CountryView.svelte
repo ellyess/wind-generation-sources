@@ -77,21 +77,21 @@
   <h1>{store.placeName(code)}</h1>
   <p class="sum">
     Finest data: <LevelDot tier={finest} size={10} /> <strong>{TIER_TEXT[finest].toLowerCase()}</strong>, {TEXT.step[all[0].resolution].toLowerCase()}{#if finestIsSite}{", from a single site "}({coverageText(all[0].coverage)}){/if}.
-    {#if best}Start with <strong><a {...store.link({ source: best.id })} title={best.name}>{shortName(best.publisher)}</a></strong>{best !== all[0] ? ` (${TEXT.level[best.level].toLowerCase()}, ${TEXT.step[best.resolution].toLowerCase()})` : ""}:
-      <span class="sub">re-hosting {TEXT.reuse[best.licence.redistribution]?.toLowerCase()}{best.access.key_required ? ", key needed" : ""}.</span>{/if}
+    {#if best}Best starting point: <strong><a {...store.link({ source: best.id })} title={best.name}>{shortName(best.publisher)}</a></strong>{best !== all[0] ? ` (${TEXT.level[best.level].toLowerCase()}, ${TEXT.step[best.resolution].toLowerCase()})` : ""}:
+      <span class="sub">re-hosting {TEXT.reuse[best.licence.redistribution]?.toLowerCase()}{best.access.key_required ? ", access key needed" : ""}.</span>{/if}
   </p>
   <p class="upd num">
-    <span>{plural(all.length, "source")}{own.length ? `, ${own.length} for ${store.placeName(code)} only` : all.length === 1 ? ", from a multi-country dataset" : ", all multi-country datasets"}</span>
-    <span>Records {coverageText({ start: earliest, end: latest })}</span>
-    <span>{open ? `${open} of ${all.length} may be re-hosted` : "none may be re-hosted"}</span>
-    {#if checked}<span title="Entries last checked {checked}{store.checks.links ? `; links checked by machine ${store.checks.links.checked}` : ''}">Checked <time datetime={checked}>{checked}</time></span>{/if}
+    <span>{plural(all.length, "source")}{own.length ? `: ${own.length} for ${store.placeName(code)} alone${all.length > own.length ? `, ${all.length - own.length} multi-country` : ""}` : all.length === 1 ? ", from a multi-country dataset" : ", all multi-country datasets"}</span>
+    <span>Data from {latest ? `${earliest} to ${latest}` : `${earliest} to now`}</span>
+    <span>{open ? `${open} of ${all.length} may be re-hosted` : "none confirmed for re-hosting"}</span>
+    {#if checked}<span title="Entries last checked {checked}{store.checks.links ? `; links checked by machine ${store.checks.links.checked}` : ''}">Entries checked <time datetime={checked}>{checked}</time></span>{/if}
   </p>
 
   <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
   <div class="cards">
     {#each listed as s (s.id)}<SourceCard {s} />{/each}
     {#if shown.length > FEW}<button type="button" class="more" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>{showAll ? "Show fewer" : `Show all ${shown.length} sources`}</button>{/if}
-    {#if !shown.length}<p class="empty">No source for {store.placeName(code)} matches these filters. <button type="button" onclick={() => store.clearFilters()}>Clear filters</button></p>{/if}
+    {#if !shown.length}<p class="empty">No source for {store.placeName(code)} matches these filters. <button type="button" onclick={() => store.clearFilters()}>{store.q ? "Clear search and filters" : "Clear filters"}</button></p>{/if}
   </div>
 
   <h2>Output and coverage</h2>

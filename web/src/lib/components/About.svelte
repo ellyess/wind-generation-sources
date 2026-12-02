@@ -24,16 +24,16 @@
       <dd>Metered, settled, certified or reported by the publisher. Simulated series, such as renewables.ninja, EMHIRES or
         capacity factors from reanalysis, are left out.</dd>
       <dt>Licences read at source</dt>
-      <dd>Each licence is read on the publisher's own page and dated. Until then, re-hosting stays <em>Unclear</em>.</dd>
+      <dd>Each licence is read on the publisher's own page, and each entry records when it was last checked. Until a licence has been read, re-hosting stays <em>Unclear</em>.</dd>
       <dt>Every trap cites its evidence</dt>
       <dd>A trap is a property of the source, such as a mislabelled column, a silent change or a gap, linked to the documentation, issue or audit that shows it.</dd>
       <dt>Metadata and links only</dt>
       <dd>The catalogue never re-hosts a publisher's data. Live charts are fetched by your browser from publishers that allow it,
         and nothing is stored.</dd>
       <dt>Checked by machine, and said so</dt>
-      <dd>Links are requested weekly; one that refuses automated requests is reported as not judged, never as working.
+      <dd>Links are requested weekly; one that refuses automated requests is reported as not tested, never as working.
         Annual totals are compared with a whole-fleet national figure, or else Eurostat or Ember, and each stated time step with the data.
-        Entries a person has checked are marked <em>Reviewed</em>; the rest come from an automated research pass and are leads.
+        Entries a person has checked are marked <em>Checked by hand</em>. The rest come from an automated research pass, so confirm their details at the publisher.
         <a class="lnk" {...store.link({ view: "checks" })}>Latest results</a></dd>
     </dl>
 

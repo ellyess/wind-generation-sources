@@ -8,7 +8,7 @@ export const TIER: Record<string, number> = {
   turbine: 1, farm: 2, "connection-point": 2, complex: 2, company: 3, zone: 3, country: 4,
 };
 export const TIER_TEXT: Record<number, string> = {
-  1: "Turbine", 2: "Farm or plant", 3: "Zone or company", 4: "National total", 0: "None catalogued",
+  1: "Turbine", 2: "Farm or plant", 3: "Zone or company", 4: "National total", 0: "No source"
 };
 export const TIER_LONG: Record<number, string> = {
   1: "Output per turbine", 2: "Output per farm, plant, complex or connection point",
@@ -25,7 +25,7 @@ export const TEXT: Record<string, Record<string, string>> = {
     zone: "Zone (a market, balancing or reporting area)",
     complex: "Complex (several farms reported together)",
     "connection-point": "Connection point (output where it meets the grid)",
-    company: "Company", country: "Country",
+    company: "Company", country: "National total",
   },
   step: {
     "1s": "1 s", "1min": "1 min", "5min": "5 min", "10min": "10 min", "15min": "15 min",

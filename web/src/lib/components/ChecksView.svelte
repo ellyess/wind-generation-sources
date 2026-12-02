@@ -41,25 +41,25 @@
 
 <div class="checks">
   <header>
-    <h1>Checks</h1>
-    <p class="lead">By machine, each week: every link is requested, every Python snippet run, and each keyless source's {agr?.year ?? "annual"} wind total compared with a reference.</p>
+    <h1>How the catalogue is checked</h1>
+    <p class="lead">Every week, by machine: each link is requested, each Python snippet is run, and the {agr?.year ?? "annual"} wind total of each source that needs no access key is compared with a reference figure.</p>
     <details class="method"><summary>Method</summary>
       The total is summed from the raw data. The reference is the national figure where one covers the whole wind fleet for the calendar year,
       otherwise Eurostat's gross production, or Ember's outside Eurostat's countries. A national figure is only as good as its publisher.
-      Within 15% agrees; within 30% is noted.
+      A total within 15% of the reference counts as agreeing; within 30% is noted.
     </details>
   </header>
   {#if !links && !agr && !snips.length}<p class="loading">Loading the checks.</p>{/if}
 
   <dl class="stats">
     {#if links}
-      <div><dt>Links that load</dt><dd class="num">{links.summary.ok} <small>of {links.summary.ok + links.summary.broken + links.summary.recheck + links.summary.unchecked}</small></dd><dd class="sub">{links.summary.broken} broken{links.summary.recheck ? `, ${links.summary.recheck} now load, so their traps may be out of date` : ""}, {links.summary.unchecked} not judged: refused automated requests or timed out</dd></div>
+      <div><dt>Links that load</dt><dd class="num">{links.summary.ok} <small>of {links.summary.ok + links.summary.broken + links.summary.recheck + links.summary.unchecked}</small></dd><dd class="sub">{links.summary.broken} broken{links.summary.recheck ? `, ${links.summary.recheck} now load, so their traps may be out of date` : ""}, {links.summary.unchecked} not tested (the site refused automated requests or timed out)</dd></div>
     {/if}
     {#if snips.length}
       <div><dt>Python snippets that ran cleanly</dt><dd class="num">{snips.filter((r) => r.result === "ok").length} <small>of {snips.length}</small></dd><dd class="sub">{snips.filter((r) => r.result === "failed").length} failed, {snips.filter((r) => r.result === "skipped").length} not run automatically</dd></div>
     {/if}
     {#if agr}
-      <div><dt>Annual totals within 15%</dt><dd class="num">{counts[0]} <small>of {judged.length}</small></dd><dd class="sub">{counts[1]} within 30%, {counts[2]} further out</dd></div>
+      <div><dt>Annual totals within 15% of the reference</dt><dd class="num">{counts[0]} <small>of {judged.length}</small></dd><dd class="sub">{counts[1]} within 30%, {counts[2]} further out</dd></div>
       <div><dt>Countries compared</dt><dd class="num">{rows.length}</dd><dd class="sub">Totals compared {agr.checked}</dd></div>
     {/if}
   </dl>
@@ -67,7 +67,7 @@
   {#if agr}
     <section class="plot">
       <h2>Each source's {agr.year} total as a ratio of the reference</h2>
-      <p class="sub">Furthest disagreement first; log scale, bands at 15% and 30%. A match may only mean shared upstream data.</p>
+      <p class="sub">Furthest from the reference first, on a log scale. Shading marks ±15% and ±30%. A close match can simply mean two sources copy the same upstream data.</p>
       {#if natRefs.length}
         <details class="method"><summary>National references ({natRefs.length})</summary>{#each natRefs as [iso, c], i (iso)}{i ? "; " : ""}{store.placeName(iso)}, {#if c.reference.url}<Ext href={c.reference.url} label={c.reference.name} />{:else}<button type="button" class="lnk" onclick={() => store.go({ view: "sources", source: c.reference.source })}>{c.reference.name}</button>{/if}{/each}. Elsewhere Eurostat, or Ember outside Eurostat's countries.</details>
       {/if}
@@ -86,7 +86,7 @@
           <rect class="b30" x={x(0.7)} y="0" width={x(1.3) - x(0.7)} height={H} />
           <rect class="b15" x={x(0.85)} y="0" width={x(1.15) - x(0.85)} height={H} />
           <!-- Ticks top and bottom, so the scale is readable wherever the long plot is scrolled to. -->
-          <text class="ax cap" x={LABEL - 10} y="-8" text-anchor="end">Ratio</text>
+          <text class="ax cap" x={LABEL - 10} y="-8" text-anchor="end">{narrow ? "× reference" : "Source ÷ reference"}</text>
           {#each ticks as t (t)}
             <line class={t === 1 ? "one" : "grid"} x1={x(t)} x2={x(t)} y1="0" y2={H} />
             <text class="ax" x={x(t)} y="-8" text-anchor="middle">{t}</text>
@@ -108,7 +108,7 @@
                 {@const cx = x(v.ratio!)}
                 {@const cy = ROW / 2}
                 <g class="mk t-{tone}" role="button" tabindex="-1"
-                  onpointerenter={(e) => (hover = { x: Math.max(0, Math.min(e.offsetX, w - Math.min(300, w) - 16)), y: e.offsetY, lines: [`${store.placeName(r.iso)}: ${s ? `${s.publisher} · ${stepText(s)}` : v.publisher ?? v.source}`, `${twh(v.twh)} TWh against ${r.ref}'s ${twh(r.refTwh)} TWh`, `Ratio ${v.ratio!.toFixed(2)}, ${BAND_TEXT[v.band ?? "small"].toLowerCase()}`, ...(off ? [`Off the scale: drawn at the ${off < 0 ? "left" : "right"} edge`] : [])] })}
+                  onpointerenter={(e) => (hover = { x: Math.max(0, Math.min(e.offsetX, w - Math.min(300, w) - 16)), y: e.offsetY, lines: [`${store.placeName(r.iso)}: ${s ? `${s.publisher} · ${stepText(s)}` : v.publisher ?? v.source}`, `${twh(v.twh)} TWh against ${r.ref}'s ${twh(r.refTwh)} TWh`, `${v.ratio!.toFixed(2)} times the reference, ${BAND_TEXT[v.band ?? "small"].toLowerCase()}`, ...(off ? [`Off the scale: drawn at the ${off < 0 ? "left" : "right"} edge`] : [])] })}
                   onclick={() => (s ? store.go({ view: "sources", source: v.source }) : v.url && window.open(v.url, "_blank", "noopener"))} onkeydown={() => {}}>
                   {#if off}
                     <path d={off < 0 ? `M${cx + 5},${cy - 6}L${cx - 3},${cy}L${cx + 5},${cy + 6}Z` : `M${cx - 5},${cy - 6}L${cx + 3},${cy}L${cx - 5},${cy + 6}Z`} />
@@ -130,7 +130,7 @@
       <details class="method astable"><summary>Show as a table</summary>
         <div class="tblwrap">
           <table>
-            <thead><tr><th scope="col">Country</th><th scope="col">Source</th><th scope="col" class="r">TWh</th><th scope="col" class="r">Reference</th><th scope="col" class="r">Ratio</th><th scope="col">Band</th></tr></thead>
+            <thead><tr><th scope="col">Country</th><th scope="col">Source</th><th scope="col" class="r">TWh</th><th scope="col" class="r">Reference</th><th scope="col" class="r">Source ÷ reference</th><th scope="col">Band</th></tr></thead>
             <tbody>
               {#each rows as r (r.iso)}
                 {#each r.vals as v (v.source)}
@@ -150,9 +150,9 @@
 
   {#if stepsOff.length || broken.length}
     <section class="issues">
-      <h2>Needs a look</h2>
+      <h2>Open problems</h2>
       <ul>
-        {#each stepsOff as s (s.source)}<li><button type="button" onclick={() => store.go({ view: "sources", source: s.source })}>{store.byId.get(s.source)?.name ?? s.source}</button>: states {s.stated_minutes} minutes, the data show {s.observed_minutes}.</li>{/each}
+        {#each stepsOff as s (s.source)}<li><button type="button" onclick={() => store.go({ view: "sources", source: s.source })}>{store.byId.get(s.source)?.name ?? s.source}</button>: the entry states {s.stated_minutes} minutes; the data show {s.observed_minutes}.</li>{/each}
         {#each broken as b (b.url)}<li><button type="button" onclick={() => store.go({ view: "sources", source: b.id })}>{store.byId.get(b.id)?.name ?? b.id}</button>: {b.role} link broken, <Ext href={b.url} />.</li>{/each}
       </ul>
     </section>

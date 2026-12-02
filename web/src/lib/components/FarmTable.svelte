@@ -109,7 +109,7 @@
           <tr>
             <th scope="col" aria-sort={aria("name")}><button type="button" onclick={() => by("name")}>Name<span class="arr" aria-hidden="true">{arrow("name")}</span></button></th>
             <th scope="col" class="mw" aria-sort={aria("mw")}><button type="button" onclick={() => by("mw")}>MW<span class="arr" aria-hidden="true">{arrow("mw")}</span></button></th>
-            <th scope="col" class="how"><span>Placed by</span></th>
+            <th scope="col" class="how"><span>Location from</span></th>
           </tr>
         </thead>
         <tbody>

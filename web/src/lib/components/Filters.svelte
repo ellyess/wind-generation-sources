@@ -19,23 +19,23 @@
   <label class="search">
     <Icon name="search" />
     <span class="visually-hidden">Search</span>
-    <input type="search" placeholder="Search country, publisher, dataset or trap" autocomplete="off" spellcheck="false"
+    <input type="search" placeholder="Search countries, publishers, traps" autocomplete="off" spellcheck="false"
       value={store.q} oninput={(e) => typed(e.currentTarget.value)} />
   </label>
   <button type="button" class="ftoggle" aria-expanded={open} aria-controls="filter-menus" onclick={() => (open = !open)}>
     <Icon name="chev" size={14} />Filters{picked ? ` · ${picked}` : ""}
   </button>
   <div class="sel" id="filter-menus" class:open>
-    <label><span>Region</span>
+    <label><span>Continent</span>
       <select value={store.region} onchange={(e) => store.set("region", e.currentTarget.value)}>
-        <option value="">Anywhere</option>
+        <option value="">All continents</option>
         {#each CONTINENTS as c (c)}<option value={c}>{c}</option>{/each}
       </select></label>
     <label><span>Level</span>
       <select value={store.level} onchange={(e) => store.set("level", e.currentTarget.value)}>
         <option value="">Any level</option>
-        <optgroup label="Map groups">{#each [1, 2, 3, 4] as t (t)}<option value="tier:{t}">{TIER_TEXT[t]}</option>{/each}</optgroup>
-        <optgroup label="Exact level">{#each levels as l (l)}<option value={l}>{TEXT.level[l]} only</option>{/each}</optgroup>
+        <optgroup label="Grouped as on the map">{#each [1, 2, 3, 4] as t (t)}<option value="tier:{t}">{TIER_TEXT[t]}</option>{/each}</optgroup>
+        <optgroup label="One level only">{#each levels as l (l)}<option value={l}>{TEXT.level[l]} only</option>{/each}</optgroup>
       </select></label>
     <label><span>Time step</span>
       <select value={store.step} onchange={(e) => store.set("step", e.currentTarget.value)}>
@@ -47,31 +47,31 @@
       </select></label>
     <label><span>Re-hosting</span>
       <select value={store.reuse} onchange={(e) => store.set("reuse", e.currentTarget.value)}>
-        <option value="">Any terms</option>
-        <option value="open">Allowed, with or without credit</option>
+        <option value="">Any licence</option>
+        <option value="open">Allowed (with or without credit)</option>
         {#each Object.entries(TEXT.reuse) as [k, v] (k)}<option value={k}>{v}</option>{/each}
       </select></label>
-    <label><span>Capacity</span>
+    <label><span>Capacity figures</span>
       <select value={store.cap} onchange={(e) => store.set("cap", e.currentTarget.value)}>
-        <option value="">Any</option>
-        <option value="included">In the same data</option>
-        <option value="any">In the same or a separate dataset</option>
+        <option value="">Not needed</option>
+        <option value="included">In the same dataset</option>
+        <option value="any">In this or a separate dataset</option>
       </select></label>
     <label><span>Status</span>
       <select value={store.status} onchange={(e) => store.set("status", e.currentTarget.value)}>
         <option value="">Any status</option>
         {#each Object.entries(TEXT.status) as [k, v] (k)}<option value={k}>{v}</option>{/each}
       </select></label>
-    <label><span>Review</span>
+    <label><span>Checked by hand</span>
       <select value={store.review} onchange={(e) => store.set("review", e.currentTarget.value)}>
-        <option value="">Any review</option>
-        <option value="reviewed">Reviewed by a person</option>
-        <option value="unreviewed">Not yet reviewed</option>
+        <option value="">Either</option>
+        <option value="reviewed">Yes</option>
+        <option value="unreviewed">Not yet</option>
       </select></label>
   </div>
   <p class="count" aria-live="polite">
     <span class="num"><b>{n}</b> {n === total ? `source${n === 1 ? "" : "s"}` : `of ${total} sources`}</span>
-    {#if store.activeFilters}<button type="button" class="clear" onclick={() => store.clearFilters()}>Clear filters</button>{/if}
+    {#if store.activeFilters}<button type="button" class="clear" onclick={() => store.clearFilters()}>{store.q ? "Clear search and filters" : "Clear filters"}</button>{/if}
   </p>
 </div>
 

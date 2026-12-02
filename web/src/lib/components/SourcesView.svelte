@@ -60,7 +60,7 @@
     const typing = (e.target as Element | null)?.closest("input, select, textarea");
     if (e.key === "Escape" && src && !typing) store.go({ source: "" });
   }
-  const cols: [Key, string][] = [["name", "Source"], ["area", "Area"], ["level", "Level"], ["step", "Step"], ["cov", "Coverage"], ["reuse", "Re-hosting"], ["traps", "Traps"]];
+  const cols: [Key, string][] = [["name", "Source"], ["area", "Countries"], ["level", "Level"], ["step", "Time step"], ["cov", "Coverage"], ["reuse", "Re-hosting"], ["traps", "Traps"]];
 </script>
 
 <svelte:window onkeydown={onKey} />
@@ -91,11 +91,11 @@
                 <a class="open" {...store.link({ source: s.id })}>{s.name}</a>
                 <span class="pub">{s.publisher}
                   {#if hasLive(s.id)}<span class="tag live"><Icon name="live" size={11} />Live chart</span>{/if}
-                  {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={11} />Reviewed</span>{/if}
+                  {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={11} />Checked by hand</span>{/if}
                   {#if s.status !== "active"}<span class="tag">{TEXT.status[s.status]}</span>{/if}
                 </span>
                 <span class="m-meta"><span>{areaText(s.countries, store.placeName)}</span><span class="mm-lv">{" · "}<span class="lv"><LevelDot tier={s._tier} />{TEXT.level[s.level]}</span></span><span>{" · "}{TEXT.step[s.resolution]}</span><span class="mm-cov">{" · "}<span class="num">{coverageText(s.coverage)}</span></span></span>
-                <span class="m-verdict"><Verdict value={s.licence.redistribution} /></span>
+                <span class="m-verdict"><Verdict value={s.licence.redistribution} prefix="Re-hosting" /></span>
               </th>
               <td class="area">{areaText(s.countries, store.placeName)}</td>
               <td class="level"><span class="lv"><LevelDot tier={s._tier} />{TEXT.level[s.level]}</span></td>

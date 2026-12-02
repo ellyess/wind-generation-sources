@@ -67,7 +67,7 @@
     <span class="t"><Icon name="live" />{data?.kind === "bars" ? "Last 30 days" : "Last 7 days"}, live from {src?.publisher ?? "the publisher"}</span>
     {#if last && data}
       {@const at = hp ?? last}
-      <span class="read num">{hp ? "" : "Latest, "}{data.kind === "bars" ? fmtDay(at.t) : fmtTime(at.t)}: <b>{nf.format(at.v)} {data.unit}</b>{#if !hp && lagHours > 6}<span class="lag">{" · "}{lagHours} hours behind now</span>{/if}</span>
+      <span class="read num">{hp ? "" : "Latest, "}{data.kind === "bars" ? fmtDay(at.t) : fmtTime(at.t)}: <b>{nf.format(at.v)} {data.unit}</b>{#if !hp && lagHours > 6}<span class="lag">{" · "}{lagHours} hours old</span>{/if}</span>
     {/if}
   </figcaption>
 

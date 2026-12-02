@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { store } from "../store.svelte";
+  import { REPO, store } from "../store.svelte";
   import CountryView from "./CountryView.svelte";
   import Icon from "./Icon.svelte";
   import Overview from "./Overview.svelte";
@@ -36,11 +36,11 @@
   {:else if store.source}
     <a class="back" {...store.link(backTo)}><Icon name="back" />{backLabel}</a>
     <h1 class="missing">No source called <code>{store.source}</code></h1>
-    <p class="missing-p">It may have been renamed or removed. Search the catalogue for its publisher instead.</p>
+    <p class="missing-p">It may have been renamed or removed. <a {...store.link({ source: "", country: "" })}>Search the catalogue</a> for its publisher.</p>
   {:else if store.country && store.sources.length && !store.catalogued.has(store.country)}
     <a class="back" {...store.link({ country: "" })}><Icon name="back" />All countries</a>
     <h1 class="missing">Nothing catalogued for {store.placeName(store.country)}</h1>
-    <p class="missing-p">No source in the catalogue covers <code>{store.country}</code> yet. Search the catalogue, or see the research backlog for leads.</p>
+    <p class="missing-p">No source in the catalogue covers <code>{store.country}</code> yet. <a {...store.link({ source: "", country: "" })}>Search the catalogue</a>, see the <a href="{REPO}/blob/main/RESEARCH_BACKLOG.md" target="_blank" rel="noopener">research backlog on GitHub</a>, or <a href="{REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">suggest a source</a>.</p>
   {:else if store.country}
     <CountryView code={store.country} />
   {:else}

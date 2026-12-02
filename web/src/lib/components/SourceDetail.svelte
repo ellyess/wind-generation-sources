@@ -38,11 +38,11 @@
   let allOpen = $state(false);
   // In-page index: the source page runs long, so each section is one tap away.
   let toc = $derived([
-    ["sd-traps", "Traps"],
-    ...(hasLive(s.id) ? [["sd-live", "Live"]] : []),
-    ...(s.conventions ? [["sd-reading", "Reading"]] : []),
+    ["sd-traps", "Known traps"],
+    ...(hasLive(s.id) ? [["sd-live", "Live chart"]] : []),
+    ...(s.conventions ? [["sd-reading", "Time stamps"]] : []),
     ...(s.snippet ? [["sd-python", "Python"]] : []),
-    ["sd-access", "Access"], ["sd-licence", "Licence"], ["sd-data", "Data"], ["sd-checks", "Checks"],
+    ["sd-access", "Access"], ["sd-licence", "Licence"], ["sd-data", "Fields"], ["sd-checks", "Checks"],
   ] as [string, string][]);
   let root: HTMLElement;
   function jump(id: string) {
@@ -66,7 +66,7 @@
     if (last < text.length) out.push({ text: text.slice(last) });
     return out;
   }
-  let notCross = $derived(s.access.key_required ? "it needs a key" : s.access.method === "api" ? "no reader is written for it yet" : "it is not read by machine yet");
+  let notCross = $derived(s.access.key_required ? "this source needs an access key" : s.access.method === "api" ? "no reader has been written for its API yet" : "it cannot be read by machine yet");
 </script>
 
 <article class="detail" bind:this={root}>
@@ -75,11 +75,11 @@
     <p class="pub">{s.publisher}{s.publisher_role ? `, ${TEXT.role[s.publisher_role]?.toLowerCase() ?? s.publisher_role}` : ""}</p>
     <p class="id"><code>{s.id}</code>
       {#if s.status !== "active"}<span class="tag">{TEXT.status[s.status]}</span>{/if}
-      {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={12} />Reviewed by a person</span>{/if}</p>
+      {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={12} />Checked by hand</span>{/if}</p>
   </header>
 
   {#if s.reviewed === false}
-    <p class="note"><strong>Unreviewed.</strong> Compiled automatically from the publisher's pages; treat details as leads.</p>
+    <p class="note"><strong>Not yet checked by hand.</strong> Compiled automatically from the publisher's pages. Confirm the details there before relying on them.</p>
   {/if}
 
   <dl class="facts">
@@ -87,17 +87,17 @@
     <div><dt>Time step</dt><dd>{TEXT.step[s.resolution]}</dd></div>
     <div><dt>Re-hosting</dt><dd><Verdict value={s.licence.redistribution} /></dd></div>
     <div><dt>Coverage</dt><dd class="num">{coverageText(s.coverage)}</dd></div>
-    <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", key needed" : ", no key"}</dd></div>
-    <div><dt>Area</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
+    <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
+    <div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
   </dl>
 
   <div class="use">
     <div class="actions">
-      <a class="primary" href={s.access.url} target="_blank" rel="noopener">Open the data<Icon name="out" size={14} /></a>
+      <a class="primary" href={s.access.url} target="_blank" rel="noopener">Open at the publisher<Icon name="out" size={14} /></a>
       <CopyButton text={s.access.url} what="access URL" label="Copy URL" />
       <CopyButton text={entryLink} what="link to this entry" label="Copy link" />
     </div>
-    <p class="terms">Terms: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}<span class="sub">{" · "}{s.licence.verified ? "read on the publisher's page" : "not yet read"}</span></p>
+    <p class="terms">Licence: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}<span class="sub">{" · "}{s.licence.verified ? "read on the publisher's page" : "not yet read"}</span></p>
     {#if s.licence.attribution && creditIsRule(s.licence.attribution)}<p class="credit"><span class="sub">How to credit:</span> {creditText(s.licence.attribution)}</p>
     {:else if s.licence.attribution}<p class="credit"><span class="sub">Credit:</span> <q>{creditText(s.licence.attribution)}</q><CopyButton text={creditText(s.licence.attribution)} what="credit line" /></p>{/if}
   </div>
@@ -126,7 +126,7 @@
         {/each}
       </ol>
     {:else}
-      <p class="muted">None recorded yet, which is not the same as none existing.</p>
+      <p class="muted">No traps recorded yet. That does not mean there are none.</p>
     {/if}
   </section>
 
@@ -137,7 +137,7 @@
   {#if s.conventions}
     {@const c = s.conventions}
     <section id="sd-reading">
-      <h3>Reading the data</h3>
+      <h3>Time stamps and units</h3>
       <dl class="kv">
         <div><dt>Time zone</dt><dd class:unk={c.timezone === "unknown"}>{zoneText(c.timezone)}</dd></div>
         <div><dt>Time stamp</dt><dd class:unk={c.timestamp === "unknown"}>{cap(STAMP[c.timestamp] ?? c.timestamp)}</dd></div>
@@ -171,7 +171,7 @@
   </section>
 
   <section id="sd-data">
-    <h3>The data</h3>
+    <h3>Fields and coverage</h3>
     <dl class="kv">
       <div><dt>Measure</dt><dd>{TEXT.measure[s.measure]}</dd></div>
       <div><dt>Level</dt><dd>{TEXT.levelLong[s.level]}</dd></div>
@@ -191,34 +191,34 @@
   <section id="sd-checks">
     <h3>Checks</h3>
     <dl class="kv">
-      <div><dt>Reviewed</dt><dd>{s.reviewed === false ? "Not yet by a person" : "By a person"}</dd></div>
+      <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : "Yes"}</dd></div>
       <div><dt>Links</dt><dd>
         {#if links}
-          {links.ok} of {links.total} load<span class="sub">, checked {store.checks.links?.checked}</span>
+          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, checked {store.checks.links?.checked}</span>
           {#each links.broken as b (b.url)}<span class="bad">Broken: <Ext href={b.url} /> ({b.role})</span>{/each}
           {#each links.recheck as b (b.url)}<span class="bad">Now loads, so the trap may be fixed: <Ext href={b.url} /></span>{/each}
-          {#if links.unchecked.length}<span class="sub block">{links.unchecked.length} not judged: refused automated requests or timed out</span>{/if}
+          {#if links.unchecked.length}<span class="sub block">Not tested: the site refused automated requests or timed out</span>{/if}
         {:else}Not checked yet{/if}
       </dd></div>
       {#if agr}
         <div><dt>Annual total, {agr.year}</dt><dd>
           {#if comps.length === 1}
             {@const r = comps[0]}
-            {twh(r.twh)} TWh against {r.ref}'s {twh(r.refTwh)} TWh{#if r.ratio != null}: ratio <span class="num">{r.ratio.toFixed(2)}</span>, {BAND_TEXT[r.band ?? "small"].toLowerCase()}{/if}.
+            {twh(r.twh)} TWh, against {r.ref}'s {twh(r.refTwh)} TWh{#if r.ratio != null}: ratio <span class="num">{r.ratio.toFixed(2)}</span>, {BAND_TEXT[r.band ?? "small"].toLowerCase()}{/if}.
           {:else if comps.length > 1}
-            Compared for {comps.length} countries: {comps.filter((r) => r.band === "agrees").length} within 15%.
+            Compared for {comps.length} countries: {comps.filter((r) => r.band === "agrees").length} within 15% of the reference.
             {@const off = comps.filter((r) => r.band === "outside" || r.band === "noted")}
             {#if off.length}<span class="block">Further out: {#each off as r, i (r.iso)}{i ? ", " : ""}<a class="lnk" {...store.link({ country: r.iso, source: "" })}>{store.placeName(r.iso)}</a> <span class="num">{r.ratio?.toFixed(2)}</span>{/each}</span>{/if}
           {:else if asRef}
-            The reference for {plural(asRef, "country", "countries")} in the cross-check.
+            Used as the reference total for {plural(asRef, "country", "countries")} on the Checks page.
           {:else if agr.failures.some((f) => f.source === s.id)}
             The reader failed on the last run.
           {:else}
-            <span class="sub">Not cross-checked: {notCross}.</span>
+            <span class="sub">Not compared, because {notCross}.</span>
           {/if}
         </dd></div>
       {/if}
-      {#if step}<div><dt>Time step found</dt><dd>{#if step.agrees}{step.observed_minutes} minutes in the {agr?.year} data, as stated{:else}<span class="bad">States {step.stated_minutes} minutes; the data show {step.observed_minutes}</span>{/if}</dd></div>{/if}
+      {#if step}<div><dt>Time step found</dt><dd>{#if step.agrees}{step.observed_minutes} minutes in the {agr?.year} data, as stated{:else}<span class="bad">The entry states {step.stated_minutes} minutes; the data show {step.observed_minutes}</span>{/if}</dd></div>{/if}
     </dl>
   </section>
 
