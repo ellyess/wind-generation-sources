@@ -1,5 +1,6 @@
 <script lang="ts">
   import { REPO, store } from "../store.svelte";
+  import { dateText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Icon from "./Icon.svelte";
 
@@ -49,10 +50,10 @@
     <p class="run" class:ok={run.result === "ok"} class:bad={run.result === "failed"}>
       {#if run.result === "ok"}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" /></svg>
-        Ran cleanly on {run.checked}{run.seconds != null ? ` in ${run.seconds} s` : ""}{#if run.summary}<span class="out">Last line printed: <code>{run.summary}</code></span>{/if}
+        Ran cleanly on {dateText(run.checked)}{run.seconds != null ? ` in ${run.seconds === 1 ? "1 second" : `${run.seconds} seconds`}` : ""}{#if run.summary}<span class="out">Last line printed: <code>{run.summary}</code></span>{/if}
       {:else if run.result === "failed"}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1" /></svg>
-        Failed on {run.checked}: <code>{run.error}</code>{#if run.last_ok}<span class="sub">{" · "}last ran cleanly {run.last_ok}</span>{/if}
+        Failed on {dateText(run.checked)}: <code>{run.error}</code>{#if run.last_ok}<span class="sub">{" · "}last ran cleanly {dateText(run.last_ok)}</span>{/if}
       {:else}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle class="ring" cx="6" cy="6" r="4" /></svg>
         Not run automatically: {run.reason}

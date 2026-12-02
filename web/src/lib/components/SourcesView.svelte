@@ -121,7 +121,7 @@
     </div>
     {#if store.picked.length}
       <div class="cmpbar" role="region" aria-label="Comparison">
-        <p aria-live="polite"><b class="num">{store.picked.length}</b> of {MAX_COMPARE} picked{store.picked.length < 2 ? ". Pick one more to compare." : ""}</p>
+        <p aria-live="polite"><b class="num">{store.picked.length}</b> of {MAX_COMPARE} picked{store.picked.length < 2 ? ". Pick one more to compare." : store.picked.length >= MAX_COMPARE ? ", the most at once." : ""}</p>
         <button type="button" class="go" disabled={store.picked.length < 2} onclick={() => store.compare()}>Compare side by side</button>
         <button type="button" class="clr" onclick={() => (store.picked = [])}>Clear</button>
       </div>

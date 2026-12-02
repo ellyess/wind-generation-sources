@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { LEVELS, MAX_COMPARE, store } from "../store.svelte";
-  import { STEPS, TIER, TIER_TEXT, coverageText, plural, shortName } from "../text";
+  import { STEPS, TIER, TIER_TEXT, coverageText, dateText, plural, shortName } from "../text";
   import AgreementStrip from "./AgreementStrip.svelte";
   import AnnualChart from "./AnnualChart.svelte";
   import CoverageChart from "./CoverageChart.svelte";
@@ -87,7 +87,8 @@
     <span>{plural(all.length, "source")}{own.length ? `: ${own.length} for ${store.placeName(code)} alone${all.length > own.length ? `, ${all.length - own.length} multi-country` : ""}` : all.length === 1 ? ", from a multi-country dataset" : ", all multi-country datasets"}</span>
     <span>Data from {latest ? `${earliest} to ${latest}` : `${earliest} to now`}</span>
     <span>{open ? `${open} of ${all.length} may be re-hosted` : "none confirmed for re-hosting"}</span>
-    {#if checked}<span title="Entries last checked {checked}{store.checks.links ? `; links checked by machine ${store.checks.links.checked}` : ''}">Entries checked <time datetime={checked}>{checked}</time></span>{/if}
+    {#if checked}<span>Entries checked <time datetime={checked}>{dateText(checked)}</time></span>{/if}
+    {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time></span>{/if}
   </p>
 
   <div class="sh">

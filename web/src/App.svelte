@@ -32,6 +32,7 @@
 
   $effect(() => {
     const s = store.source ? store.byId.get(store.source) : undefined;
+    if (!store.cat) return;
     const c = store.country ? store.placeName(store.country) : "";
     const view = { map: "", sources: "Sources", checks: "Checks", about: "About", compare: "Compare sources" }[store.view];
     document.title = [s?.name, c, s || c ? "" : view, "Wind Generation Sources"].filter(Boolean).join(" · ");

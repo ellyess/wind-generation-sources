@@ -28,7 +28,7 @@ export const TEXT: Record<string, Record<string, string>> = {
     company: "Company", country: "National total",
   },
   step: {
-    "1s": "1 s", "1min": "1 min", "5min": "5 min", "10min": "10 min", "15min": "15 min",
+    "1s": "1 second", "1min": "1 min", "5min": "5 min", "10min": "10 min", "15min": "15 min",
     "30min": "30 min", hourly: "Hourly", daily: "Daily", monthly: "Monthly", annual: "Annual",
   },
   reuse: {
@@ -136,8 +136,8 @@ export function zoneText(z: string): string {
   return `${z.replace(/_/g, " ")} local time, with daylight saving`;
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2026-11-08" as "8 Nov 2026": unambiguous in every reading order. Anything else passes through. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-11-08" as "8 November 2026", the GOV.UK form: unambiguous in every reading order. Anything else passes through. */
 export function dateText(iso?: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
   return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso ?? "";

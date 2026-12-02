@@ -89,7 +89,7 @@
         </select></label>
       <label><span>Re-hosting</span>
         <select value={store.reuse} onchange={(e) => store.set("reuse", e.currentTarget.value)}>
-          <option value="">Any licence</option>
+          <option value="">Any</option>
           <option value="open">Allowed, with or without credit</option>
           {#each REUSE_OPTS as k (k)}<option value={k}>{TEXT.reuse[k]}</option>{/each}
         </select></label>

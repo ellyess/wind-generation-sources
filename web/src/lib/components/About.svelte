@@ -4,6 +4,7 @@
   import { catalogueCite, dateText } from "../text";
   let year = $derived((store.cat?.generated ?? "2026").slice(0, 4));
   let cite = $derived(catalogueCite(year, REPO));
+  let read = $derived(store.sources.filter((s) => s.licence.verified).length);
   import CopyButton from "./CopyButton.svelte";
 </script>
 
@@ -26,7 +27,7 @@
       <dd>Metered, settled, certified or reported by the publisher. Simulated series, such as renewables.ninja, EMHIRES or
         capacity factors from reanalysis, are left out.</dd>
       <dt>Licences read at source</dt>
-      <dd>Each licence is read on the publisher's own page, and each entry records when it was last checked. Until a licence has been read, re-hosting stays <em>Unclear</em>.</dd>
+      <dd>Licences are read on the publisher's own page, and the date read is recorded where known. {read} of {store.sources.length} have been read so far; until a licence is read, re-hosting stays <em>Unclear</em>.</dd>
       <dt>Every trap cites its evidence</dt>
       <dd>A trap is a property of the source, such as a mislabelled column, a silent change or a gap, linked to the documentation, issue or audit that shows it.</dd>
       <dt>Metadata and links only</dt>
@@ -60,8 +61,8 @@
       <details>
         <summary>How accurate is this?</summary>
         <p>As good as the publishers, and each entry says where they fall short. Most entries and every map match come from an automated
-          research pass and stay unreviewed until a person checks them, so expect the odd mistake. Each trap was checked against the
-          publisher's own files or documentation and links to that evidence. Name-matched points are proposals; postcode points can be a
+          research pass and stay unreviewed until a person checks them, so expect the odd mistake. Each trap links to the
+          documentation, file or issue that shows it; traps the automated pass added are marked <em>Not yet checked by hand</em>. Name-matched points are proposals; postcode points can be a
           few kilometres off.</p>
       </details>
       <details>
@@ -113,10 +114,11 @@
 
 <style>
   .about { overflow-y: auto; height: 100%; padding: 36px 28px 64px; }
-  article { max-width: 62ch; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 15px; color: var(--ink-2); }
+  /* About 70 characters a line: long enough to read in sentences, short enough to find the next line. */
+  article { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
   h1 { font-size: 28px; letter-spacing: -0.02em; color: var(--ink); }
   h2 { font-size: 17px; color: var(--ink); margin-top: 18px; }
-  .lead { font-size: 16.5px; color: var(--ink); line-height: 1.55; }
+  .lead { font-size: 17.5px; color: var(--ink); line-height: 1.5; }
   dl { margin: 0; display: grid; gap: 4px; }
   dt { font-weight: 600; color: var(--ink); margin-top: 8px; }
   dd { margin: 0; }
@@ -131,7 +133,7 @@
   .credits { font-size: 13px; color: var(--ink-3); }
   h2:focus { outline: none; }
   .news { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-  .news li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .news li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .news time { color: var(--ink-3); font-size: 13px; padding-top: 1px; font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) { .news li { grid-template-columns: 1fr; gap: 2px; } }
   .maint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }

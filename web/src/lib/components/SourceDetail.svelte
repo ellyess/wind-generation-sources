@@ -43,7 +43,8 @@
     unrevConv ? "the time-stamp notes" : ""].filter(Boolean).join(" and "));
   // Section headings sit one level below the page title, whichever level that is.
   let sec = $derived(heading === "h1" ? "h2" : "h3");
-  // "Can I reuse this?" answered in words first; the terms and the credit line follow.
+  // "Can I publish a copy?" answered in words first; the terms and the credit line follow.
+  // The verdict is about re-hosting only, so the heading says so; using the data is a separate question.
   const REUSE_ANSWER: Record<string, string> = {
     allowed: "Yes. You may publish a copy of the data.",
     "allowed-with-attribution": "Yes, if you credit the publisher.",
@@ -58,7 +59,7 @@
     c.end === c.start ? String(c.start) : `${c.start} to ${c.end ?? "now"}`;
   // In-page index: the source page runs long, so each section is one tap away.
   let toc = $derived([
-    ["sd-licence", "Reuse"],
+    ["sd-licence", "Re-hosting"],
     ["sd-traps", "Known traps"],
     ...(hasLive(s.id) ? [["sd-live", "Live chart"]] : []),
     ...(s.conventions ? [["sd-reading", "Time stamps"]] : []),
@@ -121,8 +122,8 @@
   <div class="use">
     <div class="actions">
       <a class="primary" href={s.access.url} target="_blank" rel="noopener">Open at the publisher<Icon name="out" size={14} /></a>
-      <CopyButton text={s.access.url} what="access URL" label="Copy URL" />
-      <CopyButton text={entryLink} what="link to this entry" label="Copy link" />
+      <CopyButton text={s.access.url} what="access URL" label="Copy data URL" />
+      <CopyButton text={entryLink} what="link to this entry" label="Copy entry link" />
     </div>
   </div>
 
@@ -134,17 +135,17 @@
     <div><dt>Measure</dt><dd>{TEXT.measure[s.measure]}</dd></div>
     <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
     <div><dt>Known traps</dt><dd>{#if traps.length}<button type="button" class="lnk" onclick={() => jump("sd-traps")}>{traps.length}</button>{#if unrevTraps && s.reviewed !== false}<span class="sub">, {unrevTraps} not yet checked by hand</span>{/if}{:else}None recorded{/if}</dd></div>
-    <div><dt>Entry last checked</dt><dd class="num">{s.last_checked}</dd></div>
+    <div><dt>Entry last checked</dt><dd class="num">{dateText(s.last_checked)}</dd></div>
   </dl>
 
   <section id="sd-licence" class="reuse">
-    <svelte:element this={sec}>Can I reuse this?</svelte:element>
+    <svelte:element this={sec}>Can I publish a copy?</svelte:element>
     <p class="answer"><Verdict value={s.licence.redistribution} /><span>{reuseAnswer}</span></p>
-    <p class="terms">Terms: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}{#if s.licence.spdx}<span class="sub">{" · "}{s.licence.spdx}</span>{/if}<span class="sub">{" · "}{s.licence.verified ? `read on the publisher's page${s.licence.read ? ` on ${s.licence.read}` : ""}` : "not yet read"}</span></p>
+    <p class="terms">Terms: {#if s.licence.url}<Ext href={s.licence.url} label={s.licence.name} />{:else}{s.licence.name}{/if}{#if s.licence.spdx}<span class="sub">{" · "}{s.licence.spdx}</span>{/if}<span class="sub">{" · "}{s.licence.verified ? `read on the publisher's page${s.licence.read ? ` on ${dateText(s.licence.read)}` : ""}` : "not yet read"}</span></p>
     {#if s.licence.attribution && creditIsRule(s.licence.attribution)}<p class="credit"><span class="sub">How to credit:</span> {creditText(s.licence.attribution)}</p>
     {:else if s.licence.attribution}<p class="credit"><span class="sub">Credit:</span> <q>{creditText(s.licence.attribution)}</q><CopyButton text={creditText(s.licence.attribution)} what="credit line" /></p>{/if}
     {#if s.licence.note}<details class="lnote"><summary>What the terms say</summary><p>{s.licence.note}</p></details>{/if}
-    <p class="disclaim">A reading of the publisher's terms, not legal advice.</p>
+    <p class="disclaim">This is about re-hosting: publishing a copy of the data. Using the data in your own analysis is a separate question that the same terms settle. A reading of the publisher's terms, not legal advice.</p>
   </section>
 
   <nav class="toc" aria-label="On this page">
@@ -164,7 +165,7 @@
               <summary><span class="tn num" aria-hidden="true">{i + 1}</span><span class="ts">{t.summary}{#if t.reviewed === false && s.reviewed !== false}{" "}<span class="tag pend">Not yet checked by hand</span>{/if}</span><Icon name="chev" size={14} /></summary>
               <div class="tb">
                 {#if t.detail}<p class="td">{#each linkify(t.detail) as part, j (j)}{#if part.url}<Ext href={part.url} />{:else}{part.text}{/if}{/each}</p>{/if}
-                <p class="te">Evidence: <Ext href={t.evidence} />{#if t.found}<span class="sub">{" · "}found {t.found}</span>{/if}</p>
+                <p class="te">Evidence: <Ext href={t.evidence} />{#if t.found}<span class="sub">{" · "}found {dateText(t.found)}</span>{/if}</p>
               </div>
             </details>
           </li>
@@ -234,7 +235,7 @@
       <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : exceptText ? `Yes, except ${exceptText}` : "Yes"}</dd></div>
       <div><dt>Links</dt><dd>
         {#if links}
-          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, tested {store.checks.links?.checked}</span>
+          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, tested {dateText(store.checks.links?.checked)}</span>
           {#each links.broken as b (b.url)}<span class="bad">Broken: <Ext href={b.url} /> ({b.role})</span>{/each}
           {#each links.recheck as b (b.url)}<span class="bad">Now loads, so the trap may be fixed: <Ext href={b.url} /></span>{/each}
           {#if links.unchecked.length}<span class="sub block">Not tested: the site refused automated requests or timed out</span>{/if}
@@ -273,7 +274,7 @@
     <p class="cite-q">Optionally, the catalogue entry that led you there:</p>
     <div class="cite"><p>{citeEntry}</p><CopyButton text={citeEntry} what="citation of this entry" /></div>
     <details class="lnote"><summary>BibTeX for the data</summary><pre class="bib">{bib}</pre><CopyButton text={bib} what="BibTeX" /></details>
-    {#if s.licence.attribution}<p class="cite-q">A citation is not the credit the licence asks for; that is under "Can I reuse this?".</p>{/if}
+    {#if s.licence.attribution}<p class="cite-q">A citation is not the credit the licence asks for; that is under "Can I publish a copy?".</p>{/if}
   </section>
 
   <footer>
@@ -305,6 +306,11 @@
     font-size: 12.5px; color: var(--ink-2); }
   .note strong { color: var(--ink); font-weight: 600; }
   .use { display: grid; gap: 8px; }
+  @media (max-width: 420px) {
+    .actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .primary { grid-column: 1 / -1; justify-content: center; height: 36px; }
+    .actions :global(.copy) { height: 32px; justify-content: center; }
+  }
   .terms { font-size: 13px; color: var(--ink-2); }
   .credit { font-size: 13px; color: var(--ink-2); }
   .credit q { color: var(--ink); margin-right: 6px; }

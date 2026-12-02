@@ -1,12 +1,16 @@
 <script lang="ts">
   import { scaleLog } from "d3-scale";
   import { store } from "../store.svelte";
-  import { BAND_TEXT, BAND_TONE, stepText, twh } from "../text";
+  import { BAND_TEXT, BAND_TONE, dateText, plural, stepText, twh } from "../text";
   import Ext from "./Ext.svelte";
 
   let agr = $derived(store.checks.agreement);
   let links = $derived(store.checks.links);
   let snips = $derived(Object.values(store.checks.snippets ?? {}));
+  // The checks promise a weekly run; say so when the newest results are older than that.
+  let lastRun = $derived(links?.checked ?? agr?.checked ?? "");
+  let age = $derived(lastRun ? Math.floor((Date.now() - Date.parse(lastRun.slice(0, 10))) / 86_400_000) : 0);
+  let byHand = $derived(store.sources.filter((s) => s.reviewed !== false).length);
   let w = $state(700);
   let hover = $state<{ x: number; y: number; lines: string[] } | null>(null);
   const LO = 0.05, HI = 8;
@@ -43,6 +47,8 @@
   <header>
     <h1>How the catalogue is checked</h1>
     <p class="lead">Every week, by machine: each link is requested, each Python snippet is run, and the {agr?.year ?? "annual"} wind total of each source that needs no access key is compared with a reference figure.</p>
+    {#if age > 8}<p class="stale"><strong>These results are {plural(age, "day")} old.</strong> The last run was on {dateText(lastRun)}, so links and totals may have changed since.</p>{/if}
+    <p class="hand">By hand: {byHand} of {store.sources.length} entries have been checked by a person against the publisher. The rest come from an automated research pass and say so on their page.</p>
     <details class="method"><summary>Method</summary>
       The total is summed from the raw data. The reference is the national figure where one covers the whole wind fleet for the calendar year,
       otherwise Eurostat's gross production, or Ember's outside Eurostat's countries. A national figure is only as good as its publisher.
@@ -60,7 +66,7 @@
     {/if}
     {#if agr}
       <div><dt>Annual totals within 15% of the reference</dt><dd class="num">{counts[0]} <small>of {judged.length}</small></dd><dd class="sub">{counts[1]} within 30%, {counts[2]} further out</dd></div>
-      <div><dt>Countries compared</dt><dd class="num">{rows.length}</dd><dd class="sub">Totals compared {agr.checked}</dd></div>
+      <div><dt>Countries compared</dt><dd class="num">{rows.length}</dd><dd class="sub">Totals compared {dateText(agr.checked)}</dd></div>
     {/if}
   </dl>
 
@@ -169,6 +175,9 @@
   h1 { font-size: 24px; letter-spacing: -0.02em; }
   h2 { font-size: 15px; }
   .lead { color: var(--ink-2); max-width: 64ch; }
+  .hand { color: var(--ink-2); max-width: 64ch; font-size: 14px; }
+  .stale { max-width: 64ch; padding: 8px 12px; border-radius: var(--radius); background: var(--surface-3); font-size: 13.5px; color: var(--ink-2); }
+  .stale strong { color: var(--ink); }
   .loading { color: var(--ink-3); font-size: 13.5px; }
   .astable .tblwrap { margin-top: 8px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .astable table { width: 100%; border-collapse: collapse; font-size: 12.5px; }

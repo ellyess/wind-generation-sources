@@ -57,7 +57,7 @@
     <p class="lead">Sources of <strong>metered or reported</strong> wind power output, from single turbines to national totals. Each entry says whether you may publish a copy (re-host it) and lists its known traps: the pitfalls that skew results, with evidence.</p>
     <p class="stats">
       <span><b class="num">{store.sources.length}</b> sources</span>
-      <span><b class="num">{store.catalogued.size}</b> countries</span>
+      <span><b class="num">{store.catalogued.size}</b> countries and territories</span>
       <span><b class="num">{fine}</b> with per-farm or per-turbine data</span>
       <span><b class="num">{traps}</b> known traps</span>
       <span><b class="num">{read}</b> of {store.sources.length} licences read at source</span>
