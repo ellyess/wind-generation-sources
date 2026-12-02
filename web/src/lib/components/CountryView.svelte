@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
-  import { LEVELS, store } from "../store.svelte";
-  import { STEPS, TIER, TIER_TEXT, coverageText, plural, shortName } from "../text";
+  import { LEVELS, MAX_COMPARE, store } from "../store.svelte";
+  import { STEPS, TIER, TIER_TEXT, coverageText, dateText, plural, shortName } from "../text";
   import AgreementStrip from "./AgreementStrip.svelte";
   import AnnualChart from "./AnnualChart.svelte";
   import CoverageChart from "./CoverageChart.svelte";
@@ -65,7 +65,10 @@
   const FEW = 5;
   let showAll = $state(false);
   $effect(() => { void code; showAll = false; });
-  let listed = $derived(showAll ? shown : shown.slice(0, FEW));
+  // The recommended source leads the list, so the summary and the first card agree.
+  let ordered = $derived(best && shown.some((s) => s.id === best.id)
+    ? [shown.find((s) => s.id === best.id)!, ...shown.filter((s) => s.id !== best.id)] : shown);
+  let listed = $derived(showAll ? ordered : ordered.slice(0, FEW));
 </script>
 
 <div class="country">
@@ -77,21 +80,25 @@
   <h1>{store.placeName(code)}</h1>
   <p class="sum">
     Finest data: <LevelDot tier={finest} size={10} /> <strong>{TIER_TEXT[finest].toLowerCase()}</strong>, {TEXT.step[all[0].resolution].toLowerCase()}{#if finestIsSite}{", from a single site "}({coverageText(all[0].coverage)}){/if}.
-    {#if best}Start with <strong><a {...store.link({ source: best.id })} title={best.name}>{shortName(best.publisher)}</a></strong>{best !== all[0] ? ` (${TEXT.level[best.level].toLowerCase()}, ${TEXT.step[best.resolution].toLowerCase()})` : ""}:
-      <span class="sub">re-hosting {TEXT.reuse[best.licence.redistribution]?.toLowerCase()}{best.access.key_required ? ", key needed" : ""}.</span>{/if}
+    {#if best}Best starting point: <strong><a {...store.link({ source: best.id })} title={best.name}>{shortName(best.publisher)}</a></strong>{best !== all[0] ? ` (${TEXT.level[best.level].toLowerCase()}, ${TEXT.step[best.resolution].toLowerCase()})` : ""}:
+      <span class="sub">re-hosting {TEXT.reuse[best.licence.redistribution]?.toLowerCase()}{best.access.key_required ? ", access key needed" : ""}.</span>{/if}
   </p>
   <p class="upd num">
-    <span>{plural(all.length, "source")}{own.length ? `, ${own.length} for ${store.placeName(code)} only` : all.length === 1 ? ", from a multi-country dataset" : ", all multi-country datasets"}</span>
-    <span>Records {coverageText({ start: earliest, end: latest })}</span>
-    <span>{open ? `${open} of ${all.length} may be re-hosted` : "none may be re-hosted"}</span>
-    {#if checked}<span title="Entries last checked {checked}{store.checks.links ? `; links checked by machine ${store.checks.links.checked}` : ''}">Checked <time datetime={checked}>{checked}</time></span>{/if}
+    <span>{plural(all.length, "source")}{own.length ? `: ${own.length} for ${store.placeName(code)} alone${all.length > own.length ? `, ${all.length - own.length} multi-country` : ""}` : all.length === 1 ? ", from a multi-country dataset" : ", all multi-country datasets"}</span>
+    <span>Data from {latest ? `${earliest} to ${latest}` : `${earliest} to now`}</span>
+    <span>{open ? `${open} of ${all.length} may be re-hosted` : "none confirmed for re-hosting"}</span>
+    {#if checked}<span>Entries checked <time datetime={checked}>{dateText(checked)}</time></span>{/if}
+    {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time></span>{/if}
   </p>
 
-  <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
+  <div class="sh">
+    <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
+    {#if ordered.length > 1}<button type="button" class="cmp" onclick={() => store.compare(ordered.slice(0, MAX_COMPARE).map((s) => s.id))}>{ordered.length > MAX_COMPARE ? `Compare the first ${MAX_COMPARE}` : "Compare side by side"}</button>{/if}
+  </div>
   <div class="cards">
-    {#each listed as s (s.id)}<SourceCard {s} />{/each}
+    {#each listed as s (s.id)}<SourceCard {s} pick={s.id === best?.id && all.length > 1} />{/each}
     {#if shown.length > FEW}<button type="button" class="more" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>{showAll ? "Show fewer" : `Show all ${shown.length} sources`}</button>{/if}
-    {#if !shown.length}<p class="empty">No source for {store.placeName(code)} matches these filters. <button type="button" onclick={() => store.clearFilters()}>Clear filters</button></p>{/if}
+    {#if !shown.length}<p class="empty">No source for {store.placeName(code)} matches these filters. <button type="button" onclick={() => store.clearFilters()}>{store.q ? "Clear search and filters" : "Clear filters"}</button></p>{/if}
   </div>
 
   <h2>Output and coverage</h2>
@@ -104,27 +111,33 @@
   <div class="block"><CoverageChart list={all} /></div>
   {#if agreed}<div class="block"><AgreementStrip {code} /></div>{/if}
 
-  <FarmTable rows={farmRows} showSource={farmSources > 1} />
+  <FarmTable rows={farmRows} showSource={farmSources > 1} level="h2" />
 </div>
 
 <style>
   .country { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .crumbs { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+  .crumbs { display: flex; gap: 6px; align-items: center; font-size: 0.8125rem; color: var(--ink-3); }
   .crumbs a { text-decoration: none; }
   .crumbs button { border: 0; background: none; padding: 0; color: var(--accent-ink); }
   .crumbs a:hover, .crumbs button:hover { text-decoration: underline; }
-  h1 { font-size: 26px; letter-spacing: -0.02em; }
-  .sum { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+  .sum { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.55; }
   .sum strong { color: var(--ink); font-weight: 600; }
-  .sum .sub { font-size: 13px; }
-  .upd { margin-top: -8px; display: flex; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .sum .sub { font-size: 0.875rem; }
+  .upd { margin-top: -8px; display: flex; flex-wrap: wrap; font-size: 0.8125rem; color: var(--ink-3); }
   .upd > :not(:last-child)::after { content: "·"; margin: 0 7px; }
+  /* On a phone each fact takes its own line; separators would dangle at line ends. */
+  @media (max-width: 480px) { .upd { flex-direction: column; } .upd > :not(:last-child)::after { content: none; } }
   .block { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  h2 { font-size: 15px; margin-top: 10px; display: flex; gap: 8px; align-items: baseline; }
-  .more { height: 34px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-weight: 500; font-size: 13px; color: var(--ink-2); }
+  h2 { font-size: 1rem; margin-top: 10px; display: flex; gap: 8px; align-items: baseline; }
+  .more { height: 34px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-weight: 500; font-size: 0.875rem; color: var(--ink-2); }
   .more:hover { color: var(--ink); border-color: var(--ink-3); }
-  .sub { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .sub { font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); }
   .cards { display: grid; gap: 8px; }
-  .empty { font-size: 13px; color: var(--ink-2); }
+  .sh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 10px; }
+  .sh h2 { margin-top: 0; }
+  .cmp { min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-size: 0.875rem; font-weight: 500; }
+  .cmp:hover { background: var(--accent-wash); }
+  .empty { font-size: 0.875rem; color: var(--ink-2); }
   .empty button { border: 0; background: none; color: var(--accent-ink); text-decoration: underline; padding: 0; }
 </style>

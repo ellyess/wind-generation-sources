@@ -26,6 +26,7 @@ conventions:
     MW. The description repeats that measured and forecast values are in MW. The loadfactor field
     is described as a percentage, but the values read are fractions (0.3 for 21.2 MW of 70.35 MW
     monitored). Read 2026-11-06 by an automated research pass; not yet reviewed.
+  reviewed: false
 access:
   method: api
   url: https://opendata.elia.be/explore/dataset/ods031/information/
@@ -39,6 +40,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: Elia Transmission Belgium SA
   verified: true
+  read: 2026-11-06
 traps:
   - summary: Elia's own notice says offshore "measured and upscaled" values differ from validated metering by 100-300 MW per quarter-hour, about 10% of the time in 2018-2023.
     detail: >-
@@ -72,6 +74,7 @@ traps:
       on 2026-11-07; not yet reviewed by a person.
     evidence: "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods031/records?limit=10&select=datetime,offshoreonshore,region,gridconnectiontype,measured,monitoredcapacity,loadfactor&where=datetime%3Ddate%272024-01-15T12%3A00%3A00%2B00%3A00%27"
     found: 2026-11-07
+    reviewed: false
   - summary: In some quarter-hours every row's monitored capacity is empty while output is still given, so a summed national capacity reads zero and the load factor infinite.
     detail: >-
       On 2026-11-10 the API returned 1,080 rows with no monitored capacity, 1,060 of them with a
@@ -80,6 +83,7 @@ traps:
       March 2024, UTC dates) and the rest in 2025 and 2026. Most tools sum an empty value as zero.
       Treat these steps as gaps, as PyVWF does. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods031/records?select=count(*)%20as%20n,count(measured)%20as%20with_measured&where=monitoredcapacity%20is%20null&limit=1
+    reviewed: false
 notes: >-
   Measured-and-upscaled output with monitored capacity and a load factor every 15 minutes, plus
   Elia's forecasts with P10 and P90. A decremental-bid field marks quarter-hours when Elia asked

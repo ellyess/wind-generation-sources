@@ -28,6 +28,7 @@ conventions:
     recorded as unknown (this note said "other" until 2026-11-07, against the field's value). The
     API needs a login, so no response was inspected on this pass. Read 2026-11-06 by an automated
     research pass; not yet reviewed.
+  reviewed: false
 access:
   method: api
   url: https://seffaflik.epias.com.tr/
@@ -42,6 +43,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: Give EPİAŞ Transparency Platform as the source.
   verified: true
+  read: 2026-11-06
   note: The site footer allows reproduction and use with the source given. The registration and web-service terms were not read and may add conditions.
 traps:
   - summary: The injection endpoint silently ignores the plant filter and returns the national series under per-plant column names.

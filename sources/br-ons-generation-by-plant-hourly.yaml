@@ -12,7 +12,7 @@ coverage:
   start: 2006
   update: monthly files from 2022 (a file for the current month was already posted at the check); yearly files for 2000-2021
 capacity: separate-dataset
-coordinates: none
+coordinates: separate-dataset
 curtailment: separate-dataset
 conventions:
   timezone: unknown

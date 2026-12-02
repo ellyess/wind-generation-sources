@@ -10,7 +10,7 @@ resolution: hourly
 coverage:
   start: 2010
 capacity: included
-coordinates: none
+coordinates: separate-dataset
 curtailment: not-reported
 conventions:
   timezone: unknown
@@ -18,6 +18,9 @@ conventions:
   unit: MWh
   value: period-total
   evidence: https://portal.api.coordinador.cl/swagger/spec/sip.json
+  observed:
+    timezone: America/Santiago
+    evidence: https://sipub.api.coordinador.cl/generacion-real/v3/findByDate?startDate=2024-04-07&endDate=2024-04-07&tipoTecnologia=E%C3%B3lica
   note: >-
     The public SIP API specification gives /generacion-real/v3/findByDate records with a date
     (fecha), an hour number (hora), "unidad": "mwh" and a value, described as the hourly production
@@ -32,6 +35,7 @@ conventions:
     corrected trap). The time zone and stamp end stay unknown because CEN does not state them.
     The saved records name the value "gen_real_mw", not the "mwh" the specification shows; for
     hourly values the two read the same.
+  reviewed: false
 access:
   method: api
   url: https://portal.api.coordinador.cl/
@@ -45,6 +49,7 @@ licence:
   redistribution: non-commercial-only
   attribution: Cite the information, always stating the source clearly.
   verified: true
+  read: 2026-11-06
   note: Personal or academic use is allowed. Commercial distribution or reproduction needs prior authorisation, and the content may not be altered. No terms specific to the SIP API were found.
 traps:
   - summary: Subscribe to the public information (SIP) product; the operations product gives aggregate energy only.
@@ -56,6 +61,7 @@ traps:
       Corrected on 2026-11-07: this trap said the host was not in the specification at all.
       Found by an automated research pass on 2026-11-07; not yet reviewed by a person.
     evidence: https://portal.api.coordinador.cl/swagger/spec/sip.json
+    reviewed: false
   - summary: Paging with page and limit returns HTTP 502; send pageSize alone, larger than a day's rows.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/runbooks/cl.md
   - summary: The technology filter must be "Eólica" with the accent; without it the API returns an empty list, not an error.
@@ -80,6 +86,7 @@ traps:
       reviewed by a person.
     evidence: https://sipub.api.coordinador.cl/generacion-real/v3/findByDate?startDate=2024-04-07&endDate=2024-04-07&tipoTecnologia=E%C3%B3lica
     found: 2026-11-07
+    reviewed: false
   - summary: The data are delivered energy after curtailment, and no curtailment series is reachable with a public key.
     detail: >-
       No curtailment ("vertimiento") path exists under the public information host; every
@@ -88,6 +95,7 @@ traps:
       1.0 on every wind row, and valor_ernc equals gen_real_mw, across 1,932,526 wind rows for
       2021 to 2024. Detail added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/findings/region-south-america.md#L241-L249
+    reviewed: false
   - summary: The capacity on each row (potencia_maxima) never changes, so a farm built in stages carries its full capacity from its first row and reads low while it ramps up.
     detail: >-
       In the responses PyVWF saved for 2021 to 2024, none of the 64 wind plants changes
@@ -95,22 +103,27 @@ traps:
       from the start, for example PE HORIZONTE NORTE at 430.0 MW from its first output in May
       2024. CEN does not say whether past rows carry today's registered capacity. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/datasets/cen_cl.py#L33-L36
+    reviewed: false
   - summary: The plant list endpoint (/centrales/v4/findByDate) returns at most 10 records whatever the date window, so build the fleet from the generation rows instead.
     detail: >-
       The generation records already carry id_central, central, propietario, potencia_maxima and
       tipo_tecnologia. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/fetch/cen_cl.py#L20-L22
     found: 2026-07-22
+    reviewed: false
   - summary: The gateway returns HTTP 429 (too many requests) after about 59 calls in a row, so pace a day-by-day download and retry with a back-off.
     detail: >-
       PyVWF waits 1.5 seconds between calls and backs off for 30 seconds to 10 minutes on a 429.
       Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/fetch/cen_cl.py#L70-L73
+    reviewed: false
 notes: >-
   Hourly delivered energy per plant, with a registered capacity (potencia_maxima) on every row.
   Corrected 2026-11-10: this said the capacity tracks the build-out; in PyVWF's saved 2021-2024
   responses it never changes (see traps). Wind runs from at least 2010 (5 plants) to 2025 (65 plants). There are
-  no coordinates anywhere in the API. Endpoints: /generacion-real/v3/findByDate,
+  no coordinates anywhere in the API; CEN's keyless Infotécnica plant register
+  (https://api-infotecnica.coordinador.cl/v1/centrales/extended/) gives each plant's coordinates
+  and capacity. Endpoints: /generacion-real/v3/findByDate,
   /centrales/v4/findByDate and /capacidad-instalada/v4/findByDate, with user_key as a query
   parameter.
 status: active

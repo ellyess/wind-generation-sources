@@ -30,8 +30,9 @@
   let ready = $state(false);
   let failed = $state("");
   let globe = $state(false);
-  // The key starts open on wide screens and folded on phones; a choice made with the toggle is remembered.
-  const KEY_PREF = "wgs:map-key";
+  // The key starts open on wide screens and folded on phones; a choice made with the toggle is remembered
+  // per screen class, so a key left open on a laptop does not cover a phone's small map strip.
+  const KEY_PREF = matchMedia("(max-width: 819px)").matches ? "wgs:map-key:phone" : "wgs:map-key";
   const savedKey = (() => { try { return localStorage.getItem(KEY_PREF); } catch { return null; } })();
   let keyOpen = $state(savedKey ? savedKey === "open" : !matchMedia("(max-width: 819px)").matches);
   const toggleKey = () => {
@@ -421,12 +422,12 @@
     </div>
   {/if}
 
-  {#if failed}<p class="map-state">{failed} The lists and tables still work.</p>
+  {#if failed}<p class="map-state">{failed} The country list and the Sources table still work.</p>
   {:else if !ready}<p class="map-loading" aria-live="polite">Loading the map</p>{/if}
 
   <div class="legend" class:open={keyOpen} role="group" aria-label="Map key">
     <button type="button" class="lg-toggle" aria-expanded={keyOpen} aria-controls="map-key" onclick={toggleKey}>
-      <span>{keyOpen ? "Countries by finest level" : "Key"}</span><Icon name="chev" size={14} />
+      <span>{keyOpen ? "Finest data level by country" : "Map key"}</span><Icon name="chev" size={14} />
     </button>
     <ul id="map-key">
       {#each [1, 2, 3, 4] as t (t)}
@@ -436,8 +437,8 @@
           </button>
         </li>
       {/each}
-      {#if counts[0]}<li class="muted"><LevelDot tier={0} size={12} /><span>None under these filters</span><b class="num">{counts[0]}</b></li>{/if}
-      {#if store.farms?.farms.length}<li class="lg-sub">Points</li><li class="muted"><i class="farm" aria-hidden="true"></i><span>Farm or turbine with its own output</span><b class="num">{(store.farms.farms.length - approxCount).toLocaleString("en-GB")}</b></li>{/if}
+      {#if counts[0]}<li class="muted"><LevelDot tier={0} size={12} /><span>No source under these filters</span><b class="num">{counts[0]}</b></li>{/if}
+      {#if store.farms?.farms.length}<li class="lg-sub">Points</li><li class="muted"><i class="farm" aria-hidden="true"></i><span>Farm or turbine with published output</span><b class="num">{(store.farms.farms.length - approxCount).toLocaleString("en-GB")}</b></li>{/if}
       {#if sizedCount}<li class="muted"><i class="sizes" aria-hidden="true"><i></i><i></i></i><span>Larger circle, more capacity</span><b></b></li>{/if}
       {#if approxCount}<li class="muted"><i class="farm approx" aria-hidden="true"></i><span>Approximate: at its postcode centre</span><b class="num">{approxCount.toLocaleString("en-GB")}</b></li>{/if}
     </ul>
@@ -452,7 +453,7 @@
   </div>
 
   <button type="button" class="proj" onclick={toggleGlobe} title={globe ? "Show a flat map" : "Show a globe"}>
-    <Icon name={globe ? "flat" : "globe"} />{globe ? "Flat" : "Globe"}
+    <Icon name={globe ? "flat" : "globe"} /><span class="pl">{globe ? "Flat" : "Globe"}</span>
   </button>
 </div>
 
@@ -463,28 +464,30 @@
     position: absolute; z-index: 3; pointer-events: none; transform: translate(12px, 12px);
     display: grid; gap: 1px; min-width: 160px; max-width: 260px; padding: 8px 10px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: var(--shadow-2); font-size: 12.5px; color: var(--ink-2);
+    box-shadow: var(--shadow-2); font-size: 0.8125rem; color: var(--ink-2);
   }
-  .tip strong { color: var(--ink); font-size: 13.5px; font-weight: 600; }
-  .map-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-3); font-size: 13px; pointer-events: none; }
+  .tip strong { color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+  .map-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-3); font-size: 0.875rem; pointer-events: none; }
   .map-state { position: absolute; top: 16px; left: 16px; right: 16px; padding: 10px 12px; background: var(--surface);
-    border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: 13px; }
+    border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: 0.875rem; }
   .legend {
     position: absolute; left: 12px; bottom: 28px; z-index: 2; padding: 10px 6px 6px;
     background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: 12.5px; min-width: 220px;
+    border-radius: var(--radius); box-shadow: var(--shadow-1); font-size: 0.8125rem; min-width: 220px;
+    /* Never taller than the map, so an open key cannot spill over the panel. */
+    max-height: calc(100% - 40px); overflow-y: auto; overscroll-behavior: contain;
   }
   .lg-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 26px; padding: 0 8px;
-    border: 0; background: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 12.5px; color: var(--ink); }
+    border: 0; background: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.8125rem; color: var(--ink); }
   .lg-toggle:hover { background: var(--surface-3); }
   .lg-toggle :global(svg) { color: var(--ink-3); transform: rotate(90deg); transition: transform 0.15s; }
   .legend.open .lg-toggle :global(svg) { transform: rotate(-90deg); }
   .legend:not(.open) { min-width: 0; padding: 2px; }
   .legend:not(.open) ul, .legend:not(.open) .lg-about { display: none; }
-  .lg-about { margin: 4px 8px 0; color: var(--ink-3); font-size: 12px; max-width: 220px; }
+  .lg-about { margin: 4px 8px 0; color: var(--ink-3); font-size: 0.8125rem; max-width: 220px; }
   .lg-about summary { cursor: pointer; color: var(--ink-2); padding: 2px 0; }
   .lg-about p { margin: 4px 0 0; }
-  .lg-sub { padding: 6px 8px 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+  .lg-sub { padding: 6px 8px 2px; font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
   ul { list-style: none; margin: 0; padding: 0; }
   li > button, li.muted {
     display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 8px; width: 100%;
@@ -503,9 +506,9 @@
   .proj {
     position: absolute; top: 84px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 5px;
     height: 29px; padding: 0 9px; background: var(--surface); border: 0; border-radius: 4px;
-    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.1); font-size: 12.5px; font-weight: 500;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.1); font-size: 0.8125rem; font-weight: 500;
   }
-  .map-wrap :global(.maplibregl-ctrl-attrib) { font-size: 11px; }
+  .map-wrap :global(.maplibregl-ctrl-attrib) { font-size: 0.75rem; }
   /* MapLibre's own controls, in the site palette. */
   .map-wrap :global(.maplibregl-ctrl-group) { background: var(--surface); box-shadow: var(--shadow-1); border: 1px solid var(--line); }
   .map-wrap :global(.maplibregl-ctrl-group button + button) { border-top-color: var(--line); }
@@ -516,8 +519,11 @@
   .map-wrap :global(.maplibregl-ctrl-attrib-button) { background-color: var(--surface); filter: invert(1) brightness(0.85); }
   .map-wrap :global(.maplibregl-cooperative-gesture-screen) { background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--ink); }
   @media (max-width: 819px) {
-    .legend { left: 8px; top: 8px; bottom: auto; min-width: 0; padding: 2px; font-size: 12px; }
-    .proj { top: 76px; }
+    .legend { left: 8px; top: 8px; bottom: auto; min-width: 0; padding: 2px; font-size: 0.8125rem; max-height: calc(100% - 16px); }
+    /* The globe switch shrinks to an icon under the zoom buttons, leaving the key room to open. */
+    .proj { top: 76px; width: 29px; padding: 0; justify-content: center; }
+    .proj .pl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .legend { max-width: calc(100% - 64px); }
     .lg-toggle { height: 28px; }
     .legend.open { padding: 2px 2px 6px; }
   }

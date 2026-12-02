@@ -231,6 +231,32 @@
         "note": {
           "description": "Anything else, such as a daylight-saving quirk or a unit change between years.",
           "type": "string"
+        },
+        "observed": {
+          "description": "What the data show where the publisher states nothing: set only while the stated value is 'unknown', and cite the data or audit that shows it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timezone",
+            "evidence"
+          ],
+          "properties": {
+            "timezone": {
+              "description": "Zone the time stamps follow in the data, in the same form as timezone.",
+              "type": "string",
+              "pattern": "^(UTC|UTC[+-][0-9]{2}:[0-9]{2}|[A-Z][A-Za-z_]+(/[A-Za-z_+-]+)+|not-applicable|unknown)$"
+            },
+            "evidence": {
+              "description": "Link to the data, trap evidence or audit that shows it.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
+        },
+        "reviewed": {
+          "description": "false when this block was written by an automated research pass and no person has yet checked it, in an entry a person has otherwise checked. Omit once a person has.",
+          "const": false
         }
       }
     },
@@ -328,8 +354,13 @@
           "type": "string"
         },
         "verified": {
-          "description": "true only if the terms were read on the publisher's own page on last_checked.",
+          "description": "true once the terms have been read on the publisher's own page; read gives the date where it was recorded.",
           "type": "boolean"
+        },
+        "read": {
+          "description": "Date the terms were read on the publisher's own page. Only with verified: true.",
+          "type": "string",
+          "format": "date"
         },
         "note": {
           "type": "string"
@@ -368,6 +399,10 @@
           "evidence_is_error": {
             "description": "The evidence link is meant to fail: the error it returns (a 404 for a missing year, a validation message) is what shows the trap. The link checker then expects an error.",
             "type": "boolean"
+          },
+          "reviewed": {
+            "description": "false when this trap was added by an automated research pass and no person has yet checked it, in an entry a person has otherwise checked. Omit once a person has.",
+            "const": false
           }
         }
       }

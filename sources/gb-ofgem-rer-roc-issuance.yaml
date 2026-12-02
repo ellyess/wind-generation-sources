@@ -23,6 +23,7 @@ conventions:
     download link returned HTTP 403 on the check date, so the column headers and the
     output-period convention were not read here. Read 2026-11-06 by an automated research pass;
     not yet reviewed.
+  reviewed: false
 access:
   method: portal
   url: https://rer.ofgem.gov.uk/
@@ -34,6 +35,7 @@ licence:
   url: "https://rer.ofgem.gov.uk/Home/TermsAndConditions"
   redistribution: unclear
   verified: true
+  read: 2026-11-06
   note: "The register says details are made freely available through its public reports, which is availability, not a reuse grant. Ofgem's main site uses the Open Government Licence, but that statement does not cover the register."
 traps:
   - summary: Certificates are not energy; convert with the banding for each station's technology and vintage.
@@ -60,6 +62,7 @@ traps:
       accredited stations (about 16 GW) in its 2015-2019 certificate set. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/runbooks/uk.md#L40-L44
     found: 2026-07-23
+    reviewed: false
 notes: >-
   Station-level monthly output, recovered from certificates. Only stations accredited under the
   Renewables Obligation appear. The start

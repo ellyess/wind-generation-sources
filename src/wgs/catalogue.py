@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import re
@@ -14,6 +15,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schema" / "source.schema.json"
 SOURCES_DIR = ROOT / "sources"
+UNITS_DIR = ROOT / "crosswalk" / "units"
 STALE_AFTER_DAYS = 365
 
 
@@ -103,6 +105,18 @@ def check_entry(path: Path, entry: dict, validator: Draft202012Validator,
         problems.append(Problem(path, "checked_by says not yet reviewed, so set reviewed: false"))
     if entry.get("reviewed") is True:
         problems.append(Problem(path, "omit reviewed once a person has checked the entry"))
+    problems.extend(_part_review_problems(path, entry))
+
+    conv = entry["conventions"]
+    if "observed" in conv and conv["timezone"] != "unknown":
+        problems.append(Problem(
+            path, "conventions.observed is only for a time zone the publisher does not state"))
+    if lic.get("read"):
+        if not lic["verified"]:
+            problems.append(Problem(path, "licence.read is set but the licence is not verified"))
+        elif lic["read"] > entry["last_checked"]:
+            problems.append(Problem(path, f"licence.read ({lic['read']}) is after last_checked "
+                                    f"({entry['last_checked']})", fatal=False))
 
     checked = dt.date.fromisoformat(entry["last_checked"])
     if checked > today:
@@ -114,6 +128,47 @@ def check_entry(path: Path, entry: dict, validator: Draft202012Validator,
         problems.append(Problem(
             path, f"a correction or trap is dated {latest}, after last_checked ({checked})",
             fatal=False))
+    return problems
+
+
+_UNREVIEWED = "not yet reviewed"
+
+
+def _part_review_problems(path: Path, entry: dict) -> list[Problem]:
+    """A part whose text says it is unreviewed must say so in data, so the site can show it."""
+    parts = [(f"trap {i}", t, t.get("summary", "") + t.get("detail", ""))
+             for i, t in enumerate(entry.get("traps", []), 1)]
+    conv = entry["conventions"]
+    parts.append(("conventions", conv, conv.get("note", "")))
+    problems = []
+    for name, part, text in parts:
+        if entry.get("reviewed") is False:
+            if part.get("reviewed") is False:
+                problems.append(Problem(
+                    path, f"{name}: the whole entry is unreviewed, so drop reviewed here",
+                    fatal=False))
+        elif _UNREVIEWED in text and part.get("reviewed") is not False:
+            problems.append(Problem(
+                path, f"{name} says {_UNREVIEWED!r}, so set reviewed: false on it"))
+    return problems
+
+
+def coordinate_problems(entries: list[dict], units_dir: Path = UNITS_DIR) -> list[Problem]:
+    """An entry whose farms are placed from the publisher's own data cannot say it has none."""
+    problems = []
+    for entry in entries:
+        units = units_dir / f"{entry['id']}.csv"
+        if entry["coordinates"] not in ("none", "not-applicable") or not units.exists():
+            continue
+        with units.open(encoding="utf-8", newline="") as fh:
+            placed = sum(1 for row in csv.DictReader(fh)
+                         if row.get("location_source") == "publisher")
+        if placed:
+            problems.append(Problem(
+                Path(f"{entry['id']}.yaml"),
+                f"coordinates is {entry['coordinates']}, but {placed} units in "
+                f"crosswalk/units are placed from the publisher's data; "
+                "use included or separate-dataset"))
     return problems
 
 
@@ -143,8 +198,8 @@ def _latest_dated_change(entry: dict) -> dt.date | None:
     return max(parsed, default=None)
 
 
-def load_catalogue(sources_dir: Path = SOURCES_DIR,
-                   today: dt.date | None = None) -> tuple[list[dict], list[Problem]]:
+def load_catalogue(sources_dir: Path = SOURCES_DIR, today: dt.date | None = None,
+                   units_dir: Path = UNITS_DIR) -> tuple[list[dict], list[Problem]]:
     """Load every entry. Entries with fatal problems are left out of the result."""
     validator = Draft202012Validator(load_schema(), format_checker=FormatChecker())
     entries, problems = [], []
@@ -163,4 +218,5 @@ def load_catalogue(sources_dir: Path = SOURCES_DIR,
         if entry["id"] in seen:
             problems.append(Problem(seen[entry["id"]], f"duplicate id {entry['id']}"))
         seen[entry["id"]] = Path(entry["id"])
+    problems.extend(coordinate_problems(entries, units_dir))
     return entries, problems

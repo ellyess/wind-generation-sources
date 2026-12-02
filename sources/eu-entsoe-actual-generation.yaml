@@ -48,6 +48,7 @@ licence:
   redistribution: permission-required
   attribution: Mention the ENTSO-E Transparency Platform as the source of publication.
   verified: true
+  read: 2026-11-06
   note: >-
     CC-BY-4.0 applies only to the 35 items on the reuse list. Actual generation per production type
     (16.1) and installed capacity (14.1) are not on it, so re-hosting them needs the prior agreement
@@ -104,6 +105,7 @@ traps:
       country-level observations; added 2026-11-10 from PyVWF's records, not yet reviewed by a
       person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/repair_country_capacity.py#L3-L41
+    reviewed: false
   - summary: Italy's installed-capacity series runs about two years behind the fleet, which raises capacity factors by 3 to 7%.
     detail: >-
       The value given for each year is within 0.1 to 3.5% of the fleet Eurostat counts at the end
@@ -114,6 +116,7 @@ traps:
       nrg_inf_epcrw). From PyVWF's check of 2026-11-09; added 2026-11-10 from PyVWF's records,
       not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/build_it_capacity_from_eurostat.py#L3-L13
+    reviewed: false
   - summary: Dutch wind generation covers a growing share of the fleet, so the Netherlands' capacity factor never goes above 0.57.
     detail: >-
       With onshore and offshore both fetched and divided by the installed capacity, the Dutch
@@ -125,6 +128,7 @@ traps:
       nl-cbs-electricity-balance-monthly. From PyVWF's audit of its country-level observations;
       added 2026-11-10 from PyVWF's records, not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/findings/method-country-level.md?plain=1#L304-L375
+    reviewed: false
   - summary: One wind type can be missing for an hour while the other reports, so a plain sum of the types reads that hour as a tiny fleet.
     detail: >-
       France's onshore series has no value at 2023-07-20 07:00 UTC while offshore reports, so
@@ -132,6 +136,7 @@ traps:
       that reports before and after it is missing, and do not read an hour with no values as
       zero output. Added 2026-11-10 from PyVWF's records, not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/src/pyvwf/datasets/fetch_entsoe_capacity_factors.py#L148-L160
+    reviewed: false
 tools:
   - name: entsoe-py
     url: https://github.com/EnergieID/entsoe-py

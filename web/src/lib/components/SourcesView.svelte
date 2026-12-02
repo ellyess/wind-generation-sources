@@ -1,6 +1,6 @@
 <script lang="ts">
   import { hasLive } from "../live";
-  import { LEVELS, store, type Indexed } from "../store.svelte";
+  import { LEVELS, MAX_COMPARE, store, type Indexed } from "../store.svelte";
   import { STEPS, TEXT, areaText, coverageText, plural } from "../text";
   import Filters from "./Filters.svelte";
   import Icon from "./Icon.svelte";
@@ -60,7 +60,9 @@
     const typing = (e.target as Element | null)?.closest("input, select, textarea");
     if (e.key === "Escape" && src && !typing) store.go({ source: "" });
   }
-  const cols: [Key, string][] = [["name", "Source"], ["area", "Area"], ["level", "Level"], ["step", "Step"], ["cov", "Coverage"], ["reuse", "Re-hosting"], ["traps", "Traps"]];
+  const pickTitle = (id: string) => (store.picked.includes(id) ? "Remove from the comparison"
+    : store.picked.length >= MAX_COMPARE ? `Compare at most ${MAX_COMPARE} at once` : "Add to the comparison");
+  const cols: [Key, string][] = [["name", "Source"], ["area", "Countries"], ["level", "Level"], ["step", "Time step"], ["cov", "Coverage"], ["reuse", "Re-hosting"], ["traps", "Traps"]];
 </script>
 
 <svelte:window onkeydown={onKey} />
@@ -72,6 +74,7 @@
       {#if store.country}<p class="pick">Showing {store.placeName(store.country)} only. <button type="button" onclick={() => store.go({ country: "" })}>Show every country</button></p>{/if}
     </header>
     <Filters wide />
+    {#if !store.picked.length}<p class="hint">Tick the box beside two to five sources to compare them side by side.</p>{/if}
     <div class="table-wrap">
       <table>
         <caption class="visually-hidden">Wind generation sources; choose a row for its access, licence, traps and checks. Column headers sort.</caption>
@@ -86,16 +89,20 @@
         </thead>
         <tbody>
           {#each rows as s (s.id)}
-            <tr data-id={s.id} class:on={store.source === s.id} onclick={(e) => { if (!(e.target as Element).closest("a")) store.go({ source: s.id }); }}>
+            <tr data-id={s.id} class:on={store.source === s.id} onclick={(e) => { if (!(e.target as Element).closest("a, label, input")) store.go({ source: s.id }); }}>
               <th scope="row" class="name">
+                <label class="pick-box" title={pickTitle(s.id)}>
+                  <input type="checkbox" checked={store.picked.includes(s.id)} disabled={!store.picked.includes(s.id) && store.picked.length >= MAX_COMPARE} onchange={() => store.togglePick(s.id)} />
+                  <span class="visually-hidden">Compare {s.name}</span>
+                </label>
                 <a class="open" {...store.link({ source: s.id })}>{s.name}</a>
                 <span class="pub">{s.publisher}
                   {#if hasLive(s.id)}<span class="tag live"><Icon name="live" size={11} />Live chart</span>{/if}
-                  {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={11} />Reviewed</span>{/if}
+                  {#if s.reviewed !== false}<span class="tag rev"><Icon name="check" size={11} />Checked by hand</span>{/if}
                   {#if s.status !== "active"}<span class="tag">{TEXT.status[s.status]}</span>{/if}
                 </span>
                 <span class="m-meta"><span>{areaText(s.countries, store.placeName)}</span><span class="mm-lv">{" · "}<span class="lv"><LevelDot tier={s._tier} />{TEXT.level[s.level]}</span></span><span>{" · "}{TEXT.step[s.resolution]}</span><span class="mm-cov">{" · "}<span class="num">{coverageText(s.coverage)}</span></span></span>
-                <span class="m-verdict"><Verdict value={s.licence.redistribution} /></span>
+                <span class="m-verdict"><Verdict value={s.licence.redistribution} prefix="Re-hosting" /></span>
               </th>
               <td class="area">{areaText(s.countries, store.placeName)}</td>
               <td class="level"><span class="lv"><LevelDot tier={s._tier} />{TEXT.level[s.level]}</span></td>
@@ -112,6 +119,13 @@
       </table>
       {#if !rows.length}<p class="empty">No source matches these filters. <button type="button" onclick={() => store.clearFilters()}>Clear filters</button></p>{/if}
     </div>
+    {#if store.picked.length}
+      <div class="cmpbar" role="region" aria-label="Comparison">
+        <p aria-live="polite"><b class="num">{store.picked.length}</b> of {MAX_COMPARE} picked{store.picked.length < 2 ? ". Pick one more to compare." : store.picked.length >= MAX_COMPARE ? ", the most at once." : ""}</p>
+        <button type="button" class="go" disabled={store.picked.length < 2} onclick={() => store.compare()}>Compare side by side</button>
+        <button type="button" class="clr" onclick={() => (store.picked = [])}>Clear</button>
+      </div>
+    {/if}
   </div>
 
   {#if src}
@@ -134,46 +148,59 @@
   .main { container-type: inline-size; overflow-y: auto; padding: 24px 28px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
   .main > :global(*) { width: 100%; max-width: 1480px; justify-self: center; }
   header { display: grid; gap: 4px; }
-  h1 { font-size: 22px; letter-spacing: -0.02em; }
-  .pick { font-size: 13px; color: var(--ink-2); }
+  h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  .pick { font-size: 0.875rem; color: var(--ink-2); }
   .pick button, .empty button { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; }
   .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
   thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--line-strong); text-align: left; padding: 0; }
-  thead button { display: flex; gap: 4px; width: 100%; padding: 10px 12px; border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: left; white-space: nowrap; }
+  thead button { display: flex; gap: 4px; width: 100%; padding: 10px 12px; border: 0; background: none; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); text-align: left; white-space: nowrap; }
   thead button:hover { color: var(--ink); }
   .arr { color: var(--accent); }
   tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; }
   tbody tr:hover { background: var(--surface-2); }
   tbody tr.on { background: var(--accent-wash); }
   td, tbody th { padding: 9px 12px; vertical-align: top; text-align: left; font-weight: 400; }
-  .name { min-width: 18rem; max-width: 34rem; }
+  .name { min-width: 18rem; max-width: 34rem; position: relative; padding-left: 40px; }
+  /* A 32px box around the tick, so it is easy to hit without opening the row. */
+  .pick-box { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; }
+  .pick-box input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .pick-box input:disabled { cursor: not-allowed; opacity: 0.4; }
+  .cmpbar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
+    background: var(--surface-2, var(--surface)); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: 0.875rem; color: var(--ink-2); }
+  .cmpbar p { margin-right: auto; }
+  .cmpbar b { color: var(--ink); font-weight: 600; }
+  .cmpbar .go { height: 32px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .cmpbar .go:disabled { background: var(--surface-3); color: var(--ink-3); cursor: not-allowed; }
+  .cmpbar .clr { height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-weight: 500; }
+  .cmpbar .clr:hover { background: var(--accent-wash); }
+  .hint { margin-top: -6px; font-size: 0.8125rem; color: var(--ink-3); }
   .open { display: block; padding: 3px 0; margin: -3px 0; text-align: left; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; color: var(--ink); text-decoration: none; }
   .open:hover { color: var(--accent-ink); }
-  .pub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+  .pub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: 0.8125rem; color: var(--ink-2); }
   .area { color: var(--ink-2); min-width: 8rem; }
   .lv { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
   .step { white-space: nowrap; }
   .cov { white-space: nowrap; min-width: 9rem; }
   .mini { position: relative; display: block; height: 4px; margin: 6px 0 4px; background: var(--surface-3); border-radius: 2px; }
   .mini i { position: absolute; top: 0; bottom: 0; background: var(--c); border-radius: 2px; }
-  .cov .num { font-size: 12.5px; color: var(--ink-2); }
+  .cov .num { font-size: 0.8125rem; color: var(--ink-2); }
   .traps { text-align: right; font-weight: 600; color: var(--ink); }
   .traps.zero { color: var(--ink-3); font-weight: 400; }
   th.traps button { justify-content: flex-end; }
   .m-verdict, .m-meta { display: none; }
-  .m-meta { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); }
+  .m-meta { margin-top: 3px; font-size: 0.8125rem; color: var(--ink-2); }
   .m-meta .lv { gap: 5px; }
-  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; height: 18px; border-radius: 9px; background: var(--surface-3); font-size: 11px; font-weight: 500; }
+  .tag { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; height: 18px; border-radius: 9px; background: var(--surface-3); font-size: 0.75rem; font-weight: 500; }
   .tag.live { background: var(--accent-wash); color: var(--accent-ink); }
   .tag.rev { gap: 3px; background: none; border: 1px solid var(--line-strong); color: var(--ink-2); }
-  .empty { padding: 20px; font-size: 13.5px; color: var(--ink-2); }
+  .empty { padding: 20px; font-size: 0.875rem; color: var(--ink-2); }
   .drawer { --detail-bg: var(--surface); --toc-top: -24px; position: relative; overflow-y: auto; padding: 24px 24px 48px; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-2); }
   .drawer :global(.detail > header) { padding-right: 40px; }
   .drawer:focus { outline: none; }
-  .missing { font-size: 18px; padding-right: 40px; overflow-wrap: anywhere; }
+  .missing { font-size: 1.125rem; padding-right: 40px; overflow-wrap: anywhere; }
   .missing code { font-family: var(--mono); font-size: 0.85em; }
-  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
+  .missing-p { margin-top: 8px; color: var(--ink-2); font-size: 0.9375rem; }
   .close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--radius-sm); background: var(--surface-3); }
   /* Columns drop by the table's own width, so an open drawer narrows the table too. */
   /* Hidden columns move into a line under the name: Area and Step first, the rest below 760px. */
@@ -186,7 +213,7 @@
     .cov, th.cov, .level, th.level, .reuse, th.reuse { display: none; }
     .mm-lv, .mm-cov { display: inline; }
     .m-verdict { display: block; }
-    .m-verdict { margin-top: 4px; font-size: 12.5px; }
+    .m-verdict { margin-top: 4px; font-size: 0.8125rem; }
     .name { min-width: 0; }
   }
   @media (max-width: 819px) {

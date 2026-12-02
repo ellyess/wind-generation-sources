@@ -1,4 +1,5 @@
-export interface Trap { summary: string; detail?: string; evidence: string; found?: string; evidence_is_error?: boolean }
+export interface Trap { summary: string; detail?: string; evidence: string; found?: string; evidence_is_error?: boolean;
+  reviewed?: false }
 export interface Tool { name: string; url: string; language?: string }
 export interface Source {
   id: string; name: string; publisher: string; publisher_role?: string;
@@ -6,11 +7,12 @@ export interface Source {
   resolution: string;
   coverage: { start: number; end?: number; update?: string };
   capacity: string; coordinates: string; curtailment?: string;
-  conventions?: { timezone: string; timestamp: string; unit: string; value: string; evidence: string; note?: string };
+  conventions?: { timezone: string; timestamp: string; unit: string; value: string; evidence: string; note?: string;
+    observed?: { timezone: string; evidence: string }; reviewed?: false };
   access: { method: string; url: string; docs?: string; key_required: boolean; registration?: boolean;
     formats?: string[]; languages?: string[] };
   licence: { name: string; url?: string; spdx?: string; redistribution: string; attribution?: string;
-    verified: boolean; note?: string };
+    verified: boolean; read?: string; note?: string };
   traps?: Trap[]; tools?: Tool[]; notes?: string; status: string; reviewed?: boolean;
   last_checked: string; checked_by?: string; snippet?: boolean;
 }

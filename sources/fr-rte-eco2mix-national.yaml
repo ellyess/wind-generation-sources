@@ -28,6 +28,7 @@ conventions:
     to 02:45 rows share UTC stamps with 03:00 to 03:45. Whether a value is a mean or a snapshot,
     and whether the stamp opens or closes the period, are not stated. Read 2026-11-06 by an
     automated research pass; not yet reviewed.
+  reviewed: false
 access:
   method: api
   url: https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
@@ -42,6 +43,7 @@ licence:
   redistribution: allowed-with-attribution
   attribution: RTE, via ODRE (Open Data Réseaux Énergies)
   verified: true
+  read: 2026-11-06
   note: Licence named in the dataset metadata; the capacity dataset parc-prod-par-filiere carries the same licence.
 traps:
   - summary: The single wind column ("eolien") holds onshore and offshore together, with no split.
@@ -65,6 +67,7 @@ traps:
       reviewed by a person.
     evidence: https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-cons-def/records?select=date_heure,date,heure,eolien&where=date%3D%272024-03-31%27&order_by=heure&limit=100
     found: 2026-11-07
+    reviewed: false
   - summary: Installed capacity is a separate dataset (parc-prod-par-filiere), given at year end.
     detail: Interpolate through the year, or the year's growth is assigned to the wrong months.
     evidence: https://github.com/ellyess/PyVWF/blob/archive/research-2026-10-27/docs/guides/data-sources.md
@@ -77,6 +80,7 @@ traps:
       write once and this copy twice. RTE's terms page was not re-read for this trap. Added 2026-11-10 from PyVWF's records; not yet reviewed by a person.
     evidence: https://github.com/ellyess/PyVWF/blob/03a6f89215c47ce8af68431e1dff5134a71c94c5/scripts/region_tools/build_fr_obs_from_rte.py#L23-L24
     found: 2026-10-25
+    reviewed: false
 notes: >-
   The complete French national series, offshore included in every month. ENTSO-E's French
   per-type data lacks offshore before June 2023 (see eu-entsoe-actual-generation). First record

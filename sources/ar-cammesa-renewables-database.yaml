@@ -23,6 +23,7 @@ conventions:
     The page says the database is "de paso mensual, desde Enero 2011" and lists the field "Energía
     Generada (GWh)": monthly energy per plant, labelled by month. Read 2026-11-06 by an automated
     research pass; not yet reviewed.
+  reviewed: false
 access:
   method: bulk-download
   url: https://cammesaweb.cammesa.com/erenovables/
@@ -35,6 +36,7 @@ licence:
   url: "https://cammesaweb.cammesa.com/politicas-de-acceso/"
   redistribution: prohibited
   verified: true
+  read: 2026-11-06
   note: Reproduction and distribution are prohibited without express authorisation; only viewing is granted. Link to CAMMESA rather than re-host.
 traps:
   - summary: The summary sheet's header is on row 5, and the region and province columns are merged cells, blank on continuation rows.
@@ -70,6 +72,7 @@ traps:
       reviewed by a person.
     evidence: "https://microfe.cammesa.com/static-content/CammesaWeb/download-manager-files/historica%20renovables/Energ%c3%ada%20Renovables%20-%20Base%20de%20Datos%202026-09.zip"
     found: 2026-11-07
+    reviewed: false
 notes: >-
   One ZIP of about 2 MB, no credentials. Sheet "Tabla Resumen x Central" holds monthly GWh per
   plant from January 2011: 75 wind plants by mid-2026. Wind rows have FUENTE DE ENERGÍA equal to

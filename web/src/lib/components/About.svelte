@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { CHANGES } from "../changes";
   import { REPO, store } from "../store.svelte";
+  import { catalogueCite, dateText } from "../text";
   let year = $derived((store.cat?.generated ?? "2026").slice(0, 4));
-  let cite = $derived(`Benmoufok, E. F. (${year}). Wind Generation Sources: an open, licence-annotated catalogue of observed wind power generation data. ${REPO}`);
+  let cite = $derived(catalogueCite(year, REPO));
+  let read = $derived(store.sources.filter((s) => s.licence.verified).length);
   import CopyButton from "./CopyButton.svelte";
 </script>
 
@@ -24,16 +27,16 @@
       <dd>Metered, settled, certified or reported by the publisher. Simulated series, such as renewables.ninja, EMHIRES or
         capacity factors from reanalysis, are left out.</dd>
       <dt>Licences read at source</dt>
-      <dd>Each licence is read on the publisher's own page and dated. Until then, re-hosting stays <em>Unclear</em>.</dd>
+      <dd>Licences are read on the publisher's own page, and the date read is recorded where known. {read} of {store.sources.length} have been read so far; until a licence is read, re-hosting stays <em>Unclear</em>.</dd>
       <dt>Every trap cites its evidence</dt>
       <dd>A trap is a property of the source, such as a mislabelled column, a silent change or a gap, linked to the documentation, issue or audit that shows it.</dd>
       <dt>Metadata and links only</dt>
       <dd>The catalogue never re-hosts a publisher's data. Live charts are fetched by your browser from publishers that allow it,
         and nothing is stored.</dd>
       <dt>Checked by machine, and said so</dt>
-      <dd>Links are requested weekly; one that refuses automated requests is reported as not judged, never as working.
+      <dd>Links are requested weekly; one that refuses automated requests is reported as not tested, never as working.
         Annual totals are compared with a whole-fleet national figure, or else Eurostat or Ember, and each stated time step with the data.
-        Entries a person has checked are marked <em>Reviewed</em>; the rest come from an automated research pass and are leads.
+        Entries a person has checked are marked <em>Checked by hand</em>. The rest come from an automated research pass, so confirm their details at the publisher.
         <a class="lnk" {...store.link({ view: "checks" })}>Latest results</a></dd>
     </dl>
 
@@ -58,8 +61,8 @@
       <details>
         <summary>How accurate is this?</summary>
         <p>As good as the publishers, and each entry says where they fall short. Most entries and every map match come from an automated
-          research pass and stay unreviewed until a person checks them, so expect the odd mistake. Each trap was checked against the
-          publisher's own files or documentation and links to that evidence. Name-matched points are proposals; postcode points can be a
+          research pass and stay unreviewed until a person checks them, so expect the odd mistake. Each trap links to the
+          documentation, file or issue that shows it; traps the automated pass added are marked <em>Not yet checked by hand</em>. Name-matched points are proposals; postcode points can be a
           few kilometres off.</p>
       </details>
       <details>
@@ -93,6 +96,12 @@
       </details>
     </div>
 
+    <h2 id="whats-new" tabindex="-1">What's new</h2>
+    <ol class="news">
+      {#each CHANGES as c (c.date)}<li><time datetime={c.date}>{dateText(c.date)}</time><p>{c.text}</p></li>{/each}
+    </ol>
+    <p class="credits">The full history is in the <a href="{REPO}/commits/main" target="_blank" rel="noopener">commit log</a>.</p>
+
     <h2>Use it, cite it, fix it</h2>
     <p>Download the whole catalogue as <a href="./data/catalogue.csv" download>CSV</a> or <a href="./data/catalogue.json">JSON</a>.
       Entries are licensed CC BY 4.0, the code MIT; publishers' data stay under their own terms.</p>
@@ -105,14 +114,15 @@
 
 <style>
   .about { overflow-y: auto; height: 100%; padding: 36px 28px 64px; }
-  article { max-width: 62ch; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 15px; color: var(--ink-2); }
-  h1 { font-size: 28px; letter-spacing: -0.02em; color: var(--ink); }
-  h2 { font-size: 17px; color: var(--ink); margin-top: 18px; }
-  .lead { font-size: 16.5px; color: var(--ink); line-height: 1.55; }
+  /* About 70 characters a line: long enough to read in sentences, short enough to find the next line. */
+  article { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: break-word; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+  h1 { font-size: 1.75rem; letter-spacing: -0.02em; color: var(--ink); }
+  h2 { font-size: 1.125rem; color: var(--ink); margin-top: 18px; }
+  .lead { font-size: 1.125rem; color: var(--ink); line-height: 1.5; }
   dl { margin: 0; display: grid; gap: 4px; }
   dt { font-weight: 600; color: var(--ink); margin-top: 8px; }
   dd { margin: 0; }
-  .cite { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 13.5px; }
+  .cite { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.875rem; }
   .cite p { flex: 1; }
   .lnk { border: 0; background: none; padding: 0; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; }
   .faq { display: grid; border-top: 1px solid var(--line); }
@@ -120,7 +130,12 @@
   .faq summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--ink); }
   .faq summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   .faq details p { padding: 0 0 12px; }
-  .credits { font-size: 13px; color: var(--ink-3); }
-  .maint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+  .credits { font-size: 0.875rem; color: var(--ink-3); }
+  h2:focus { outline: none; }
+  .news { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .news li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .news time { color: var(--ink-3); font-size: 0.875rem; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .news li { grid-template-columns: 1fr; gap: 2px; } }
+  .maint { margin-top: 12px; font-size: 0.875rem; color: var(--ink-3); }
   @media (max-width: 819px) { .about { padding: 24px 16px 48px; } }
 </style>

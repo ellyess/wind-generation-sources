@@ -8,7 +8,7 @@ export const TIER: Record<string, number> = {
   turbine: 1, farm: 2, "connection-point": 2, complex: 2, company: 3, zone: 3, country: 4,
 };
 export const TIER_TEXT: Record<number, string> = {
-  1: "Turbine", 2: "Farm or plant", 3: "Zone or company", 4: "National total", 0: "None catalogued",
+  1: "Turbine", 2: "Farm or plant", 3: "Zone or company", 4: "National total", 0: "No source"
 };
 export const TIER_LONG: Record<number, string> = {
   1: "Output per turbine", 2: "Output per farm, plant, complex or connection point",
@@ -25,10 +25,10 @@ export const TEXT: Record<string, Record<string, string>> = {
     zone: "Zone (a market, balancing or reporting area)",
     complex: "Complex (several farms reported together)",
     "connection-point": "Connection point (output where it meets the grid)",
-    company: "Company", country: "Country",
+    company: "Company", country: "National total",
   },
   step: {
-    "1s": "1 s", "1min": "1 min", "5min": "5 min", "10min": "10 min", "15min": "15 min",
+    "1s": "1 second", "1min": "1 min", "5min": "5 min", "10min": "10 min", "15min": "15 min",
     "30min": "30 min", hourly: "Hourly", daily: "Daily", monthly: "Monthly", annual: "Annual",
   },
   reuse: {
@@ -100,7 +100,7 @@ export const stepText = (s: { resolution: string }) => TEXT.step[s.resolution] ?
 
 export function coverageText(cov: { start: number; end?: number }) {
   if (cov.end && cov.end === cov.start) return String(cov.start);
-  return cov.end ? `${cov.start}–${cov.end}` : `${cov.start}–`;
+  return `${cov.start} to ${cov.end ?? "now"}`;
 }
 
 export function shortLink(url: string) {
@@ -135,3 +135,14 @@ export function zoneText(z: string): string {
   if (z.startsWith("UTC")) return `${z}, all year`;
   return `${z.replace(/_/g, " ")} local time, with daylight saving`;
 }
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-11-08" as "8 November 2026", the GOV.UK form: unambiguous in every reading order. Anything else passes through. */
+export function dateText(iso?: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso ?? "";
+}
+
+/** How to cite the catalogue itself, as CITATION.cff states it. */
+export const catalogueCite = (year: string, where: string) =>
+  `Benmoufok, E. F. (${year}). Wind Generation Sources: an open, licence-annotated catalogue of observed wind power generation data. ${where}`;

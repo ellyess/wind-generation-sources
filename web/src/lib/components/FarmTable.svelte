@@ -21,7 +21,7 @@
   import { shortName, stepText } from "../text";
 
   /** `rows` are indices into store.farms.farms, which are also the map's feature ids. */
-  let { rows, showSource = false }: { rows: number[]; showSource?: boolean } = $props();
+  let { rows, showSource = false, level = "h3" }: { rows: number[]; showSource?: boolean; level?: "h2" | "h3" } = $props();
 
   const PAGE = 200;
   type Key = "name" | "mw";
@@ -98,7 +98,7 @@
 
 {#if rows.length}
   <section class="farms" aria-label="Located farms and turbines">
-    <h3>Farms and turbines with published output <span class="sub num">{grouped.length.toLocaleString("en-GB")} {grouped.length === 1 ? "row" : "rows"}{turbineCount ? ` · ${turbineCount.toLocaleString("en-GB")} turbines` : ""}{sized && bySource.length === 1 ? ` · ${gw(total)}` : ""}{sized && sized < rows.length ? ` · capacity for ${sized.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} points` : ""}</span></h3>
+    <svelte:element this={level} class="hd">Farms and turbines with published output <span class="sub num">{grouped.length.toLocaleString("en-GB")} {grouped.length === 1 ? "row" : "rows"}{turbineCount ? ` · ${turbineCount.toLocaleString("en-GB")} turbines` : ""}{sized && bySource.length === 1 ? ` · ${gw(total)}` : ""}{sized && sized < rows.length ? ` · capacity for ${sized.toLocaleString("en-GB")} of ${rows.length.toLocaleString("en-GB")} points` : ""}</span></svelte:element>
     {#if bySource.length > 1}
       <p class="cap num">Capacity by source, not summed, since sources list the same farms: {bySource.slice(0, 3).map(([e, mw]) => `${shortName(label.get(e) ?? e)} ${gw(mw)}`).join(" · ")}{bySource.length > 3 ? ` · ${bySource.length - 3} more` : ""}</p>
     {/if}
@@ -109,7 +109,7 @@
           <tr>
             <th scope="col" aria-sort={aria("name")}><button type="button" onclick={() => by("name")}>Name<span class="arr" aria-hidden="true">{arrow("name")}</span></button></th>
             <th scope="col" class="mw" aria-sort={aria("mw")}><button type="button" onclick={() => by("mw")}>MW<span class="arr" aria-hidden="true">{arrow("mw")}</span></button></th>
-            <th scope="col" class="how"><span>Placed by</span></th>
+            <th scope="col" class="how"><span>Location from</span></th>
           </tr>
         </thead>
         <tbody>
@@ -142,13 +142,13 @@
 
 <style>
   .farms { display: grid; gap: 8px; }
-  h3 { font-size: 15px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .hd { font-size: 1rem; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
   .step { color: var(--ink-3); }
-  .cap { margin: -4px 0 0; font-size: 12.5px; color: var(--ink-3); }
-  .sub { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .cap { margin: -4px 0 0; font-size: 0.8125rem; color: var(--ink-3); }
+  .sub { font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); }
   .wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  thead th { background: var(--surface); border-bottom: 1px solid var(--line-strong); text-align: left; padding: 0; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; table-layout: fixed; }
+  thead th { background: var(--surface); border-bottom: 1px solid var(--line-strong); text-align: left; padding: 0; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
   thead button, thead span { display: flex; align-items: baseline; gap: 4px; width: 100%; padding: 8px 10px; border: 0; background: none; font: inherit; color: inherit; text-align: left; white-space: nowrap; }
   thead button:hover { color: var(--ink); }
   th.mw button { justify-content: flex-end; }
@@ -161,16 +161,16 @@
   tbody tr.on { background: var(--accent-wash); }
   tbody th, td { padding: 6px 10px; vertical-align: top; text-align: left; font-weight: 400; }
   td.mw { text-align: right; color: var(--ink); }
-  td.how { color: var(--ink-2); font-size: 12.5px; }
-  .nm { display: block; max-width: 100%; border: 0; background: none; padding: 0; text-align: left; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+  td.how { color: var(--ink-2); font-size: 0.8125rem; }
+  .nm { display: block; max-width: 100%; min-height: 24px; border: 0; background: none; padding: 3px 0; text-align: left; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
   .nm:hover { color: var(--accent-ink); }
-  .src { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .src { display: block; margin-top: 1px; font-size: 0.8125rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .unk { color: var(--ink-3); }
   .nm.anon { color: var(--ink-3); font-weight: 400; }
   .more { justify-self: start; display: inline-flex; gap: 8px; align-items: baseline; border: 0; background: none; padding: 4px 6px; margin-left: -6px;
-    border-radius: var(--radius-sm); color: var(--accent-ink); font-size: 13px; font-weight: 500; }
+    border-radius: var(--radius-sm); color: var(--accent-ink); font-size: 0.875rem; font-weight: 500; }
   .more:hover { background: var(--accent-wash); }
-  .key { margin: 0; display: grid; gap: 2px; font-size: 12px; color: var(--ink-3); }
+  .key { margin: 0; display: grid; gap: 2px; font-size: 0.8125rem; color: var(--ink-3); }
   .key div { display: flex; flex-wrap: wrap; gap: 0 6px; }
   .key dt { color: var(--ink-2); font-weight: 500; }
   .key dt::after { content: ":"; }

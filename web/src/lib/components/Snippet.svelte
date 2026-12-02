@@ -1,9 +1,10 @@
 <script lang="ts">
   import { REPO, store } from "../store.svelte";
+  import { dateText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Icon from "./Icon.svelte";
 
-  let { id }: { id: string } = $props();
+  let { id, level = "h3" }: { id: string; level?: "h2" | "h3" } = $props();
   let code = $state<string | null>(null);
   let err = $state(false);
   let run = $derived(store.checks.snippets?.[id]);
@@ -43,16 +44,16 @@
 </script>
 
 <section class="snip">
-  <h3><Icon name="code" size={15} />Get the data in Python</h3>
+  <svelte:element this={level} class="hd"><Icon name="code" size={15} />Get the data in Python</svelte:element>
   <p class="lead">Fetches a sample, handles the traps that code can, and names the unit in each column. Times are converted to UTC only where the entry states the time zone.</p>
   {#if run}
     <p class="run" class:ok={run.result === "ok"} class:bad={run.result === "failed"}>
       {#if run.result === "ok"}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" /></svg>
-        Ran cleanly on {run.checked}{run.seconds != null ? ` in ${run.seconds} s` : ""}{#if run.summary}<span class="out">Last line printed: <code>{run.summary}</code></span>{/if}
+        Ran cleanly on {dateText(run.checked)}{run.seconds != null ? ` in ${run.seconds === 1 ? "1 second" : `${run.seconds} seconds`}` : ""}{#if run.summary}<span class="out">Last line printed: <code>{run.summary}</code></span>{/if}
       {:else if run.result === "failed"}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1" /></svg>
-        Failed on {run.checked}: <code>{run.error}</code>{#if run.last_ok}<span class="sub">{" · "}last ran cleanly {run.last_ok}</span>{/if}
+        Failed on {dateText(run.checked)}: <code>{run.error}</code>{#if run.last_ok}<span class="sub">{" · "}last ran cleanly {dateText(run.last_ok)}</span>{/if}
       {:else}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle class="ring" cx="6" cy="6" r="4" /></svg>
         Not run automatically: {run.reason}
@@ -83,24 +84,24 @@
 
 <style>
   .snip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  h3 { font-size: 14px; display: flex; align-items: center; gap: 7px; }
-  .lead { font-size: 13px; color: var(--ink-2); }
-  .run { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 12.5px; color: var(--ink-2); }
+  .hd { font-size: 0.9375rem; display: flex; align-items: center; gap: 7px; }
+  .lead { font-size: 0.875rem; color: var(--ink-2); }
+  .run { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: 0.8125rem; color: var(--ink-2); }
   .run svg { align-self: center; fill: var(--ink-3); }
   .run.ok svg { fill: var(--good); }
   .run.bad svg { fill: var(--bad); }
   .run .ring { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
-  .run code { font-size: 12px; overflow-wrap: anywhere; }
+  .run code { font-size: 0.8125rem; overflow-wrap: anywhere; }
   .codebox { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); overflow: hidden; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px 6px 12px;
     border-bottom: 1px solid var(--line); background: var(--surface); }
-  .file { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .file { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
   .btns { display: flex; gap: 6px; }
   .dl { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; height: 26px; border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm); background: var(--surface); font-size: 12.5px; font-weight: 500; color: var(--ink-2); text-decoration: none; }
+    border-radius: var(--radius-sm); background: var(--surface); font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); text-decoration: none; }
   .dl:hover { color: var(--ink); border-color: var(--ink-3); }
-  .deps { padding: 6px 12px 0; font-size: 12px; color: var(--ink-3); }
-  pre { margin: 0; padding: 10px 12px 12px; overflow-x: auto; max-height: 440px; overflow-y: auto; font-size: 12px; line-height: 1.55; tab-size: 4; }
+  .deps { padding: 6px 12px 0; font-size: 0.8125rem; color: var(--ink-3); }
+  pre { margin: 0; padding: 10px 12px 12px; overflow-x: auto; max-height: 440px; overflow-y: auto; font-size: 0.8125rem; line-height: 1.55; tab-size: 4; }
   pre code { font-size: inherit; }
   pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .c { color: var(--ink-3); font-style: italic; }
@@ -108,8 +109,8 @@
   .out { flex-basis: 100%; padding-left: 18px; }
   .cmd { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 12px;
     border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-2); }
-  .cmd code { font-size: 12.5px; overflow-x: auto; white-space: nowrap; }
-  .how { font-size: 12.5px; color: var(--ink-2); }
+  .cmd code { font-size: 0.8125rem; overflow-x: auto; white-space: nowrap; }
+  .how { font-size: 0.8125rem; color: var(--ink-2); }
   .skeleton { height: 160px; border-radius: var(--radius); background: var(--surface-3); }
   .sub { color: var(--ink-3); }
 </style>
