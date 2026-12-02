@@ -3,7 +3,9 @@ import type { Catalogue, Checks, Farm, Farms, Source } from "./types";
 import { CONTINENTS, LEVELS, STEPS, TIER, fold } from "./text";
 
 export const REPO = "https://github.com/ellyess/wind-generation-sources";
-export const VIEWS = ["map", "sources", "checks", "about"] as const;
+export const VIEWS = ["map", "sources", "checks", "about", "compare"] as const;
+/** At most this many sources side by side; more stops being readable on a laptop. */
+export const MAX_COMPARE = 5;
 export type View = (typeof VIEWS)[number];
 // The map position in the address, as MapLibre writes it: #zoom/lat/lon.
 const POS = /^\d+(\.\d+)?\/-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/;
@@ -39,6 +41,8 @@ class Store {
   review = $state("");
   region = $state("");
   q = $state("");
+  /** Entry ids picked for comparison, in the order picked. */
+  picked = $state<string[]>([]);
 
   places = $derived(this.cat?.places ?? {});
 
@@ -111,6 +115,17 @@ class Store {
     void tick().then(() => (document.querySelector('input[type="search"]') as HTMLElement | null)?.focus());
   }
 
+  togglePick(id: string) {
+    this.picked = this.picked.includes(id) ? this.picked.filter((x) => x !== id)
+      : this.picked.length < MAX_COMPARE ? [...this.picked, id] : this.picked;
+  }
+
+  /** Open the comparison for these ids (or the current picks). */
+  compare(ids?: string[]) {
+    if (ids) this.picked = ids.slice(0, MAX_COMPARE);
+    this.go({ view: "compare", source: "", country: "" });
+  }
+
   set(key: FilterKey, value: string) {
     this[key] = value;
   }
@@ -121,6 +136,8 @@ class Store {
     this.view = v && VIEWS.includes(v) ? v : "map";
     this.country = (p.get("country") ?? "").toUpperCase();
     this.source = p.get("source") ?? "";
+    const ids = p.get("compare");
+    if (ids) this.picked = ids.split(",").filter(Boolean).slice(0, MAX_COMPARE);
     this.focusFarm = null;
     this.focusGroup = null;
     for (const k of FILTERS) this[k] = p.get(k) ?? "";
@@ -135,6 +152,7 @@ class Store {
     if (this.view !== "map") p.set("view", this.view);
     if (this.country) p.set("country", this.country);
     if (this.source) p.set("source", this.source);
+    if (this.view === "compare" && this.picked.length) p.set("compare", this.picked.join(","));
     for (const k of FILTERS) if (this[k]) p.set(k, this[k]);
     const qs = p.toString();
     const pos = this.view === "map" && this.pos ? `#${this.pos}` : "";
@@ -150,6 +168,7 @@ class Store {
     if (view !== "map") p.set("view", view);
     if (country) p.set("country", country);
     if (source) p.set("source", source);
+    if (view === "compare" && this.picked.length) p.set("compare", this.picked.join(","));
     for (const k of FILTERS) if (this[k]) p.set(k, this[k]);
     const qs = p.toString();
     return `${location.pathname}${qs ? `?${qs}` : ""}`;

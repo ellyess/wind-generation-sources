@@ -3,6 +3,7 @@
   import { load, needFarms, store } from "./lib/store.svelte";
   import About from "./lib/components/About.svelte";
   import ChecksView from "./lib/components/ChecksView.svelte";
+  import CompareView from "./lib/components/CompareView.svelte";
   import Panel from "./lib/components/Panel.svelte";
   import SourcesView from "./lib/components/SourcesView.svelte";
   import TopBar from "./lib/components/TopBar.svelte";
@@ -32,7 +33,7 @@
   $effect(() => {
     const s = store.source ? store.byId.get(store.source) : undefined;
     const c = store.country ? store.placeName(store.country) : "";
-    const view = { map: "", sources: "Sources", checks: "Checks", about: "About" }[store.view];
+    const view = { map: "", sources: "Sources", checks: "Checks", about: "About", compare: "Compare sources" }[store.view];
     document.title = [s?.name, c, s || c ? "" : view, "Wind Generation Sources"].filter(Boolean).join(" · ");
   });
 </script>
@@ -52,6 +53,8 @@
     <SourcesView />
   {:else if store.view === "checks"}
     <ChecksView />
+  {:else if store.view === "compare"}
+    <CompareView />
   {:else}
     <About />
   {/if}

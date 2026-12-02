@@ -1,6 +1,6 @@
 <script lang="ts">
   import { hasLive } from "../live";
-  import { LEVELS, store } from "../store.svelte";
+  import { LEVELS, MAX_COMPARE, store } from "../store.svelte";
   import { STEPS, TIER, TIER_TEXT, coverageText, plural, shortName } from "../text";
   import AgreementStrip from "./AgreementStrip.svelte";
   import AnnualChart from "./AnnualChart.svelte";
@@ -90,7 +90,10 @@
     {#if checked}<span title="Entries last checked {checked}{store.checks.links ? `; links checked by machine ${store.checks.links.checked}` : ''}">Entries checked <time datetime={checked}>{checked}</time></span>{/if}
   </p>
 
-  <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
+  <div class="sh">
+    <h2>Sources {#if shown.length !== all.length}<span class="sub">{shown.length} of {all.length}, filtered</span>{/if}</h2>
+    {#if ordered.length > 1}<button type="button" class="cmp" onclick={() => store.compare(ordered.slice(0, MAX_COMPARE).map((s) => s.id))}>{ordered.length > MAX_COMPARE ? `Compare the first ${MAX_COMPARE}` : "Compare side by side"}</button>{/if}
+  </div>
   <div class="cards">
     {#each listed as s (s.id)}<SourceCard {s} pick={s.id === best?.id && all.length > 1} />{/each}
     {#if shown.length > FEW}<button type="button" class="more" onclick={() => (showAll = !showAll)} aria-expanded={showAll}>{showAll ? "Show fewer" : `Show all ${shown.length} sources`}</button>{/if}
@@ -128,6 +131,10 @@
   .more:hover { color: var(--ink); border-color: var(--ink-3); }
   .sub { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
   .cards { display: grid; gap: 8px; }
+  .sh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 10px; }
+  .sh h2 { margin-top: 0; }
+  .cmp { min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--accent-ink); font-size: 13px; font-weight: 500; }
+  .cmp:hover { background: var(--accent-wash); }
   .empty { font-size: 13px; color: var(--ink-2); }
   .empty button { border: 0; background: none; color: var(--accent-ink); text-decoration: underline; padding: 0; }
 </style>

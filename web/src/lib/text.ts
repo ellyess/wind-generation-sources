@@ -135,3 +135,14 @@ export function zoneText(z: string): string {
   if (z.startsWith("UTC")) return `${z}, all year`;
   return `${z.replace(/_/g, " ")} local time, with daylight saving`;
 }
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-11-08" as "8 Nov 2026": unambiguous in every reading order. Anything else passes through. */
+export function dateText(iso?: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso ?? "";
+}
+
+/** How to cite the catalogue itself, as CITATION.cff states it. */
+export const catalogueCite = (year: string, where: string) =>
+  `Benmoufok, E. F. (${year}). Wind Generation Sources: an open, licence-annotated catalogue of observed wind power generation data. ${where}`;

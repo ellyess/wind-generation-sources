@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { CHANGES } from "../changes";
   import { REPO, store } from "../store.svelte";
+  import { catalogueCite, dateText } from "../text";
   let year = $derived((store.cat?.generated ?? "2026").slice(0, 4));
-  let cite = $derived(`Benmoufok, E. F. (${year}). Wind Generation Sources: an open, licence-annotated catalogue of observed wind power generation data. ${REPO}`);
+  let cite = $derived(catalogueCite(year, REPO));
   import CopyButton from "./CopyButton.svelte";
 </script>
 
@@ -93,6 +95,12 @@
       </details>
     </div>
 
+    <h2 id="whats-new" tabindex="-1">What's new</h2>
+    <ol class="news">
+      {#each CHANGES as c (c.date)}<li><time datetime={c.date}>{dateText(c.date)}</time><p>{c.text}</p></li>{/each}
+    </ol>
+    <p class="credits">The full history is in the <a href="{REPO}/commits/main" target="_blank" rel="noopener">commit log</a>.</p>
+
     <h2>Use it, cite it, fix it</h2>
     <p>Download the whole catalogue as <a href="./data/catalogue.csv" download>CSV</a> or <a href="./data/catalogue.json">JSON</a>.
       Entries are licensed CC BY 4.0, the code MIT; publishers' data stay under their own terms.</p>
@@ -121,6 +129,11 @@
   .faq summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   .faq details p { padding: 0 0 12px; }
   .credits { font-size: 13px; color: var(--ink-3); }
+  h2:focus { outline: none; }
+  .news { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .news li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .news time { color: var(--ink-3); font-size: 13px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .news li { grid-template-columns: 1fr; gap: 2px; } }
   .maint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
   @media (max-width: 819px) { .about { padding: 24px 16px 48px; } }
 </style>

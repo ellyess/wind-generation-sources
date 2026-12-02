@@ -1,6 +1,8 @@
 <script lang="ts">
   import { CONTINENTS, store } from "../store.svelte";
-  import { fold } from "../text";
+  import { tick } from "svelte";
+  import { CHANGES } from "../changes";
+  import { dateText, fold } from "../text";
   import Icon from "./Icon.svelte";
   import Filters from "./Filters.svelte";
   import LevelDot from "./LevelDot.svelte";
@@ -33,6 +35,18 @@
       .sort((a, b) => Number(!fold(store.placeName(a)).startsWith(q)) - Number(!fold(store.placeName(b)).startsWith(q))
         || store.placeName(a).localeCompare(store.placeName(b))).slice(0, 4);
   });
+  // Dates behind the figures: the newest entry check and the last machine test of every link.
+  let newest = $derived(store.sources.reduce((d, s) => (s.last_checked > d ? s.last_checked : d), ""));
+  let latest = CHANGES[0];
+  async function toNews(e: MouseEvent) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    store.go({ view: "about", country: "", source: "" });
+    await tick();
+    const h = document.getElementById("whats-new");
+    h?.scrollIntoView({ block: "start" });
+    h?.focus({ preventScroll: true });
+  }
   // Results lead with the finest data.
   let results = $derived(store.filtered.slice().sort((a, b) => a._tier - b._tier || a.id.localeCompare(b.id)));
 </script>
@@ -49,6 +63,11 @@
       <span><b class="num">{read}</b> of {store.sources.length} licences read at source</span>
       <span><b class="num">{reviewed}</b> checked by hand</span>
       <a class="lnk" {...store.link({ view: "checks", country: "", source: "" })}>How entries are checked</a>
+    </p>
+    <p class="dates">
+      {#if newest}<span>Newest entry check <time datetime={newest}>{dateText(newest)}</time></span>{/if}
+      {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time></span>{/if}
+      {#if latest}<span>Last change <time datetime={latest.date}>{dateText(latest.date)}</time>: <a class="lnk" href={store.urlFor({ view: "about", country: "", source: "" })} onclick={toNews}>What's new</a></span>{/if}
     </p>
   </header>
 
@@ -99,6 +118,8 @@
     font-size: 12.5px; color: var(--ink-2); }
   .stats > *:not(:last-child)::after { content: "·"; margin: 0 7px; color: var(--ink-3); }
   .stats b { color: var(--ink); font-weight: 600; }
+  .dates { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: -4px; font-size: 12px; color: var(--ink-3); }
+  .dates > *:not(:last-child)::after { content: "·"; margin: 0 7px; }
   .lnk { border: 0; background: none; padding: 0; color: var(--accent-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   .lnk:hover { text-decoration-thickness: 2px; }
   .places { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -117,7 +138,6 @@
   .clist a:hover { background: var(--surface-3); }
   .clist a.zero { color: var(--ink-3); }
   .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 400px) { .clist { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 400px) { .clist { grid-template-columns: minmax(0, 1fr); } }
   .n { font-size: 12px; color: var(--ink-3); }
   .cards { display: grid; gap: 8px; }

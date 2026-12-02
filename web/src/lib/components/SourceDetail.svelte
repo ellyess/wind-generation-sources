@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { REPO, store, type Indexed } from "../store.svelte";
-  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, creditIsRule, creditText, plural, twh, zoneText } from "../text";
+  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, catalogueCite, creditIsRule, creditText, dateText, plural, twh, zoneText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Ext from "./Ext.svelte";
   import FarmTable from "./FarmTable.svelte";
@@ -63,7 +63,7 @@
     ...(hasLive(s.id) ? [["sd-live", "Live chart"]] : []),
     ...(s.conventions ? [["sd-reading", "Time stamps"]] : []),
     ...(s.snippet ? [["sd-python", "Python"]] : []),
-    ["sd-access", "Access"], ["sd-data", "Fields"], ["sd-checks", "Checks"],
+    ["sd-access", "Access"], ["sd-data", "Fields"], ["sd-checks", "Checks"], ["sd-cite", "Cite"],
   ] as [string, string][]);
   let root: HTMLElement;
   function jump(id: string) {
@@ -87,6 +87,18 @@
     if (last < text.length) out.push({ text: text.slice(last) });
     return out;
   }
+  // Cite the publisher's data, with the day you read it; the catalogue entry is how you found it.
+  const today = new Date().toISOString().slice(0, 10);
+  let citeData = $derived(`${s.publisher}. ${s.name} [Data set]. ${s.access.url} (accessed ${today}).`);
+  let citeEntry = $derived(catalogueCite((store.cat?.generated ?? today).slice(0, 4), `Entry ${s.id}. ${entryLink}`));
+  const tex = (t: string) => t.replace(/([&%$#_])/g, "\\$1");
+  let bib = $derived([`@misc{${s.id.replace(/[^A-Za-z0-9]+/g, "_")},`, `  author       = {{${tex(s.publisher)}}},`, `  title        = {${tex(s.name)}},`,
+    `  howpublished = {\\url{${s.access.url}}},`, `  note         = {Data set. Accessed ${today}},`, "}"].join("\n"));
+  // A pre-filled issue, so a reader can report a fault without knowing the repository's layout.
+  let report = $derived(`${REPO}/issues/new?${new URLSearchParams({
+    title: `Problem with ${s.id}`,
+    body: `Entry: ${s.id}\nPage: ${entryLink}\n\nWhat is wrong? (for example a broken link, a changed licence, a wrong time step or a missing trap)\n\n\nEvidence (a link to the publisher's page that shows it):\n`,
+  })}`);
   let notCross = $derived(s.access.key_required ? "this source needs an access key" : s.access.method === "api" ? "no reader has been written for its API yet" : "it cannot be read by machine yet");
 </script>
 
@@ -254,9 +266,20 @@
     <section><svelte:element this={sec}>Notes</svelte:element><p class="prose">{#each linkify(s.notes) as part, j (j)}{#if part.url}<Ext href={part.url} />{:else}{part.text}{/if}{/each}</p></section>
   {/if}
 
+  <section id="sd-cite">
+    <svelte:element this={sec}>Cite this source</svelte:element>
+    <p class="cite-q">The data, with the day you read them:</p>
+    <div class="cite"><p>{citeData}</p><CopyButton text={citeData} what="citation of the data" /></div>
+    <p class="cite-q">Optionally, the catalogue entry that led you there:</p>
+    <div class="cite"><p>{citeEntry}</p><CopyButton text={citeEntry} what="citation of this entry" /></div>
+    <details class="lnote"><summary>BibTeX for the data</summary><pre class="bib">{bib}</pre><CopyButton text={bib} what="BibTeX" /></details>
+    {#if s.licence.attribution}<p class="cite-q">A citation is not the credit the licence asks for; that is under "Can I reuse this?".</p>{/if}
+  </section>
+
   <footer>
-    <p class="sub">Entry last checked {s.last_checked}{s.checked_by ? ` · ${s.checked_by}` : ""}</p>
-    <a href="{REPO}/edit/main/sources/{s.id}.yaml" target="_blank" rel="noopener">Correct this entry on GitHub</a>
+    <p class="sub">Entry last checked {dateText(s.last_checked)}{s.checked_by ? ` · ${s.checked_by}` : ""}</p>
+    <p class="fix"><a href={report} target="_blank" rel="noopener">Report a problem with this source</a>
+      <span class="sub">or</span> <a href="{REPO}/edit/main/sources/{s.id}.yaml" target="_blank" rel="noopener">edit the entry on GitHub</a></p>
   </footer>
 </article>
 
@@ -337,6 +360,13 @@
   .tag.rev { gap: 3px; background: none; border: 1px solid var(--line-strong); color: var(--ink-2); }
   .tag.pend { height: 17px; margin-left: 2px; vertical-align: 1px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   footer { display: grid; gap: 4px; padding-top: 4px; font-size: 12.5px; }
+  .fix { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; }
+  .cite-q { font-size: 12.5px; color: var(--ink-3); }
+  .cite { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 13px; }
+  .cite p { flex: 1; min-width: 0; }
+  #sd-cite { grid-template-columns: minmax(0, 1fr); }
+  .bib { max-width: 100%; margin: 6px 0; padding: 10px 12px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); white-space: pre; }
   @media (max-width: 420px) { .kv div { grid-template-columns: 1fr; gap: 2px; } }
   /* On a phone the index wraps rather than hiding sections off to the side. */
   .unk { color: var(--ink-3); font-style: italic; }

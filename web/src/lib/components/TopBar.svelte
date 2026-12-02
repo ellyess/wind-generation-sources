@@ -11,7 +11,8 @@
   </a>
   <nav aria-label="Views">
     {#each TABS as [v, label] (v)}
-      <a class:on={store.view === v} aria-current={store.view === v ? "page" : undefined}
+      {@const on = store.view === v || (v === "sources" && store.view === "compare")}
+      <a class:on aria-current={on ? "page" : undefined}
         {...store.link({ view: v, source: v === "map" || v === "sources" ? store.source : "" })}>{label}</a>
     {/each}
   </nav>
