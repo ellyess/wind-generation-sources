@@ -1,6 +1,6 @@
 <script lang="ts">
   import { store, type Indexed } from "../store.svelte";
-  import { STAMP, TEXT, areaText, dateText, plural, zoneText } from "../text";
+  import { STAMP, TEXT, areaText, coverageText, dateText, plural, zoneText } from "../text";
   import Icon from "./Icon.svelte";
   import LevelDot from "./LevelDot.svelte";
   import Verdict from "./Verdict.svelte";
@@ -9,7 +9,6 @@
   let missing = $derived(store.picked.filter((id) => !store.byId.has(id)));
   let only = $state(false);
 
-  const span = (c: { start: number; end?: number }) => (c.end === c.start ? String(c.start) : `${c.start} to ${c.end ?? "now"}`);
   const zone = (s: Indexed) => {
     const c = s.conventions;
     if (!c) return "Not recorded";
@@ -29,10 +28,11 @@
   type Row = { label: string; text: (s: Indexed) => string; kind?: "level" | "reuse" | "traps" };
   const ROWS: Row[] = [
     { label: "Publisher", text: (s) => s.publisher },
-    { label: "Countries", text: (s) => areaText(s.countries, store.placeName) },
+    { label: "Countries", text: (s) => areaText(s.countries, store.placeName)
+      + (s.area && s.countries.length <= 3 ? `: ${s.area}` : "") },
     { label: "Finest level", text: (s) => TEXT.level[s.level], kind: "level" },
     { label: "Time step", text: (s) => TEXT.step[s.resolution] },
-    { label: "Data covers", text: (s) => span(s.coverage) },
+    { label: "Data covers", text: (s) => coverageText(s.coverage) },
     { label: "Measure", text: (s) => TEXT.measure[s.measure] },
     { label: "Technology", text: (s) => TEXT.technology[s.technology] },
     { label: "Access", text: (s) => `${TEXT.method[s.access.method]}, ${s.access.key_required ? "access key needed" : "no key needed"}` },

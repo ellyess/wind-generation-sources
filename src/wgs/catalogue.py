@@ -148,7 +148,8 @@ def _part_review_problems(path: Path, entry: dict) -> list[Problem]:
                     path, f"{name}: the whole entry is unreviewed, so drop reviewed here",
                     fatal=False))
         elif _UNREVIEWED in text and part.get("reviewed") is not False:
-            problems.append(Problem(path, f"{name} says {_UNREVIEWED!r}, so set reviewed: false on it"))
+            problems.append(Problem(
+                path, f"{name} says {_UNREVIEWED!r}, so set reviewed: false on it"))
     return problems
 
 
@@ -160,12 +161,14 @@ def coordinate_problems(entries: list[dict], units_dir: Path = UNITS_DIR) -> lis
         if entry["coordinates"] not in ("none", "not-applicable") or not units.exists():
             continue
         with units.open(encoding="utf-8", newline="") as fh:
-            placed = sum(1 for row in csv.DictReader(fh) if row.get("location_source") == "publisher")
+            placed = sum(1 for row in csv.DictReader(fh)
+                         if row.get("location_source") == "publisher")
         if placed:
             problems.append(Problem(
                 Path(f"{entry['id']}.yaml"),
                 f"coordinates is {entry['coordinates']}, but {placed} units in "
-                f"crosswalk/units are placed from the publisher's data; use included or separate-dataset"))
+                f"crosswalk/units are placed from the publisher's data; "
+                "use included or separate-dataset"))
     return problems
 
 

@@ -100,7 +100,7 @@ export const stepText = (s: { resolution: string }) => TEXT.step[s.resolution] ?
 
 export function coverageText(cov: { start: number; end?: number }) {
   if (cov.end && cov.end === cov.start) return String(cov.start);
-  return cov.end ? `${cov.start}–${cov.end}` : `${cov.start}–`;
+  return `${cov.start} to ${cov.end ?? "now"}`;
 }
 
 export function shortLink(url: string) {

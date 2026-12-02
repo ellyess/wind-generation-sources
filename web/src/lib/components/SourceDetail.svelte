@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { REPO, store, type Indexed } from "../store.svelte";
-  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, catalogueCite, creditIsRule, creditText, dateText, plural, twh, zoneText } from "../text";
+  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, catalogueCite, coverageText, creditIsRule, creditText, dateText, plural, twh, zoneText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Ext from "./Ext.svelte";
   import FarmTable from "./FarmTable.svelte";
@@ -42,7 +42,7 @@
   let exceptText = $derived(s.reviewed === false ? "" : [unrevTraps ? plural(unrevTraps, "trap") : "",
     unrevConv ? "the time-stamp notes" : ""].filter(Boolean).join(" and "));
   // Section headings sit one level below the page title, whichever level that is.
-  let sec = $derived(heading === "h1" ? "h2" : "h3");
+  let sec = $derived<"h2" | "h3">(heading === "h1" ? "h2" : "h3");
   // "Can I publish a copy?" answered in words first; the terms and the credit line follow.
   // The verdict is about re-hosting only, so the heading says so; using the data is a separate question.
   const REUSE_ANSWER: Record<string, string> = {
@@ -55,8 +55,9 @@
   };
   let reuseAnswer = $derived(REUSE_ANSWER[s.licence.redistribution]
     ?? (s.licence.verified ? "Unclear. The terms were read but do not settle it." : "Unclear. The terms have not been read yet."));
-  const spanText = (c: { start: number; end?: number }) =>
-    c.end === c.start ? String(c.start) : `${c.start} to ${c.end ?? "now"}`;
+  // A country name alone can overstate the reach (Elexon covers Great Britain, not the UK), so
+  // when the entry records a narrower area it leads, across the full width of the grid.
+  let narrowed = $derived(!!s.area && s.countries.length <= 3);
   // In-page index: the source page runs long, so each section is one tap away.
   let toc = $derived([
     ["sd-licence", "Re-hosting"],
@@ -128,14 +129,15 @@
   </div>
 
   <dl class="facts" aria-label="At a glance">
+    {#if narrowed}<div class="span"><dt>Area</dt><dd>{s.area}<span class="in">{s.countries.length === 1 ? "Country" : "Countries"}: {areaText(s.countries, store.placeName)}</span></dd></div>{/if}
     <div><dt>Finest level</dt><dd class="lvl"><LevelDot tier={s._tier} size={10} />{TEXT.level[s.level]}</dd></div>
     <div><dt>Time step</dt><dd>{TEXT.step[s.resolution]}</dd></div>
-    <div><dt>Data covers</dt><dd class="num">{spanText(s.coverage)}</dd></div>
-    <div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>
+    <div><dt>Data covers</dt><dd class="num">{coverageText(s.coverage)}</dd></div>
+    {#if !narrowed}<div><dt>Countries</dt><dd>{areaText(s.countries, store.placeName)}</dd></div>{/if}
     <div><dt>Measure</dt><dd>{TEXT.measure[s.measure]}</dd></div>
     <div><dt>Access</dt><dd>{TEXT.method[s.access.method]}{s.access.key_required ? ", access key needed" : ", no key needed"}</dd></div>
     <div><dt>Known traps</dt><dd>{#if traps.length}<button type="button" class="lnk" onclick={() => jump("sd-traps")}>{traps.length}</button>{#if unrevTraps && s.reviewed !== false}<span class="sub">, {unrevTraps} not yet checked by hand</span>{/if}{:else}None recorded{/if}</dd></div>
-    <div><dt>Entry last checked</dt><dd class="num">{dateText(s.last_checked)}</dd></div>
+    <div class:span={narrowed}><dt>Entry last checked</dt><dd class="num">{dateText(s.last_checked)}</dd></div>
   </dl>
 
   <section id="sd-licence" class="reuse">
@@ -298,6 +300,8 @@
   .facts div { background: var(--surface); padding: 8px 10px; display: grid; gap: 1px; }
   .facts dt { font-size: 0.75rem; color: var(--ink-3); }
   .facts dd { margin: 0; font-size: 0.875rem; font-weight: 500; }
+  .facts .span { grid-column: 1 / -1; }
+  .facts .in { display: block; margin-top: 2px; font-size: 0.8125rem; font-weight: 400; color: var(--ink-3); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .primary { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--radius-sm);
     background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 0.875rem; text-decoration: none; }

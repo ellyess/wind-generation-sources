@@ -2,6 +2,7 @@
   import { tick } from "svelte";
   import { CONTINENTS, LEVELS, store } from "../store.svelte";
   import { TEXT, TIER, TIER_TEXT } from "../text";
+  import { downloadCSV, downloadJSON } from "../export";
   import Icon from "./Icon.svelte";
   // Each search re-filters the map and lists, so wait for a pause in typing.
   let typing: ReturnType<typeof setTimeout> | undefined;
@@ -14,6 +15,15 @@
     && LEVELS.filter((m) => TIER[m] === TIER[l]).length > 1));
   let n = $derived(store.country ? store.shown.length : store.filtered.length);
   let total = $derived(store.country ? store.sources.filter((s) => s.countries.includes(store.country)).length : store.sources.length);
+
+  // The full downloads on About hold every source; these hold only the ones the filters kept.
+  let failed = $state(false);
+  const ids = () => new Set((store.country ? store.shown : store.filtered).map((s) => s.id));
+  async function getCSV() {
+    failed = false;
+    try { await downloadCSV(ids()); } catch { failed = true; }
+  }
+  const getJSON = () => { if (store.cat) downloadJSON(store.cat, ids()); };
 
   // The three questions a modeller asks first stay in view; the rest fold behind "More filters".
   const STEP_TEXT: Record<string, string> = {
@@ -133,6 +143,12 @@
     <span class="num"><b>{n}</b> {n === total ? `source${n === 1 ? "" : "s"}` : `of ${total} sources`}</span>
     {#if chips.length > 1}<button type="button" class="clear" onclick={() => store.clearFilters()}>Clear all</button>{/if}
   </p>
+  {#if n !== total && n > 0}
+    <p class="dl">Download these {n}:
+      <button type="button" onclick={getCSV}>CSV</button><span aria-hidden="true">·</span><button type="button" onclick={getJSON}>JSON</button>
+      {#if failed}<span class="err" role="alert">The CSV could not be fetched. Try again, or use the full download on About.</span>{/if}
+    </p>
+  {/if}
 </div>
 
 <style>
@@ -176,6 +192,11 @@
   .count b { color: var(--ink); font-weight: 600; }
   .clear { border: 0; background: none; padding: 2px 6px; color: var(--accent-ink); font-weight: 500; font-size: 0.875rem; border-radius: var(--radius-sm); }
   .clear:hover { background: var(--accent-wash); }
+  .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: -6px; font-size: 0.8125rem; color: var(--ink-3); }
+  .dl button { min-height: 24px; padding: 0 4px; border: 0; border-radius: var(--radius-sm); background: none;
+    font-size: 0.8125rem; font-weight: 500; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  .dl button:hover { background: var(--accent-wash); }
+  .dl .err { flex-basis: 100%; color: var(--ink-2); }
   @media (max-width: 420px) {
     .sel:not(.more), .wide .sel:not(.more) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wide .sel.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }

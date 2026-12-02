@@ -143,7 +143,9 @@ def test_correction_dated_after_last_checked_is_warned():
     assert [p.fatal for p in found] == [False] and "2026-11-03" in found[0].message
 
 
-TRAP = "traps:\n  - summary: Something goes wrong here.\n    detail: Found by a pass; not yet reviewed by a person.\n    evidence: https://example.org/x\n"
+TRAP = ("traps:\n  - summary: Something goes wrong here.\n"
+        "    detail: Found by a pass; not yet reviewed by a person.\n"
+        "    evidence: https://example.org/x\n")
 
 
 def test_unreviewed_trap_in_a_reviewed_entry_must_say_so():
@@ -153,7 +155,8 @@ def test_unreviewed_trap_in_a_reviewed_entry_must_say_so():
 
 def test_unreviewed_conventions_in_a_reviewed_entry_must_say_so():
     text = MINIMAL.replace("  evidence: https://example.org/docs\n",
-                           "  evidence: https://example.org/docs\n  note: Read by a pass; not yet reviewed.\n")
+                           "  evidence: https://example.org/docs\n"
+                           "  note: Read by a pass; not yet reviewed.\n")
     assert any("conventions" in m for m in check(text))
     fixed = text.replace("not yet reviewed.\n", "not yet reviewed.\n  reviewed: false\n")
     assert check(fixed) == []
@@ -176,9 +179,11 @@ def test_observed_time_zone_only_when_the_publisher_states_none():
 def test_licence_read_date_needs_a_verified_licence_read_before_last_checked():
     read = "  verified: false\n  read: 2026-10-30\n"
     assert any("not verified" in m for m in check(MINIMAL.replace("  verified: false\n", read)))
-    ok = MINIMAL.replace("  verified: false\n", "  url: https://example.org/terms\n  verified: true\n  read: 2026-10-30\n")
+    ok = MINIMAL.replace("  verified: false\n",
+                         "  url: https://example.org/terms\n  verified: true\n  read: 2026-10-30\n")
     assert check(ok) == []
-    assert any("after last_checked" in m for m in check(ok.replace("read: 2026-10-30", "read: 2026-11-02")))
+    later = ok.replace("read: 2026-10-30", "read: 2026-11-02")
+    assert any("after last_checked" in m for m in check(later))
 
 
 def test_coordinates_cannot_be_none_when_units_are_placed_from_the_publisher(tmp_path):
