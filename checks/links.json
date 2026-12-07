@@ -1,10 +1,10 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "summary": {
-  "broken": 3,
+  "broken": 6,
   "recheck": 0,
-  "unchecked": 51,
-  "ok": 591
+  "unchecked": 57,
+  "ok": 582
  },
  "entries": {
   "apec-egeda-power-generation": {
@@ -93,8 +93,30 @@
    "total": 4
   },
   "ba-fzs-monthly-energy-indicators": {
-   "ok": 4,
-   "broken": [],
+   "ok": 1,
+   "broken": [
+    {
+     "role": "access",
+     "url": "https://fzs.ba/index.php/publikacije/saopcenjapriopcenja/energetika/",
+     "state": "broken",
+     "code": null,
+     "error": "host not found"
+    },
+    {
+     "role": "docs",
+     "url": "https://fzs.ba/wp-content/uploads/2018/01/Metodolo%C5%A1ko-uputstvo-kratkoro%C4%8Dna-energetika_BOS.pdf",
+     "state": "broken",
+     "code": null,
+     "error": "host not found"
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://fzs.ba/wp-content/uploads/2025/05/22.2.4.pdf",
+     "state": "broken",
+     "code": null,
+     "error": "host not found"
+    }
+   ],
    "recheck": [],
    "unchecked": [],
    "total": 4
@@ -437,10 +459,39 @@
    "total": 6
   },
   "ec-arconel-annual-statistics": {
-   "ok": 4,
+   "ok": 0,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://arconel.gob.ec/publicaciones-estadistica-del-sector-electrico-2/",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    },
+    {
+     "role": "licence",
+     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/04/Estadistica-2025.pdf",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/01/Estadistica-anual-y-multianual-sector-electrico-2016.pdf",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/11/BNEE_agosto_2026.xls",
+     "state": "unchecked",
+     "code": null,
+     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+    }
+   ],
    "total": 4
   },
   "ee-elering-live-wind-parks": {
@@ -920,47 +971,17 @@
    "total": 3
   },
   "lv-csb-monthly-electricity-production": {
-   "ok": 1,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "docs",
-     "url": "https://stat.gov.lv/en/api-un-kodu-vardnicas/api-v2",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    },
-    {
-     "role": "licence",
-     "url": "https://stat.gov.lv/en/about-osp",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    }
-   ],
+   "unchecked": [],
    "total": 3
   },
   "lv-csb-renewable-electricity-by-municipality": {
-   "ok": 1,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "docs",
-     "url": "https://stat.gov.lv/en/api-un-kodu-vardnicas/api-v2",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    },
-    {
-     "role": "licence",
-     "url": "https://stat.gov.lv/en/about-osp",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    }
-   ],
+   "unchecked": [],
    "total": 3
   },
   "ma-mtedd-chiffres-cles-energie": {
@@ -1183,10 +1204,18 @@
    "total": 6
   },
   "se-scb-monthly-electricity-supply": {
-   "ok": 4,
+   "ok": 3,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "trap evidence",
+     "url": "https://api.scb.se/OV0104/v1/doris/en/ssd/EN/EN0108/EN0108A/ElEO",
+     "state": "unchecked",
+     "code": null,
+     "error": "ConnectionResetError"
+    }
+   ],
    "total": 4
   },
   "se-svk-mimer-production": {
@@ -1449,10 +1478,41 @@
    "total": 2
   },
   "za-eskom-data-portal": {
-   "ok": 6,
+   "ok": 1,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://www.eskom.co.za/dataportal/renewables-performance/hourly-renewable-generation/",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "docs",
+     "url": "https://www.eskom.co.za/dataportal/glossary/",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "licence",
+     "url": "https://www.eskom.co.za/dataportal/disclaimer/",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://www.eskom.co.za/dataportal/data-request-form/",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://www.eskom.co.za/dataportal/wp-content/uploads/2026/11/Hourly_Generation.csv",
+     "state": "unchecked",
+     "code": 403
+    }
+   ],
    "total": 6
   }
  }
