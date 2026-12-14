@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # to start ci.yml, which rebuilds and deploys the site
 
 jobs:
   checks:
@@ -24,9 +25,22 @@ jobs:
       - name: Snippets
         run: uv run wgs check snippets || echo "::warning::a snippet failed; see checks/snippets.json"
       - name: Commit the results
+        id: commit
         run: |
           git config user.name "wgs checks"
           git config user.email "actions@users.noreply.github.com"
           git add checks/
-          git diff --cached --quiet || git commit -m "Checks: weekly link, cross-check and snippet run"
-          git push
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Checks: weekly link, cross-check and snippet run"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+      # A push made with GITHUB_TOKEN does not start other workflows, so the site would keep
+      # showing the previous results. workflow_dispatch is the documented exception.
+      - name: Deploy the site with the new results
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref "${{ github.ref_name }}"
