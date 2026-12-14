@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { REPO, store, type Indexed } from "../store.svelte";
-  import { BAND_TEXT, STAMP, TEXT, VALUE, areaText, catalogueCite, coverageText, creditIsRule, creditText, dateText, plural, twh, zoneText } from "../text";
+  import { BAND_TEXT, STAMP, STALE_AFTER, TEXT, VALUE, areaText, catalogueCite, coverageText, creditIsRule, creditText, dateText, daysSince, plural, twh, zoneText } from "../text";
   import CopyButton from "./CopyButton.svelte";
   import Ext from "./Ext.svelte";
   import FarmTable from "./FarmTable.svelte";
@@ -237,7 +237,7 @@
       <div><dt>Checked by hand</dt><dd>{s.reviewed === false ? "Not yet" : exceptText ? `Yes, except ${exceptText}` : "Yes"}</dd></div>
       <div><dt>Links</dt><dd>
         {#if links}
-          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, tested {dateText(store.checks.links?.checked)}</span>
+          {links.ok} load, {links.broken.length} broken{links.unchecked.length ? `, ${links.unchecked.length} not tested` : ""}<span class="sub">, tested {dateText(store.checks.links?.checked)}</span>{#if daysSince(store.checks.links?.checked) > STALE_AFTER}<span class="old">, {plural(daysSince(store.checks.links?.checked), "day")} ago, so these may have changed</span>{/if}
           {#each links.broken as b (b.url)}<span class="bad">Broken: <Ext href={b.url} /> ({b.role})</span>{/each}
           {#each links.recheck as b (b.url)}<span class="bad">Now loads, so the trap may be fixed: <Ext href={b.url} /></span>{/each}
           {#if links.unchecked.length}<span class="sub block">Not tested: the site refused automated requests or timed out</span>{/if}

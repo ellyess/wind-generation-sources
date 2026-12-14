@@ -18,7 +18,7 @@ conventions:
   timestamp: period-start
   unit: unknown
   value: unknown
-  evidence: https://www.eskom.co.za/dataportal/wp-content/uploads/2026/11/Hourly_Generation.csv
+  evidence: https://www.eskom.co.za/dataportal/renewables-performance/hourly-renewable-generation/
   note: >-
     The CSV's first column is "Date Time Hour Beginning", so each stamp starts its hour; no zone is
     given. Neither the CSV, the page nor the glossary states the unit of the Wind column (the
@@ -67,14 +67,19 @@ traps:
       2026/10 and 2026/07 both returned 404), so the address used here will stop working when
       the file moves to the next month's folder, and a link saved today will not reproduce a
       download later. Record the date fetched alongside any copy. Found by an automated
-      research pass on 2026-11-07; not yet reviewed by a person.
-    evidence: https://www.eskom.co.za/dataportal/wp-content/uploads/2026/11/Hourly_Generation.csv
+      research pass on 2026-11-07; not yet reviewed by a person. Rechecked 2026-12-14: the page
+      still links the 2026/07 path, which still returns 404 (the evidence below), and the file
+      had moved to 2026/12, so the 2026/11 address this entry cited had stopped working.
+    evidence: https://www.eskom.co.za/dataportal/wp-content/uploads/2026/07/Hourly_Generation.csv
+    evidence_is_error: true
     found: 2026-11-06
   - summary: Hours not yet reached are filled with zeros, not left blank.
     detail: >-
       The November 2026 file ran to 2026-11-30 23:00, with every hour from 2026-11-05 00:00
-      onwards set to 0. Drop trailing zero rows before treating them as calm hours.
-    evidence: https://www.eskom.co.za/dataportal/wp-content/uploads/2026/11/Hourly_Generation.csv
+      onwards set to 0. Drop trailing zero rows before treating them as calm hours. That file is
+      no longer online (the upload folder moves every month, see above), so the evidence is the
+      page that serves the current file.
+    evidence: https://www.eskom.co.za/dataportal/renewables-performance/hourly-renewable-generation/
     found: 2026-11-06
   - summary: Only wind that Eskom owns or contracts is included; embedded generation is not.
     evidence: https://www.eskom.co.za/dataportal/renewables-performance/hourly-renewable-generation/

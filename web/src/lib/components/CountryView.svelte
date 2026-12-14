@@ -1,7 +1,7 @@
 <script lang="ts">
   import { hasLive } from "../live";
   import { LEVELS, MAX_COMPARE, store } from "../store.svelte";
-  import { STEPS, TIER, TIER_TEXT, coverageText, dateText, plural, shortName } from "../text";
+  import { STALE_AFTER, STEPS, TIER, TIER_TEXT, coverageText, dateText, daysSince, plural, shortName } from "../text";
   import AgreementStrip from "./AgreementStrip.svelte";
   import AnnualChart from "./AnnualChart.svelte";
   import CoverageChart from "./CoverageChart.svelte";
@@ -88,7 +88,7 @@
     <span>Data from {latest ? `${earliest} to ${latest}` : `${earliest} to now`}</span>
     <span>{open ? `${open} of ${all.length} may be re-hosted` : "none confirmed for re-hosting"}</span>
     {#if checked}<span>Entries checked <time datetime={checked}>{dateText(checked)}</time></span>{/if}
-    {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time></span>{/if}
+    {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time>{#if daysSince(store.checks.links.checked) > STALE_AFTER}<span class="old">, {plural(daysSince(store.checks.links.checked), "day")} old</span>{/if}</span>{/if}
   </p>
 
   <div class="sh">

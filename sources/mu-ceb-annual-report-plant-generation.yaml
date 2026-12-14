@@ -19,7 +19,7 @@ conventions:
   timestamp: period-label
   unit: kWh
   value: period-total
-  evidence: https://ceb.mu/docs/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
+  evidence: https://www.ceb.mu/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
   note: >-
     The 2024/2025 report's table "Plant capacities, units generated and exported: July 2024 - June
     2025" gives "Units Generated (kWh)" and "Units Sent Out (kWh)" per plant; the Rodrigues table
@@ -47,7 +47,7 @@ traps:
       are labelled by single year and one covers "Jan 2016 - Jun 2017", so the switch to July-June
       years came in 2017. Found by an automated research pass on 2026-11-08; not yet reviewed by a
       person.
-    evidence: https://ceb.mu/docs/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
+    evidence: https://www.ceb.mu/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
     found: 2026-11-08
   - summary: Mauritius and Rodrigues wind are in different tables, measured differently.
     detail: >-
@@ -57,7 +57,7 @@ traps:
       kW, 144,400 kWh) and Grenade (1,100 kW, 1,349,800 kWh) farms as units generated, with no
       sent-out column. Found by an automated research pass on 2026-11-08; not yet reviewed by a
       person.
-    evidence: https://ceb.mu/docs/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
+    evidence: https://www.ceb.mu/files/files/publications/Annual%20Report/CEB%20ANNUAL%20REPORT%202024-2025.pdf
     found: 2026-11-08
 notes: >-
   Annual output of each wind farm in the Republic of Mauritius, with installed and effective

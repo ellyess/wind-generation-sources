@@ -31,6 +31,18 @@ did not bypass them.
 - **Honduras, El Salvador, Venezuela:** the publisher sites were unreachable or returned 403.
 - **Panama:** CND's daily and hourly reports by plant use a key embedded in the public page (sitioprivado.cnd.com.pa). Decided 2026-11-07: the key is not used. Ask CND for documented access first.
 
+Rechecked or added on 2026-12-14:
+- ERCOT and SPP still refused (403, timeout), and OCCTO still opens on its disclaimer.
+- **Mendeley Data downloads:** data.mendeley.com now answers file downloads with a Cloudflare
+  challenge (HTTP 403, `cf-mitigated: challenge`), so the snippets for
+  `fr-engie-la-haute-borne-scada` and `ie-dkit-vestas-v52-scada` fail. Not bypassed. NREL's OpenOA
+  repository holds a copy of La Haute Borne for 2014–2015 only; whether to switch is undecided.
+- **France, Agence ORE:** wind by commune, annual. The old open-data API returns 410 and the new
+  portal's API 403; Enedis's commune dataset page is gone.
+- **Kosovo, KOSTT** (timed out) and **Montenegro, COTEE** (404).
+- **United States, ISO-NE fuel-mix CSV** and **Canada, BC Hydro:** 403.
+- **Israel, Noga** (403); **Iran, Tavanir and SATBA** and **Jordan, EMRC** (timed out).
+
 ## Found, not yet added
 
 Leads left after the two research passes of 2026-11-08. The first added 17 entries (Canada CCEI;
@@ -40,8 +52,9 @@ Lithuania, Romania, Bulgaria, Prince Edward Island, KOEN, Azerbaijan and SDWPF) 
 `mn-erc-energy-statistics` to 2025.
 
 ### Americas
-- **Puerto Rico:** Polaris Infrastructure's reports name Punta Lima (26 MW) output; check whether
-  they give a usable series. EIA-923 does not cover the island.
+- **Puerto Rico:** covered by `us-eia-923-plant-generation` after all (corrected 2026-12-14): the
+  EIA API returns Pattern Santa Isabel from 2021 and Punta Lima from 2024, monthly, to September
+  2026.
 - **Prince Edward Island:** the PEIEC annual reports before those in
   `ca-pe-peiec-annual-report-wind-farms` may extend it back.
 - **sieLAC:** confirm which wind series `lac-olacde-sielac` holds; the data pages ask for
@@ -72,13 +85,52 @@ Lithuania, Romania, Bulgaria, Prince Edward Island, KOEN, Azerbaijan and SDWPF) 
 - **South Africa:** Stats SA electricity tables sit behind a bot check (not bypassed).
 - **Namibia:** NamPower lumps wind; the ECB bulletin rounds it to whole GWh. Later bulletins may
   split it.
-- **Not added, for the record:** IPP Office reports (404), SAWEA, NERSA, AFREC and the power pools
+- **Not added, for the record:** IPP Office reports (the publications page loads again on
+  2026-12-14, but every report link returns 404 and the newest listed is March 2023), SAWEA, NERSA, AFREC and the power pools
   (SAPP, EAPP, WAPP), SOMELEC and Djibouti had no usable wind series.
 
 ### Open turbine datasets
 - **Levenmouth demonstration turbine** (ORE Catapult): paid access, and the site's TLS certificate
   has expired.
 - **EDP open data:** the download returns 403.
+
+## Leads from the research pass of 2026-12-14
+
+Checked live on 2026-12-14, not yet added. Each needs its licence read on the publisher's page
+and an entry written under `CONTRIBUTING.md`.
+
+- **Brazil, ONS constrained-off data per wind plant** (`restricao_coff_eolica_detail`):
+  half-hourly verified generation (`val_geracaoverificada`, MWmed) per plant, October 2021 on,
+  CC BY. The estimated and reference columns are modelled; use only the verified one.
+- **Canada, AESO historical generation (Alberta):** hourly per unit with fuel type, 2015 to
+  November 2026, monthly updates. Unit SCADA readings, not settlement meters; the time column
+  moves to "Alberta Time" after 1 November 2026.
+- **Great Britain, LCCC Actual CfD Generation:** daily per Contract for Difference unit, 2016 on,
+  OGL, keyless (CKAN). Counts only generation eligible for CfD payments.
+- **Türkiye, EPİAŞ per-plant series** (`realtime-generation` with `powerPlantId`): same login as
+  `tr-epias-transparency`; could become datasets in that entry.
+- **Energy-Charts API (Fraunhofer ISE):** 15-minute or hourly production by type for about 38
+  countries, CC BY 4.0, keyless. It republishes ENTSO-E and operators, so trace each country's
+  upstream source.
+- **South Korea, KPX 1-minute generation by source** (data.go.kr 15179196): a one-off release,
+  December 2024 to August 2026, separate wind column; units and zone not stated.
+- **Portugal, E-REDES energy injected into the distribution network:** 15-minute wind (`eolica`)
+  from 2023, CC BY 4.0; unit not stated.
+- **Guadeloupe and Martinique, EDF SEI hourly production by source:** 2019–2024, Licence Ouverte;
+  only 2019–2020 marked validated, and stamps labelled UTC look like local time.
+- Also: ENTSO-E per-unit actual generation [16.1.A] and the JRC's keyless 2014–2021 snapshot
+  (Zenodo 4682697); India CEA monthly renewable reports (state level from 2016, PDF); Norway
+  Elhub production per price area (licence not found); UK DESNZ regional and local-authority
+  statistics; CAISO OASIS wind by trading hub; CARE to Compare and the four European wind farms
+  on Zenodo (12698815); Korea East-West Power and Jeju Energy Corporation files on data.go.kr;
+  the I-REC registry statistics; Oman, Nama PWP annual report (Dhofar wind).
+
+Excluded, so they are not proposed again: NED.nl onshore wind (modelled, per NED's FAQ), ARPA-E
+PERFORM (modelled), four data.go.kr files that are explicitly synthetic (KOSPO 15151193 and
+15151195, KOWEPO 15166840 and 15166852), Korea East-West Power's Yangyang and Yeongdeok "SCADA"
+files (wind speed only), Thailand EPPO (wind lumped in renewables), CAMMESA's keyless API and
+Alaska's PCE reports (wind lumped), the Kaggle Turkey turbine set (no licence, anonymous) and
+Electricity Maps (403).
 
 ## Time and unit conventions to confirm
 
