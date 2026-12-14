@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "summary": {
-  "broken": 6,
+  "broken": 4,
   "recheck": 0,
   "unchecked": 57,
-  "ok": 582
+  "ok": 584
  },
  "entries": {
   "apec-egeda-power-generation": {
@@ -93,30 +93,8 @@
    "total": 4
   },
   "ba-fzs-monthly-energy-indicators": {
-   "ok": 1,
-   "broken": [
-    {
-     "role": "access",
-     "url": "https://fzs.ba/index.php/publikacije/saopcenjapriopcenja/energetika/",
-     "state": "broken",
-     "code": null,
-     "error": "host not found"
-    },
-    {
-     "role": "docs",
-     "url": "https://fzs.ba/wp-content/uploads/2018/01/Metodolo%C5%A1ko-uputstvo-kratkoro%C4%8Dna-energetika_BOS.pdf",
-     "state": "broken",
-     "code": null,
-     "error": "host not found"
-    },
-    {
-     "role": "trap evidence",
-     "url": "https://fzs.ba/wp-content/uploads/2025/05/22.2.4.pdf",
-     "state": "broken",
-     "code": null,
-     "error": "host not found"
-    }
-   ],
+   "ok": 4,
+   "broken": [],
    "recheck": [],
    "unchecked": [],
    "total": 4
@@ -459,39 +437,10 @@
    "total": 6
   },
   "ec-arconel-annual-statistics": {
-   "ok": 0,
+   "ok": 4,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "access",
-     "url": "https://arconel.gob.ec/publicaciones-estadistica-del-sector-electrico-2/",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    },
-    {
-     "role": "licence",
-     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/04/Estadistica-2025.pdf",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    },
-    {
-     "role": "trap evidence",
-     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2025/01/Estadistica-anual-y-multianual-sector-electrico-2016.pdf",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    },
-    {
-     "role": "trap evidence",
-     "url": "https://arconel.gob.ec/wp-content/uploads/downloads/2026/11/BNEE_agosto_2026.xls",
-     "state": "unchecked",
-     "code": null,
-     "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
-    }
-   ],
+   "unchecked": [],
    "total": 4
   },
   "ee-elering-live-wind-parks": {
@@ -700,7 +649,7 @@
      "url": "https://www.dapeep.gr/dimosieuseis/miniaio-deltio-eidikou-logariasmoy/",
      "state": "unchecked",
      "code": null,
-     "error": "RemoteDisconnected"
+     "error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
     },
     {
      "role": "trap evidence",
@@ -839,10 +788,29 @@
    "total": 7
   },
   "ke-epra-energy-statistics-report": {
-   "ok": 3,
+   "ok": 0,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://www.epra.go.ke/statistics-0",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "licence",
+     "url": "https://www.epra.go.ke/sites/default/files/2026-09/Energy%20%26%20Petroleum%20Statistics%20Report%202026.pdf",
+     "state": "unchecked",
+     "code": 403
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://www.epra.go.ke/sites/default/files/2025-02/Energy%20Statistics%20Report%202020.pdf",
+     "state": "unchecked",
+     "code": 403
+    }
+   ],
    "total": 3
   },
   "ke-kplc-annual-report-energy-purchased": {
@@ -937,10 +905,23 @@
    "total": 6
   },
   "lt-vda-gross-renewable-generation": {
-   "ok": 3,
+   "ok": 1,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://osp-rs.stat.gov.lt/rest_xml/data/S1R094_M8020313",
+     "state": "unchecked",
+     "code": 500
+    },
+    {
+     "role": "docs",
+     "url": "https://osp-rs.stat.gov.lt/rest_xml/dataflow/LSD/S1R094_M8020313",
+     "state": "unchecked",
+     "code": 500
+    }
+   ],
    "total": 3
   },
   "lu-statec-monthly-electricity-supply": {
@@ -985,10 +966,32 @@
    "total": 3
   },
   "ma-mtedd-chiffres-cles-energie": {
-   "ok": 3,
+   "ok": 0,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "access",
+     "url": "https://www.mem.gov.ma/Pages/rapports.html",
+     "state": "unchecked",
+     "code": null,
+     "error": "timed out"
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://www.mem.gov.ma/Lists/Lst_rapports/Attachments/46/Chiffres%20cl%C3%A9s%20annuels%20de%20l'%C3%A9nergie%20(Edition%202025)_vr%20Fr.pdf",
+     "state": "unchecked",
+     "code": null,
+     "error": "timed out"
+    },
+    {
+     "role": "trap evidence",
+     "url": "https://www.mem.gov.ma/Lists/Lst_rapports/Attachments/53/Chiffres%20cl%C3%A9s%20juillet%202026_VF.pdf",
+     "state": "unchecked",
+     "code": null,
+     "error": "timed out"
+    }
+   ],
    "total": 3
   },
   "mk-makstat-monthly-electricity": {
@@ -1069,10 +1072,18 @@
    "total": 8
   },
   "nz-ea-emi-generation-md": {
-   "ok": 8,
+   "ok": 7,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "trap evidence",
+     "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/Generation/Generation_MD/202604_Generation_MD.csv",
+     "state": "unchecked",
+     "code": null,
+     "error": "timed out"
+    }
+   ],
    "total": 8
   },
   "pa-asep-monthly-market-statistics": {
@@ -1204,18 +1215,10 @@
    "total": 6
   },
   "se-scb-monthly-electricity-supply": {
-   "ok": 3,
+   "ok": 4,
    "broken": [],
    "recheck": [],
-   "unchecked": [
-    {
-     "role": "trap evidence",
-     "url": "https://api.scb.se/OV0104/v1/doris/en/ssd/EN/EN0108/EN0108A/ElEO",
-     "state": "unchecked",
-     "code": null,
-     "error": "ConnectionResetError"
-    }
-   ],
+   "unchecked": [],
    "total": 4
   },
   "se-svk-mimer-production": {
@@ -1457,10 +1460,17 @@
    "total": 3
   },
   "world-irena-irenastat": {
-   "ok": 6,
+   "ok": 5,
    "broken": [],
    "recheck": [],
-   "unchecked": [],
+   "unchecked": [
+    {
+     "role": "trap evidence",
+     "url": "https://www.epra.go.ke/sites/default/files/2025-03/Bi-Annual%20Energy%20%26%20Petroleum%20Statistics%20Report%202024_2025.pdf",
+     "state": "unchecked",
+     "code": 403
+    }
+   ],
    "total": 6
   },
   "world-unsd-energy-statistics": {
@@ -1478,41 +1488,17 @@
    "total": 2
   },
   "za-eskom-data-portal": {
-   "ok": 1,
-   "broken": [],
-   "recheck": [],
-   "unchecked": [
-    {
-     "role": "access",
-     "url": "https://www.eskom.co.za/dataportal/renewables-performance/hourly-renewable-generation/",
-     "state": "unchecked",
-     "code": 403
-    },
-    {
-     "role": "docs",
-     "url": "https://www.eskom.co.za/dataportal/glossary/",
-     "state": "unchecked",
-     "code": 403
-    },
-    {
-     "role": "licence",
-     "url": "https://www.eskom.co.za/dataportal/disclaimer/",
-     "state": "unchecked",
-     "code": 403
-    },
-    {
-     "role": "trap evidence",
-     "url": "https://www.eskom.co.za/dataportal/data-request-form/",
-     "state": "unchecked",
-     "code": 403
-    },
+   "ok": 5,
+   "broken": [
     {
      "role": "trap evidence",
      "url": "https://www.eskom.co.za/dataportal/wp-content/uploads/2026/11/Hourly_Generation.csv",
-     "state": "unchecked",
-     "code": 403
+     "state": "broken",
+     "code": 404
     }
    ],
+   "recheck": [],
+   "unchecked": [],
    "total": 6
   }
  }

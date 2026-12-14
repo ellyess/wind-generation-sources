@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "year": 2024,
  "method": "Compare each country's annual wind total across the sources that report it. The reference is the national figure where one exists for the whole wind fleet over the calendar year: a national source read live, or a figure taken from the national publisher's own report, quoted and linked. A series that covers only part of the fleet, such as Great Britain's transmission-metered wind, or a fiscal year, is compared but never used as the reference. Where there is no such national figure, the reference is Eurostat's gross electricity production, and outside Eurostat's countries Ember. A national figure is only as good as its publisher: it can be preliminary, and it can draw the country's borders differently from the international compilers. The bands follow the PyVWF scorecard audit: a ratio within 0.85-1.15 of the reference agrees, 0.70-1.30 is noted, and anything further out is flagged. Gross production runs above what transmission operators meter, so ratios a little under 1 are normal; the entry's traps usually say why. Fleets under 0.05 TWh a year are compared but not judged, because rounding alone moves their ratio. Ember and Eurostat compile national figures, so an exact match can mean the same upstream data rather than independent confirmation; the check catches a series that measures only part of a fleet, not a shared error.",
  "bands": [
@@ -259,31 +259,31 @@
    "values": [
     {
      "source": "be-elia-wind-production",
-     "twh": 10.385,
-     "ratio": 0.751,
+     "twh": 11.293,
+     "ratio": 0.816,
      "band": "noted"
     },
     {
      "source": "world-eia-international",
      "twh": 13.974,
-     "ratio": 1.011,
+     "ratio": 1.009,
      "band": "agrees"
     },
     {
      "source": "world-ember-monthly",
      "twh": 13.144,
-     "ratio": 0.951,
+     "ratio": 0.949,
      "band": "agrees"
     },
     {
      "source": "world-irena-irenastat",
      "twh": 13.825,
-     "ratio": 1.0,
+     "ratio": 0.998,
      "band": "agrees"
     },
     {
      "source": "eu-eurostat-nrg-bal-peh",
-     "twh": 13.825
+     "twh": 13.847
     }
    ]
   },
@@ -628,30 +628,30 @@
     {
      "source": "de-smard",
      "twh": 138.228,
-     "ratio": 0.995,
+     "ratio": 0.989,
      "band": "agrees"
     },
     {
      "source": "world-eia-international",
      "twh": 134.301,
-     "ratio": 0.967,
+     "ratio": 0.961,
      "band": "agrees"
     },
     {
      "source": "world-ember-monthly",
      "twh": 136.323,
-     "ratio": 0.981,
+     "ratio": 0.975,
      "band": "agrees"
     },
     {
      "source": "world-irena-irenastat",
      "twh": 138.914,
-     "ratio": 1.0,
+     "ratio": 0.994,
      "band": "agrees"
     },
     {
      "source": "eu-eurostat-nrg-bal-peh",
-     "twh": 138.914
+     "twh": 139.813
     }
    ]
   },
@@ -814,7 +814,7 @@
     {
      "source": "eu-eurostat-nrg-bal-peh",
      "twh": 62.09,
-     "ratio": 1.019,
+     "ratio": 1.02,
      "band": "agrees"
     },
     {
@@ -826,18 +826,18 @@
     {
      "source": "world-ember-monthly",
      "twh": 58.977,
-     "ratio": 0.968,
+     "ratio": 0.969,
      "band": "agrees"
     },
     {
      "source": "world-irena-irenastat",
      "twh": 62.09,
-     "ratio": 1.019,
+     "ratio": 1.02,
      "band": "agrees"
     },
     {
      "source": "es-ree-redata",
-     "twh": 60.912
+     "twh": 60.893
     }
    ]
   },
@@ -883,8 +883,8 @@
    "values": [
     {
      "source": "eu-eurostat-nrg-bal-peh",
-     "twh": 47.499,
-     "ratio": 1.015,
+     "twh": 47.454,
+     "ratio": 1.014,
      "band": "agrees"
     },
     {
@@ -1735,7 +1735,7 @@
     },
     {
      "source": "eu-eurostat-nrg-bal-peh",
-     "twh": 33.509
+     "twh": 33.519
     }
    ]
   },
@@ -2497,7 +2497,7 @@
   {
    "source": "be-elia-wind-production",
    "stated_minutes": 15,
-   "observed_minutes": 21.67,
+   "observed_minutes": 17.86,
    "agrees": false
   },
   {
