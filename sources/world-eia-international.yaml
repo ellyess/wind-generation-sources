@@ -33,7 +33,7 @@ conventions:
     reviewed.
 access:
   method: bulk-download
-  url: https://www.eia.gov/international/data/world
+  url: https://www.eia.gov/international/data/
   docs: https://www.eia.gov/opendata/bulkfiles.php
   key_required: false
   registration: false

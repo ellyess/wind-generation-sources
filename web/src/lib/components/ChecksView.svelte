@@ -1,7 +1,7 @@
 <script lang="ts">
   import { scaleLog } from "d3-scale";
   import { store } from "../store.svelte";
-  import { BAND_TEXT, BAND_TONE, dateText, plural, stepText, twh } from "../text";
+  import { BAND_TEXT, BAND_TONE, STALE_AFTER, dateText, daysSince, plural, stepText, twh } from "../text";
   import Ext from "./Ext.svelte";
 
   let agr = $derived(store.checks.agreement);
@@ -9,7 +9,7 @@
   let snips = $derived(Object.values(store.checks.snippets ?? {}));
   // The checks promise a weekly run; say so when the newest results are older than that.
   let lastRun = $derived(links?.checked ?? agr?.checked ?? "");
-  let age = $derived(lastRun ? Math.floor((Date.now() - Date.parse(lastRun.slice(0, 10))) / 86_400_000) : 0);
+  let age = $derived(daysSince(lastRun));
   let byHand = $derived(store.sources.filter((s) => s.reviewed !== false).length);
   let w = $state(700);
   let hover = $state<{ x: number; y: number; lines: string[] } | null>(null);
@@ -47,7 +47,7 @@
   <header>
     <h1>How the catalogue is checked</h1>
     <p class="lead">Every week, by machine: each link is requested, each Python snippet is run, and the {agr?.year ?? "annual"} wind total of each source that needs no access key is compared with a reference figure.</p>
-    {#if age > 8}<p class="stale"><strong>These results are {plural(age, "day")} old.</strong> The last run was on {dateText(lastRun)}, so links and totals may have changed since.</p>{/if}
+    {#if age > STALE_AFTER}<p class="stale"><strong>These results are {plural(age, "day")} old.</strong> The last run was on {dateText(lastRun)}, so links and totals may have changed since.</p>{/if}
     <p class="hand">By hand: {byHand} of {store.sources.length} entries have been checked by a person against the publisher. The rest come from an automated research pass and say so on their page.</p>
     <details class="method"><summary>Method</summary>
       The total is summed from the raw data. The reference is the national figure where one covers the whole wind fleet for the calendar year,

@@ -19,7 +19,7 @@ conventions:
   timestamp: unknown
   unit: MW
   value: unknown
-  evidence: https://mis.nyiso.com/public/csv/rtfuelmix/20261105rtfuelmix.csv
+  evidence: https://mis.nyiso.com/public/csv/rtfuelmix/20261101rtfuelmix_csv.zip
   note: >-
     Columns are "Time Stamp", "Time Zone" (EST or EDT) and "Gen MW" (headed "Gen MWh" in the
     December 2015 files). Neither the file nor the NYISO pages checked say whether a stamp marks the
@@ -60,9 +60,23 @@ traps:
     evidence: http://mis.nyiso.com/public/csv/rtfuelmix/20151201rtfuelmix_csv.zip
     found: 2026-11-06
   - summary: Timestamps are local time with a separate EST or EDT label, so the autumn changeover repeats an hour.
-    detail: Combine the "Time Stamp" and "Time Zone" columns before converting to UTC.
-    evidence: https://mis.nyiso.com/public/csv/rtfuelmix/20261105rtfuelmix.csv
+    detail: >-
+      Combine the "Time Stamp" and "Time Zone" columns before converting to UTC. The November
+      2026 archive shows it: 20261101rtfuelmix.csv inside it has the 01:00 to 01:55 hour twice,
+      once labelled EDT and once EST.
+    evidence: https://mis.nyiso.com/public/csv/rtfuelmix/20261101rtfuelmix_csv.zip
     found: 2026-11-06
+  - summary: Daily files are removed after a few weeks; older days are only in the monthly zip.
+    detail: >-
+      A link to a daily file such as 20261105rtfuelmix.csv stops working: on 2026-12-14 the
+      daily file for 10 December answered, the one for 13 November returned 404, and the
+      5 November file (this entry's evidence until then) also returned 404. The same days are in
+      the month's archive, <YYYYMM01>rtfuelmix_csv.zip, which holds one CSV per day. Read
+      anything older than the current month from the archive. Found 2026-12-14 when the
+      catalogue's snippet started failing; not yet reviewed by a person.
+    evidence: https://mis.nyiso.com/public/csv/rtfuelmix/20261105rtfuelmix.csv
+    evidence_is_error: true
+    found: 2026-12-14
 tools:
   - name: gridstatus (NYISO class)
     url: https://github.com/gridstatus/gridstatus
@@ -75,6 +89,6 @@ notes: >-
   published. Whether offshore wind connected in New York is in the Wind category was not
   checked.
 status: active
-last_checked: 2026-11-06
-checked_by: automated research (Claude Code), 2026-11-06
+last_checked: 2026-12-14
+checked_by: automated research (Claude Code), 2026-11-06; re-checked 2026-12-14
 reviewed: false

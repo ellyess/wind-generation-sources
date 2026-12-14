@@ -74,6 +74,18 @@ traps:
       two-row header (technology on one row, actual and curtailed on the next).
     evidence: https://www.kyuden.co.jp/td_area_jukyu/csv_area_jyukyu_jisseki/area_jyukyu_jisseki_H28_1Q.csv
     found: 2026-11-06
+  - summary: One file can mix time formats, so a parser that expects "H:MM" fails on the last row.
+    detail: >-
+      Kyushu's October 2026 file (eria_jukyu_202610_09.csv), as served on 2026-12-14, gives
+      every time as "0:30" to "23:30" except the last row of the month, "24:00:00", which has
+      seconds. Splitting on ":" then gives three fields for one row. Read only the hour and
+      minute. The same file's header now says 供給力(確報) (confirmed), and its wind total for
+      the month is higher than the copy read on 2026-11-16 (Kyushu and Hokkaido together, 422.8
+      against 419.4 GWh), as the operator's page says estimates are overwritten with actuals.
+      Found 2026-12-14 when the catalogue's snippet started failing; not yet reviewed by a
+      person.
+    evidence: https://www.kyuden.co.jp/td_area_jukyu/csv/eria_jukyu_202610_09.csv
+    found: 2026-12-14
 tools:
   - name: denki-carbon (scrapers for all ten operators)
     url: https://github.com/FraserTooth/denki-carbon
@@ -95,6 +107,6 @@ notes: >-
   also publishes per-unit generation (bghatsu_09_*.csv) but on 2026-11-05 it listed only
   thermal, nuclear and hydro units, no wind.
 status: active
-last_checked: 2026-11-06
-checked_by: automated research (Claude Code), 2026-11-06
+last_checked: 2026-12-14
+checked_by: automated research (Claude Code), 2026-11-06; re-checked 2026-12-14
 reviewed: false

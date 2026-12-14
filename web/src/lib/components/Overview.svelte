@@ -2,7 +2,7 @@
   import { CONTINENTS, store } from "../store.svelte";
   import { tick } from "svelte";
   import { CHANGES } from "../changes";
-  import { dateText, fold } from "../text";
+  import { STALE_AFTER, dateText, daysSince, fold, plural } from "../text";
   import Icon from "./Icon.svelte";
   import Filters from "./Filters.svelte";
   import LevelDot from "./LevelDot.svelte";
@@ -66,7 +66,7 @@
     </p>
     <p class="dates">
       {#if newest}<span>Newest entry check <time datetime={newest}>{dateText(newest)}</time></span>{/if}
-      {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time></span>{/if}
+      {#if store.checks.links?.checked}<span>Links tested <time datetime={store.checks.links.checked}>{dateText(store.checks.links.checked)}</time>{#if daysSince(store.checks.links.checked) > STALE_AFTER}<span class="old">, {plural(daysSince(store.checks.links.checked), "day")} old</span>{/if}</span>{/if}
       {#if latest}<span>Last change <time datetime={latest.date}>{dateText(latest.date)}</time>: <a class="lnk" href={store.urlFor({ view: "about", country: "", source: "" })} onclick={toNews}>What's new</a></span>{/if}
     </p>
   </header>

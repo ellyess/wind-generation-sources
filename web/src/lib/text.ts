@@ -143,6 +143,12 @@ export function dateText(iso?: string): string {
   return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : iso ?? "";
 }
 
+/** The checks run weekly; results older than this many days are called out as stale. */
+export const STALE_AFTER = 8;
+/** Whole days from an ISO date to today (0 when there is no date). */
+export const daysSince = (iso?: string): number =>
+  iso ? Math.floor((Date.now() - Date.parse(iso.slice(0, 10))) / 86_400_000) : 0;
+
 /** How to cite the catalogue itself, as CITATION.cff states it. */
 export const catalogueCite = (year: string, where: string) =>
   `Benmoufok, E. F. (${year}). Wind Generation Sources: an open, licence-annotated catalogue of observed wind power generation data. ${where}`;
