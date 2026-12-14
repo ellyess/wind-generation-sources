@@ -24,8 +24,9 @@ units = pd.DataFrame(requests.get(f"{API}/reference/bmunits/all", timeout=60).js
 wind = (units.loc[units["fuelType"] == "WIND", ["elexonBmUnit", "generationCapacity"]]
         .dropna().drop_duplicates("elexonBmUnit"))  # the list repeats T_WLNYO-4
 
-resp = requests.get(f"{API}/datasets/B1610/stream",
-                    params={"from": f"{DAY}T00:00Z", "to": f"{DAY}T23:00Z"}, timeout=120)
+resp = requests.get(f"{API}/datasets/B1610/stream",  # without the period range, only period 1
+                    params={"settlementDateFrom": DAY, "settlementDateTo": DAY,
+                            "settlementPeriodFrom": 1, "settlementPeriodTo": 50}, timeout=120)
 resp.raise_for_status()
 rows = pd.DataFrame(resp.json())
 rows = rows[rows["settlementDate"] == DAY].merge(wind, left_on="bmUnit", right_on="elexonBmUnit")

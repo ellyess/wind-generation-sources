@@ -34,8 +34,10 @@ for _attempt in range(10):
     if resp.status_code != 503:
         break
     time.sleep(20)  # "Service Unavailable" is common; wait and retry
-resp.raise_for_status()
-rows = pd.DataFrame(resp.json()["Rows"]).dropna(subset=["Value"])
+body = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
+if "error" in body or not body.get("Rows"):  # e.g. {"error": "Upstream unavailable"}, HTTP 502
+    raise SystemExit(f"EirGrid answered HTTP {resp.status_code}: {body.get('error', 'no rows')}")
+rows = pd.DataFrame(body["Rows"]).dropna(subset=["Value"])
 
 local = pd.to_datetime(rows["EffectiveTime"], format="%d-%b-%Y %H:%M:%S")
 utc = local.dt.tz_localize("Europe/Dublin", ambiguous="NaT", nonexistent="NaT")

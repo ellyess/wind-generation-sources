@@ -9,22 +9,27 @@ One statewide value per fuel every five minutes, in MW of power (the column was 
 Traps handled:
 - stamps are local clock times with a separate EDT or EST label, so the two are combined into a
   fixed offset before converting to UTC; the repeated 01:00-01:55 hour stays in order;
-- the values are MW, so energy is the sum divided by 12, not the plain sum.
+- the values are MW, so energy is the sum divided by 12, not the plain sum;
+- daily files disappear after a few weeks (404), so the day is read from the month's zip.
 NYISO does not say whether a stamp starts or ends its five minutes, or whether a value is a
 snapshot or an average; the stamp is kept as given (the day's first is 00:05). Off-grid stamps
 (such as 08:09:45) that NYISO sometimes adds are dropped, keeping the five-minute grid.
 """
 
 import io
+import zipfile
 
 import pandas as pd
 import requests
 
 DAY = "20261101"
+BASE = "https://mis.nyiso.com/public/csv/rtfuelmix"
 
-resp = requests.get(f"https://mis.nyiso.com/public/csv/rtfuelmix/{DAY}rtfuelmix.csv", timeout=60)
+# Daily files are kept for a few weeks only, then live in the month's zip; read from the zip.
+resp = requests.get(f"{BASE}/{DAY[:6]}01rtfuelmix_csv.zip", timeout=60)
 resp.raise_for_status()
-rows = pd.read_csv(io.StringIO(resp.text))
+with zipfile.ZipFile(io.BytesIO(resp.content)) as z:
+    rows = pd.read_csv(z.open(f"{DAY}rtfuelmix.csv"))
 rows = rows[rows["Fuel Category"] == "Wind"]
 
 offset = rows["Time Zone"].map({"EDT": "-04:00", "EST": "-05:00"})
