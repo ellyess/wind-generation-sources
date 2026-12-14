@@ -14,6 +14,8 @@ handled:
   and Hokkaido 00:00 to 23:30 (period start), observed in the files rather than documented, so
   Kyushu is moved back 30 minutes before the areas are stacked (a "24:00" label can only mark
   the end of a half hour, so the shift holds without documentation);
+- a file can mix "H:MM" with "HH:MM:SS" (Kyushu, October 2026), so only hours and minutes
+  are read;
 - dates and columns differ by operator ("20261001" against "2026/10/01", extra columns), so
   dates are parsed per file and columns picked by header name.
 """
@@ -36,7 +38,8 @@ for area, (url, period_end) in AREAS.items():
     resp.raise_for_status()
     rows = pd.read_csv(io.BytesIO(resp.content), encoding="cp932", skiprows=1, dtype=str)
     day = pd.to_datetime(rows["DATE"].str.replace("/", ""), format="%Y%m%d")
-    hh, mm = rows["TIME"].str.split(":", expand=True).astype(int).T.values
+    hm = rows["TIME"].str.split(":").str[:2]  # Kyushu writes its last row "24:00:00"
+    hh, mm = hm.str[0].astype(int).values, hm.str[1].astype(int).values
     stamp = day + pd.to_timedelta(hh, unit="h") + pd.to_timedelta(mm, unit="min")  # 24:00 ok
     start = stamp - pd.Timedelta(minutes=30) if period_end else stamp
     frames.append(pd.DataFrame({
