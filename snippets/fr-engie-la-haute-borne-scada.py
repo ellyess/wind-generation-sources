@@ -2,18 +2,21 @@
 # requires-python = ">=3.11"
 # dependencies = ["pandas>=2.2", "requests>=2.32"]
 # ///
-"""Ten-minute active power of La Haute Borne turbine R80711, 2013 to 13 January 2018, from the
-Mendeley Data re-deposit of ENGIE's open SCADA data (doi:10.17632/vmyg4yp3s8.2).
+"""Ten-minute active power of La Haute Borne turbine R80711, 2014 and 2015, from the copy of
+ENGIE's open SCADA data that OpenOA ships as its example plant (examples/data/la_haute_borne.zip,
+pinned to OpenOA release v3.3).
 
-The 77 MB archive holds one CSV per turbine and filter version (F95, F99), so the snippet reads
-only R80711's F99 file (10 MB compressed) out of it with HTTP range requests. P_avg is the
-10-minute mean active power in kW. Traps handled: Date_time is French local time with an offset
-that changes with daylight saving (+01:00, +02:00), so the offset is parsed and converted to
-UTC rather than dropped. Whether a stamp opens or closes its 10 minutes is not stated, so stamps
-are kept as published. Not fixable in code: the depositors removed about a fifth of the rows
-(missing, corrupted, negative power), so the series cannot give energy totals or availability;
-the F95 and F99 filters are not explained in the record. Use the coordinates in
-static-information.csv (Meuse), not the place in the record's title.
+The Mendeley Data re-deposit (doi:10.17632/vmyg4yp3s8.2) covers 2013 to January 2018, but since
+December 2026 data.mendeley.com answers scripted downloads with a bot check, so this snippet reads
+the shorter OpenOA copy instead. The 37 MB archive also holds reanalysis files, so only the SCADA
+CSV is read out of it with HTTP range requests. P_avg is the 10-minute mean active power in kW.
+Traps handled: Date_time is French local time with an offset that changes with daylight saving
+(+01:00, +02:00), so the offset is parsed and converted to UTC rather than dropped. Whether a
+stamp opens or closes its 10 minutes is not stated, so stamps are kept as published. Unlike the
+Mendeley copy, no rows were removed: missing values stay empty and negative power (the turbine
+drawing power while idle) is kept, so the sum is net of the turbine's own consumption. Use only
+la-haute-borne-data-2014-2015.csv as observed data; OpenOA's readme does not say how
+plant_data.csv was made, and the ERA5 and MERRA-2 files are reanalysis.
 """
 
 import io
@@ -22,10 +25,9 @@ import zipfile
 import pandas as pd
 import requests
 
-URL = ("https://data.mendeley.com/public-files/datasets/vmyg4yp3s8/files/"
-       "143e95a2-e5ee-4d58-b955-f825d1f2b78e/file_downloaded")
-FILE = ("SCADA dataset of the Engie La Haute Borne wind farm _onshore_ in France/"
-        "Cleaned data/Turbine_data_R80711_2013-2018_F99.csv")
+URL = ("https://raw.githubusercontent.com/NatLabRockies/OpenOA/v3.3/"
+       "examples/data/la_haute_borne.zip")
+FILE = "la-haute-borne-data-2014-2015.csv"
 
 
 class HttpRange(io.RawIOBase):
@@ -34,6 +36,7 @@ class HttpRange(io.RawIOBase):
     def __init__(self, url):
         self.url, self.pos = url, 0
         head = requests.head(url, allow_redirects=True, timeout=60)
+        head.raise_for_status()
         self.url, self.size = head.url, int(head.headers["Content-Length"])
 
     def readable(self):
@@ -60,6 +63,7 @@ class HttpRange(io.RawIOBase):
 archive = zipfile.ZipFile(io.BufferedReader(HttpRange(URL), buffer_size=1 << 20))
 with archive.open(FILE) as f:
     rows = pd.read_csv(f, usecols=["Date_time", "Wind_turbine_name", "P_avg"])
+rows = rows[rows["Wind_turbine_name"] == "R80711"]  # the file holds all four turbines
 
 df = (
     rows.assign(time_utc=pd.to_datetime(rows["Date_time"], utc=True))  # offset -> UTC
@@ -68,6 +72,5 @@ df = (
     .sort_index()[["unit_id", "power_kw"]]
 )
 print(df)
-per_year = df.groupby(df.index.year).size()
-print(f"{len(df)} 10-minutes kept ({per_year.loc[2014:2017].mean():.0f} a year of 52,560), "
-      f"{df['power_kw'].sum() / 6 / 1000:.0f} MWh in the kept rows only")
+print(f"{len(df)} 10-minutes ({df['power_kw'].isna().sum()} empty, "
+      f"{(df['power_kw'] < 0).sum()} negative), {df['power_kw'].sum() / 6 / 1000:.0f} MWh net")
