@@ -5,7 +5,7 @@ publishes, how to get it, whether you may re-host it, and what goes wrong when y
 
 [![The catalogue's map: countries shaded by the finest level of wind data published, with wind farms that publish their own output marked in orange](docs/map.png)](https://ellyess.github.io/wind-generation-sources/)
 
-As of November 2026 it lists 154 sources covering 164 countries, with 489 documented traps and
+As of December 2026 it lists 154 sources covering 164 countries, with 516 documented traps and
 107 licences read on the publisher's own page.
 
 ## Why it exists
